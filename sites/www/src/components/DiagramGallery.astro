@@ -1,0 +1,85 @@
+---
+import type { AppDiagram } from "../lib/diagrams.ts";
+import { safeUrl } from "../lib/markdown.ts";
+import MermaidDiagram from "./MermaidDiagram.astro";
+
+interface Props {
+  heading: string;
+  intro?: string;
+  diagrams: readonly AppDiagram[];
+  initialVisible?: number;
+  moreLabel?: string;
+  docsHref?: string;
+  docsLabel?: string;
+  id?: string;
+}
+
+const {
+  heading,
+  intro,
+  diagrams,
+  initialVisible = 3,
+  moreLabel = "More architecture & workflow diagrams",
+  docsHref,
+  docsLabel = "View full documentation diagrams",
+  id = "diagrams-heading",
+} = Astro.props;
+
+const featured = diagrams.slice(0, initialVisible);
+const rest = diagrams.slice(initialVisible);
+
+function resolveHref(value: string | undefined): { href: string; external: boolean } | undefined {
+  if (!value) return undefined;
+  if (value.startsWith("/") && !value.startsWith("//")) {
+    return { href: value, external: false };
+  }
+  const external = safeUrl(value);
+  return external ? { href: external, external: true } : undefined;
+}
+
+const docsLink = resolveHref(docsHref);
+---
+
+{
+  diagrams.length > 0 && (
+    <section class="section" aria-labelledby={id}>
+      <div class="wrap">
+        <div class="diagram-section-head">
+          <div>
+            <h2 id={id}>{heading}</h2>
+            {intro && <p class="prose">{intro}</p>}
+          </div>
+          {docsLink && (
+            <a
+              class="btn btn-ghost"
+              href={docsLink.href}
+              rel={docsLink.external ? "noreferrer" : undefined}
+            >
+              {docsLabel}{docsLink.external ? " ↗" : ""}
+            </a>
+          )}
+        </div>
+
+        <div class="diagram-grid">
+          {featured.map((diagram) => (
+            <MermaidDiagram diagram={diagram} />
+          ))}
+        </div>
+
+        {rest.length > 0 && (
+          <details class="diagram-disclosure">
+            <summary>
+              <span>{moreLabel}</span>
+              <span class="chip">{rest.length} more</span>
+            </summary>
+            <div class="diagram-grid diagram-grid-expanded">
+              {rest.map((diagram) => (
+                <MermaidDiagram diagram={diagram} />
+              ))}
+            </div>
+          </details>
+        )}
+      </div>
+    </section>
+  )
+}

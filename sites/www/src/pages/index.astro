@@ -1,10 +1,17 @@
 ---
 import { liveApps, loadProducts, sortByHierarchy } from "@goliath/catalog";
 import { brand } from "@goliath/ui/brand";
+import DiagramGallery from "../components/DiagramGallery.astro";
 import Hierarchy from "../components/Hierarchy.astro";
+import { featuredDiagramsById } from "../lib/diagrams.ts";
 import Layout from "../layouts/Layout.astro";
 
 const products = sortByHierarchy(await loadProducts());
+const homeDiagrams = featuredDiagramsById([
+  "app-platform-inheritance",
+  "omics-packs-ecosystem",
+  "omics-samd-regulatory",
+]);
 ---
 
 <Layout
@@ -33,14 +40,34 @@ const products = sortByHierarchy(await loadProducts());
         <article class="pathway-card">
           <div>
             <p class="kicker">
-              <span class="chip status-live">Available Today</span>
-              <span class="chip">Education</span>
+              <span class="chip status-early">Use It · Platform &amp; Omics</span>
+              <span class="chip">Open Source</span>
+            </p>
+            <h2>One open core — apps inherit it all</h2>
+            <p>
+              <strong>GoliathApp</strong> gives every child application RBAC, schema-driven editors, visual
+              workflows, audit trails, and distributed workers. <strong>GoliathOmics</strong> delivers a
+              shared multi-omics informatics layer (methylation, RNA-seq, proteomics) with zero per-seat
+              licensing.
+            </p>
+          </div>
+          <div class="cta-row">
+            <a class="btn btn-primary" href="/omics/">Explore GoliathOmics</a>
+            <a class="btn btn-ghost" href="/platform/">Explore GoliathApp</a>
+          </div>
+        </article>
+
+        <article class="pathway-card">
+          <div>
+            <p class="kicker">
+              <span class="chip status-live">Learn It · Available Today</span>
+              <span class="chip">Academy</span>
             </p>
             <h2>Learn with Goliath Research Academy</h2>
             <p>
-              Explore practical courses in Python, computational statistics, machine learning, and deep
-              learning built around concise explanations, executable Jupyter notebooks, and real-world
-              examples—with self-paced and instructor-assisted options.
+              Modern topics taught clearly and interactively—practical courses in Python, computational
+              statistics, machine learning, and data visualization built around executable notebooks for
+              individuals and institutions.
             </p>
           </div>
           <div class="cta-row">
@@ -52,18 +79,18 @@ const products = sortByHierarchy(await loadProducts());
         <article class="pathway-card">
           <div>
             <p class="kicker">
-              <span class="chip status-early">Platform &amp; Partnerships</span>
-              <span class="chip">Applied Software</span>
+              <span class="chip status-live">Build With Us</span>
+              <span class="chip">Custom Development</span>
             </p>
-            <h2>Build with Goliath Research</h2>
+            <h2>Custom apps &amp; shared-service pilots</h2>
             <p>
-              Discuss an education partnership, a research validation workflow, an applied software project, or
-              a focused platform pilot adapting shared capabilities to your domain.
+              Turn your domain idea into a governed application on GoliathApp—or launch a shared GoliathOmics
+              pilot for a biotech incubator cohort, academic core, or SBIR/STTR-funded assay.
             </p>
           </div>
           <div class="cta-row">
             <a class="btn btn-primary" href="/partnerships/">Partnership opportunities</a>
-            <a class="btn btn-ghost" href="/technology/">Technology &amp; platform</a>
+            <a class="btn btn-ghost" href="/custom-development/">Custom development</a>
           </div>
         </article>
       </div>
@@ -311,6 +338,56 @@ const products = sortByHierarchy(await loadProducts());
       </div>
     </div>
   </section>
+
+  <section class="section" aria-labelledby="advantages-heading">
+    <div class="wrap">
+      <h2 id="advantages-heading">Why organizations choose the Goliath stack</h2>
+      <div class="benefit-grid">
+        <article class="benefit-card">
+          <span class="chip">Zero Per-Seat Fees</span>
+          <h3>Open-source economics for cohorts &amp; labs</h3>
+          <p>
+            No per-seat software licenses to budget across startups, trainees, or partner labs—put funding into
+            experiments and compute instead of vendor rent.
+          </p>
+        </article>
+        <article class="benefit-card">
+          <span class="chip">Shared Core</span>
+          <h3>Inherit the whole authoring UI</h3>
+          <p>
+            Every app built on GoliathApp gets RBAC, schema-driven editors, visual workflows, audit history,
+            and distributed workers out of the box.
+          </p>
+        </article>
+        <article class="benefit-card">
+          <span class="chip">Multi-Omics &amp; GPU Portable</span>
+          <h3>One informatics layer across assays &amp; GPUs</h3>
+          <p>
+            Run methylation, RNA-seq, and proteomics on one platform, accelerated by GoliathAlign on both
+            NVIDIA CUDA and AMD ROCm hardware.
+          </p>
+        </article>
+        <article class="benefit-card">
+          <span class="chip">Audit &amp; SaMD Ready</span>
+          <h3>Built-in provenance from discovery to pivotal</h3>
+          <p>
+            Hash-chained history, QC auto-remediation, locked validation partitions, and reproducible bundles
+            turn early pipelines into regulated-ready assets.
+          </p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <DiagramGallery
+    id="home-diagrams-heading"
+    heading="Visual overview from the application documentation"
+    intro="See how child apps inherit the GoliathApp core, how GoliathOmics organizes multi-omics into modular packs, and how built-in SaMD gates produce regulatory evidence."
+    diagrams={homeDiagrams}
+    initialVisible={3}
+    docsHref="/technology/"
+    docsLabel="Explore all architecture diagrams"
+  />
 
   <section class="section">
     <div class="wrap">

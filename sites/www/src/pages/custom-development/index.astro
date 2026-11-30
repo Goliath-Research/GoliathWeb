@@ -5,31 +5,65 @@ import Layout from "../../layouts/Layout.astro";
 
 <Layout
   title="Custom development"
-  description="Goliath Research Inc. builds applied software, domain process packs, and focused platform pilots on the published Goliath stack."
+  description="Turn your idea into a governed application on GoliathApp—inherit RBAC, UI editors, and distributed workflows instead of building from scratch."
 >
   <section class="hero">
-    <div class="wrap wrap-narrow">
-      <p class="eyebrow">Applied Software Engineering</p>
+    <div class="wrap">
+      <p class="eyebrow">Build With Us · Applied Software Engineering</p>
       <h1>Custom Development &amp; Pilots</h1>
       <p class="lede">
-        Goliath Research Inc. builds applied software, domain process packs, and focused pilot applications on
-        our published open-source stack.
+        Your idea, built on GoliathApp and run on its workflow engine—so you get an enterprise-grade,
+        multi-user application in weeks instead of rebuilding auth, queues, and UI scaffolding from scratch.
       </p>
-      <p>
-        Our engineering work includes custom domain adaptations and operational pilots on{" "}
-        <a href="/technology/">GoliathApp</a> (such as launch-ops and ground-station monitoring with{" "}
-        <a href="/products/goliathgroundstation/">GoliathGroundStation</a>), bioinformatics process packs and
-        analytical pipelines on <a href="/omics/">GoliathOmics</a>, and high-performance integrations or
-        platform expansions around our ready standalone utilities{" "}
-        <a href="/products/goliathalign/">GoliathAlign</a> (linear and pangenome alignment on NVIDIA and AMD
-        platforms) and <a href="/products/goliath-extractor/">GoliathExtractor</a>.
-      </p>
-      <p>
-        We are looking for focused operational or research problems suitable for a small, measurable pilot.
-        See our <a href="/partnerships/">Partnerships page</a> for how we structure education, research, and
-        industry collaborations.
-      </p>
-      <div class="cta-row">
+
+      <ol class="step-strip">
+        <li>
+          <span class="step-num">01 · Idea</span>
+          <h3>Your domain, your data</h3>
+          <p>Scope a focused operational workflow, assay pack, or data pipeline with measurable goals.</p>
+        </li>
+        <li>
+          <span class="step-num">02 · Build on GoliathApp</span>
+          <h3>Add your classes, data &amp; worker code</h3>
+          <p>Inherit RBAC, data grids, property grids, tree editors, audit trails, and visual workflows.</p>
+        </li>
+        <li>
+          <span class="step-num">03 · Run</span>
+          <h3>Distributed workers with RBAC</h3>
+          <p>Deploy on your own infrastructure or cloud GPU/CPU workers with zero per-seat vendor lock-in.</p>
+        </li>
+      </ol>
+
+      <div class="benefit-grid">
+        <article class="benefit-card">
+          <span class="chip">Genomics &amp; Multi-Omics</span>
+          <h3>Custom assay packs on GoliathOmics</h3>
+          <p>
+            Extend <a href="/omics/">GoliathOmics</a> with bespoke methylation, RNA-seq, or proteomics
+            procedure packs, QC gates, and SBIR/STTR-funded analytical workflows.
+          </p>
+        </article>
+        <article class="benefit-card">
+          <span class="chip">Domain Apps</span>
+          <h3>Scoped pilots on GoliathApp</h3>
+          <p>
+            Adapt <a href="/platform/">GoliathApp</a> for aerospace telemetry (like{" "}
+            <a href="/products/goliathgroundstation/">GoliathGroundStation</a>), agriculture, manufacturing
+            quality, or regulated operations.
+          </p>
+        </article>
+        <article class="benefit-card">
+          <span class="chip">High-Performance Compute</span>
+          <h3>GPU &amp; CLI integrations</h3>
+          <p>
+            Build high-throughput integrations and hardware expansions around{" "}
+            <a href="/products/goliathalign/">GoliathAlign</a> (NVIDIA &amp; AMD GPUs) and{" "}
+            <a href="/products/goliath-extractor/">GoliathExtractor</a>.
+          </p>
+        </article>
+      </div>
+
+      <div class="cta-row" style="margin-top: 1.5rem;">
         <a class="btn btn-primary" href="/partnerships/">Partnership opportunities</a>
         <a class="btn btn-ghost" href={brand.contactMailto}>{brand.contactEmail}</a>
         <a class="btn btn-ghost" href="/contact/">Contact</a>

@@ -6,7 +6,10 @@ import {
   requireProduct,
   type Product,
 } from "@goliath/catalog";
+import DiagramGallery from "../../components/DiagramGallery.astro";
 import Markdown from "../../components/Markdown.astro";
+import { valuePropFor } from "../../lib/benefits.ts";
+import { diagramsForProduct } from "../../lib/diagrams.ts";
 import {
   categoryLabel,
   emptyDependencyNote,
@@ -45,8 +48,14 @@ const repository = httpsHref(product.links.repository);
 const website = httpsHref(product.links.website);
 const publishedDocs = httpsHref(product.links.docs);
 const docsSource = repository ? `${repository.replace(/\/$/, "")}/tree/${product.source.ref}/docs` : undefined;
+const workflowDiagrams =
+  product.id === "goliathomics" && publishedDocs
+    ? `${publishedDocs.replace(/\/$/, "")}/workflows/`
+    : undefined;
 const isPlanned = ["goliathcrop", "goliathfactory", "goliathrealty"].includes(product.id);
 const liveApp = liveAppFor(product.id);
+const valueProp = valuePropFor(product.id);
+const productDiagrams = diagramsForProduct(product.id);
 ---
 
 <Layout title={product.name} description={productUserSummary(product.id, product.tagline)}>
@@ -61,7 +70,7 @@ const liveApp = liveAppFor(product.id);
         <span class="chip">License: {product.license}</span>
       </p>
       <h1>{product.name}</h1>
-      <p class="lede">{productUserSummary(product.id, product.tagline)}</p>
+      <p class="lede">{valueProp ? valueProp.headline : productUserSummary(product.id, product.tagline)}</p>
       {
         product.id === "goliathalign" && (
           <p class="prose">
@@ -85,28 +94,68 @@ const liveApp = liveAppFor(product.id);
       <div class="cta-row">
         {repository && <a class="btn btn-primary" href={repository} rel="noreferrer">GitHub Repository</a>}
         {
+          workflowDiagrams && (
+            <a class="btn btn-ghost" href={workflowDiagrams} rel="noreferrer">
+              All 41 workflow diagrams ↗
+            </a>
+          )
+        }
+        {
           publishedDocs ? (
             <a class="btn btn-ghost" href={publishedDocs} rel="noreferrer">
-              Documentation
+              Documentation ↗
             </a>
           ) : (
             docsSource && (
               <a class="btn btn-ghost" href={docsSource} rel="noreferrer">
-                Documentation in repository
+                Documentation in repository ↗
               </a>
             )
           )
         }
-        {liveApp && (
-          <a class="btn btn-primary" href={liveApp.href} rel="noreferrer">
-            Open {liveApp.host}
-          </a>
-        )}
+        {
+          liveApp && (
+            <a class="btn btn-primary" href={liveApp.href} rel="noreferrer">
+              Open {liveApp.host}
+            </a>
+          )
+        }
         {website && <a class="btn btn-ghost" href={website} rel="noreferrer">Website</a>}
         <a class="btn btn-ghost" href="/products/">All products</a>
       </div>
     </div>
   </section>
+
+  {
+    valueProp && (
+      <section class="section" aria-labelledby="product-benefits-heading">
+        <div class="wrap">
+          <h2 id="product-benefits-heading">Why use {product.name}</h2>
+          <p class="prose">{valueProp.summary}</p>
+          <div class="benefit-grid">
+            {valueProp.benefits.map((benefit) => (
+              <article class="benefit-card">
+                {benefit.tag && <span class="chip">{benefit.tag}</span>}
+                <h3>{benefit.title}</h3>
+                <p>{benefit.description}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+    )
+  }
+
+  <DiagramGallery
+    id="product-diagrams-heading"
+    heading={`How ${product.name} works (from documentation)`}
+    intro={`Live diagrams sourced directly from the ${product.name} documentation showing architecture, data flows, and workflows.`}
+    diagrams={productDiagrams}
+    initialVisible={3}
+    moreLabel={`More ${product.name} diagrams`}
+    docsHref={workflowDiagrams ?? publishedDocs ?? docsSource}
+    docsLabel={workflowDiagrams ? "Browse all 41 workflow diagrams" : `Open ${product.name} docs`}
+  />
 
   <section class="section">
     <div class="wrap">

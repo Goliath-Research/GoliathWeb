@@ -1,7 +1,10 @@
 ---
 import { loadProducts, requireProduct } from "@goliath/catalog";
 import { brand } from "@goliath/ui/brand";
+import DiagramGallery from "../../components/DiagramGallery.astro";
 import Markdown from "../../components/Markdown.astro";
+import { valuePropFor } from "../../lib/benefits.ts";
+import { diagramsForProduct } from "../../lib/diagrams.ts";
 import { safeUrl } from "../../lib/markdown.ts";
 import Layout from "../../layouts/Layout.astro";
 
@@ -12,68 +15,151 @@ const extractor = requireProduct(products, "goliath-extractor");
 const processPacks = omics.features.find((feature) => /process pack/i.test(feature.title));
 const publishedDocs = omics.links.docs ? safeUrl(omics.links.docs) : undefined;
 const workflowDiagrams = publishedDocs ? `${publishedDocs.replace(/\/$/, "")}/workflows/` : undefined;
+const valueProp = valuePropFor("goliathomics");
+const omicsDiagrams = diagramsForProduct("goliathomics");
 ---
 
 <Layout
   title="GoliathOmics"
-  description={`GoliathOmics is the genomics reference application built on GoliathApp, integrating GoliathAlign, ${extractor.name}, and domain process packs.`}
+  description="GoliathOmics is an open-source multi-omics informatics layer for DNA methylation, RNA-seq, and proteomics—shared from day one with zero per-seat licensing."
 >
   <section class="hero">
     <div class="wrap">
-      <p class="eyebrow">Reference Application · Genomics &amp; Bioinformatics</p>
+      <p class="eyebrow">Open-Source Multi-Omics Platform · Built on GoliathApp</p>
       <h1>{omics.name}</h1>
-      <p class="lede">{omics.tagline}</p>
-      <p class="prose">
-        <strong>{omics.name}</strong> is our primary scientific reference application validating the{" "}
-        <a href="/technology/">GoliathApp platform</a> against real-world bioinformatics workflows. It extends
-        GoliathApp and integrates two ready, standalone open-source utilities:{" "}
-        <a href={`/products/${align.id}/`}>{align.name}</a> (working for linear and pangenome alignment on
-        NVIDIA and AMD platforms, with continuous development for additional features and hardware platforms)
-        and <a href={`/products/${extractor.id}/`}>{extractor.name}</a> (a performance-optimized fork of
-        MethylDackel focused on methylation extraction), plus domain process packs.
+      <p class="lede">
+        One open-source informatics layer for DNA methylation, RNA-seq, and proteomics—shared by labs,
+        cohorts, and incubators from day one, instead of every team building its own pipelines from scratch.
       </p>
-      <p class="prose">
-        {align.name} and {extractor.name} are standalone command-line utilities that do not require or depend on
-        GoliathApp or {omics.name}. Conversely, GoliathApp remains domain-neutral and does not reference
-        downstream applications.
-      </p>
-      <Markdown source={omics.description} />
-      {
-        processPacks && (
-          <article class="card">
-            <h2>{processPacks.title}</h2>
-            <p>{processPacks.description}</p>
-          </article>
-        )
-      }
+
+      <div class="pitch-callout">
+        <p class="eyebrow">Why GoliathOmics</p>
+        <p>
+          <strong>Zero per-seat license fees.</strong> Deploy one governed, audit-ready platform that every
+          research group or portfolio company can run immediately—and extend with modular assay packs as new
+          protocols or SBIR/STTR-funded studies come online.
+        </p>
+      </div>
+
       <div class="cta-row">
-        <a class="btn btn-primary" href={`/products/${omics.id}/`}>Product page</a>
+        <a class="btn btn-primary" href="/partnerships/">Scope a cohort or lab pilot</a>
+        <a class="btn btn-ghost" href={`/products/${omics.id}/`}>Product manifest</a>
         {
           workflowDiagrams && (
             <a class="btn btn-ghost" href={workflowDiagrams} rel="noreferrer">
-              Workflow diagrams
+              All 41 workflow diagrams ↗
             </a>
           )
         }
         {
           publishedDocs && (
             <a class="btn btn-ghost" href={publishedDocs} rel="noreferrer">
-              Documentation
+              Documentation ↗
             </a>
           )
         }
-        <a class="btn btn-ghost" href="/technology/">Technology overview</a>
-        <a class="btn btn-ghost" href="/partnerships/">Research partnerships</a>
-        <a class="btn btn-ghost" href={`/products/${align.id}/`}>{align.name}</a>
-        <a class="btn btn-ghost" href={`/products/${extractor.id}/`}>{extractor.name}</a>
         <a class="btn btn-ghost" href={brand.hosts.omics}>omics.goliathresearch.com</a>
       </div>
-      <p class="note">
-        We are seeking research partners with well-defined genomics and bioinformatics workflows against which
-        to validate {omics.name}. The live operator host is{" "}
-        <a href={brand.hosts.omics}>{brand.hosts.omics.replace("https://", "")}</a>, listed with other live
-        application hosts on the <a href="/apps/">Apps</a> page.
+    </div>
+  </section>
+
+  {
+    valueProp && (
+      <section class="section" aria-labelledby="omics-benefits-heading">
+        <div class="wrap">
+          <h2 id="omics-benefits-heading">Advantages of using {omics.name}</h2>
+          <p class="prose">{valueProp.summary}</p>
+          <div class="benefit-grid">
+            {valueProp.benefits.map((benefit) => (
+              <article class="benefit-card">
+                {benefit.tag && <span class="chip">{benefit.tag}</span>}
+                <h3>{benefit.title}</h3>
+                <p>{benefit.description}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+    )
+  }
+
+  {
+    valueProp?.audiences && (
+      <section class="section" aria-labelledby="omics-audiences-heading">
+        <div class="wrap">
+          <h2 id="omics-audiences-heading">Built for shared-service cohorts and demanding labs</h2>
+          <div class="pillar-grid">
+            {valueProp.audiences.map((audience) => (
+              <article class="card">
+                <h3>{audience.role}</h3>
+                <p>{audience.value}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+    )
+  }
+
+  <DiagramGallery
+    id="omics-diagrams-heading"
+    heading="Architecture, packs, regulatory lifecycle, and compiled workflows"
+    intro="These diagrams are sourced directly from the GoliathOmics documentation—showing how modular assay packs, automated QC remediation, SaMD validation gates, and compiled DomainProgram workflows operate end to end."
+    diagrams={omicsDiagrams}
+    initialVisible={3}
+    moreLabel="Explore sample prep, deployment, and compiled DomainProgram workflow diagrams"
+    docsHref={workflowDiagrams ?? publishedDocs}
+    docsLabel="Browse all 41 workflow diagrams"
+  />
+
+  <section class="section" aria-labelledby="omics-stack-heading">
+    <div class="wrap">
+      <h2 id="omics-stack-heading">How {omics.name} fits into the Goliath stack</h2>
+      <p class="prose">
+        <strong>{omics.name}</strong> inherits role-based access control, visual workflow authoring,
+        semantic queries, and distributed workers from <a href="/platform/">GoliathApp</a>, and integrates
+        two ready, standalone open-source utilities:{" "}
+        <a href={`/products/${align.id}/`}>{align.name}</a> (linear and pangenome alignment on NVIDIA and AMD
+        GPUs) and <a href={`/products/${extractor.id}/`}>{extractor.name}</a> (high-throughput methylation
+        extraction), plus domain process packs.
       </p>
+      <p class="prose">
+        {align.name} and {extractor.name} also run completely standalone on the command line with zero
+        dependency on GoliathApp or {omics.name}. Conversely, GoliathApp remains domain-neutral and never
+        depends on downstream applications.
+      </p>
+      <Markdown source={omics.description} />
+      {
+        processPacks && (
+          <article class="card" style="margin-top: 1rem;">
+            <h3>{processPacks.title}</h3>
+            <p>{processPacks.description}</p>
+          </article>
+        )
+      }
+      <div class="cta-row" style="margin-top: 1.25rem;">
+        <a class="btn btn-ghost" href={`/products/${align.id}/`}>{align.name}</a>
+        <a class="btn btn-ghost" href={`/products/${extractor.id}/`}>{extractor.name}</a>
+        <a class="btn btn-ghost" href="/platform/">GoliathApp core</a>
+        <a class="btn btn-ghost" href="/technology/">Technology overview</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="band">
+        <h2>Pilot GoliathOmics with your cohort or lab</h2>
+        <p>
+          Whether you run a life-sciences incubator looking for a shared informatics layer from day one, a core
+          facility replacing ad-hoc scripts, or a team extending workflows under SBIR/STTR funding, let us
+          scope a focused pilot together.
+        </p>
+        <div class="cta-row" style="margin-top: 1rem;">
+          <a class="btn btn-primary" href="/partnerships/">Partnership &amp; pilot tracks</a>
+          <a class="btn btn-ghost" href={brand.contactMailto}>Email {brand.contactEmail}</a>
+        </div>
+      </div>
     </div>
   </section>
 </Layout>

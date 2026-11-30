@@ -8,7 +8,9 @@ import {
   renderOrganizationTable,
 } from "@goliath/semantic";
 import { brand } from "@goliath/ui/brand";
+import DiagramGallery from "../../components/DiagramGallery.astro";
 import Markdown from "../../components/Markdown.astro";
+import { featuredDiagramsById } from "../../lib/diagrams.ts";
 import {
   productDomainLabel,
   productUserSummary,
@@ -28,6 +30,16 @@ const orgSummary = organizationSummary();
 const coreRequests = listCoreSemanticRequests();
 const organizationTableHtml = renderOrganizationTable(DEMO_ORGANIZATION_ROWS);
 const omicsSummary = omicsVocabularySummary();
+const techDiagrams = featuredDiagramsById([
+  "app-platform-inheritance",
+  "app-request-execution",
+  "app-semantic-architecture",
+  "app-audit-history",
+  "omics-packs-ecosystem",
+  "omics-sample-prep-qc",
+  "omics-distributed-deployment",
+  "ggs-opc-vs-workflows",
+]);
 ---
 
 <Layout
@@ -130,6 +142,15 @@ const omicsSummary = omicsVocabularySummary();
       </p>
     </div>
   </section>
+
+  <DiagramGallery
+    id="tech-diagrams-heading"
+    heading="Cross-stack architecture diagrams"
+    intro="Diagrams pulled directly from the GoliathApp, GoliathOmics, and GoliathGroundStation documentation showing how the shared core powers both genomics and real-time telemetry without domain coupling."
+    diagrams={techDiagrams}
+    initialVisible={3}
+    moreLabel="More platform, omics, and ground-station architecture diagrams"
+  />
 
   <section class="section" aria-labelledby="demo-heading">
     <div class="wrap">

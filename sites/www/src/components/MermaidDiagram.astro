@@ -1,0 +1,95 @@
+---
+import type { AppDiagram } from "../lib/diagrams.ts";
+import { safeUrl } from "../lib/markdown.ts";
+
+interface Props {
+  diagram: AppDiagram;
+  compact?: boolean;
+}
+
+const { diagram, compact = false } = Astro.props;
+const href = safeUrl(diagram.sourceUrl);
+---
+
+<figure class:list={["diagram-card", { "diagram-card-compact": compact }]}>
+  <figcaption class="diagram-header">
+    <div class="diagram-title-row">
+      <span class="chip">{diagram.group}</span>
+      {
+        href && (
+          <a class="diagram-source-link" href={href} rel="noreferrer">
+            {diagram.sourceDoc} ↗
+          </a>
+        )
+      }
+    </div>
+    <h3 class="diagram-title">{diagram.title}</h3>
+    <p class="diagram-benefit">{diagram.benefit}</p>
+  </figcaption>
+  <div class="diagram-stage" role="region" aria-label={`Diagram: ${diagram.title}`}>
+    <pre class="mermaid">{diagram.mermaid}</pre>
+  </div>
+</figure>
+
+<script is:inline type="module">
+  /* global window, document, console */
+  const g = window;
+  if (!g.__goliathMermaidReady) {
+    g.__goliathMermaidReady = (async () => {
+      try {
+        const { default: mermaid } = await import(
+          "https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs"
+        );
+        mermaid.initialize({
+          startOnLoad: false,
+          securityLevel: "strict",
+          theme: "base",
+          flowchart: { htmlLabels: true, curve: "basis" },
+          themeVariables: {
+            primaryColor: "#e5f1ef",
+            primaryBorderColor: "#0c4f4c",
+            primaryTextColor: "#1a2330",
+            lineColor: "#0c4f4c",
+            secondaryColor: "#f8efd8",
+            secondaryBorderColor: "#8a5a12",
+            tertiaryColor: "#fffcf8",
+            tertiaryBorderColor: "#ddd4c6",
+            clusterBkg: "#f7f3eb",
+            clusterBorder: "#c8beb0",
+            actorBkg: "#e5f1ef",
+            actorBorder: "#0c4f4c",
+            actorTextColor: "#1a2330",
+            noteBkgColor: "#f8efd8",
+            noteBorderColor: "#8a5a12",
+            noteTextColor: "#1a2330",
+            fontFamily: '"Source Sans 3 Variable", "Segoe UI", sans-serif',
+            fontSize: "14px",
+          },
+        });
+
+        const renderVisible = async (root) => {
+          const nodes = Array.from(root.querySelectorAll("pre.mermaid")).filter(
+            (el) => !el.dataset.processed && !el.closest("details:not([open])"),
+          );
+          if (nodes.length > 0) {
+            await mermaid.run({ nodes });
+          }
+        };
+
+        await renderVisible(document);
+
+        document.querySelectorAll("details.diagram-disclosure").forEach((details) => {
+          details.addEventListener("toggle", () => {
+            if (details.open) {
+              renderVisible(details).catch((err) => {
+                console.warn("Mermaid disclosure render failed.", err);
+              });
+            }
+          });
+        });
+      } catch (err) {
+        console.warn("Mermaid rendering unavailable; showing diagram source.", err);
+      }
+    })();
+  }
+</script>

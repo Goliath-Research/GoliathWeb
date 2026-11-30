@@ -1,7 +1,11 @@
 ---
 import { loadProducts, requireProduct } from "@goliath/catalog";
 import { brand } from "@goliath/ui/brand";
+import DiagramGallery from "../../components/DiagramGallery.astro";
 import Markdown from "../../components/Markdown.astro";
+import { valuePropFor } from "../../lib/benefits.ts";
+import { diagramsForProduct } from "../../lib/diagrams.ts";
+import { safeUrl } from "../../lib/markdown.ts";
 import Layout from "../../layouts/Layout.astro";
 
 const platform = requireProduct(await loadProducts(), "goliathapp");
@@ -14,48 +18,109 @@ const spotlights = [
 const highlighted = platform.features.filter((feature) =>
   spotlights.some((pattern) => pattern.test(feature.title)),
 );
+const valueProp = valuePropFor("goliathapp");
+const appDiagrams = diagramsForProduct("goliathapp");
+const publishedDocs = platform.links.docs ? safeUrl(platform.links.docs) : undefined;
 ---
 
 <Layout
   title="GoliathApp"
-  description="GoliathApp is the Goliath Research platform initiative: role-based access control, workflow orchestration, user-defined actions, and distributed workers."
+  description="GoliathApp is one open, enterprise-grade core—every app built on it inherits RBAC, schema-driven editors, visual workflows, audit history, and distributed workers."
 >
   <section class="hero">
     <div class="wrap">
-      <p class="eyebrow">Platform Initiative · {platform.name}</p>
+      <p class="eyebrow">Open Platform Core · {platform.name}</p>
       <h1>{platform.name}</h1>
       <p class="lede">
-        We are developing a reusable platform for building data-intensive applications, with the goal of
-        adapting shared capabilities to the needs of different scientific and industrial domains.
+        One open, enterprise-grade core. Every application built on GoliathApp inherits the full authoring UI,
+        role-based access control, workflow orchestration, and distributed workers—so you add only your domain
+        classes, data, and worker code.
       </p>
-      <p class="prose">
-        <strong>{platform.name}</strong> provides role-based access control, a workflow engine, declarative
-        semantic schemas, user-defined actions, and distributed workers. Reference applications such as{" "}
-        <a href="/omics/">GoliathOmics</a> and{" "}
-        <a href="/products/goliathgroundstation/">GoliathGroundStation</a>—along with planned domain
-        adaptations (<a href="/products/goliathcrop/">GoliathCrop</a>,{" "}
-        <a href="/products/goliathfactory/">GoliathFactory</a>, and{" "}
-        <a href="/products/goliathrealty/">GoliathRealty</a>)—extend it without coupling the core platform to any
-        single industry.
-      </p>
-      <Markdown source={platform.description} />
+
+      <div class="pitch-callout">
+        <p class="eyebrow">Build your domain, not plumbing</p>
+        <p>
+          Reference applications like <strong>GoliathOmics</strong> and <strong>GoliathGroundStation</strong>
+          inherit data grids, property grids, tree editors, a visual workflow designer, hash-chained audit
+          history, and RBAC directly from <strong>{platform.name}</strong>—without coupling the core to any
+          single industry.
+        </p>
+      </div>
+
+      <ol class="step-strip">
+        <li>
+          <span class="step-num">01 · Idea</span>
+          <h3>Your domain &amp; data</h3>
+          <p>Start with your scientific workflow, operational records, or compliance checklist.</p>
+        </li>
+        <li>
+          <span class="step-num">02 · Build on GoliathApp</span>
+          <h3>Add classes, data &amp; workers</h3>
+          <p>Declare Meta classes, semantic queries, and worker actions—inherit the entire UI automatically.</p>
+        </li>
+        <li>
+          <span class="step-num">03 · Run</span>
+          <h3>Distributed &amp; governed</h3>
+          <p>Execute workflows across remote workers with RBAC, leases, heartbeats, and full audit trails.</p>
+        </li>
+      </ol>
+
       <div class="cta-row">
-        <a class="btn btn-primary" href="/technology/">Technology &amp; demonstration</a>
-        <a class="btn btn-ghost" href="/partnerships/">Propose a pilot</a>
-        <a class="btn btn-ghost" href="/products/goliathapp/">Product page</a>
-        <a class="btn btn-ghost" href={platform.links.repository} rel="noreferrer">Repository</a>
+        <a class="btn btn-primary" href="/partnerships/">Propose a pilot</a>
+        <a class="btn btn-ghost" href="/technology/">Technology &amp; demonstration</a>
+        <a class="btn btn-ghost" href="/products/goliathapp/">Product manifest</a>
+        {
+          publishedDocs && (
+            <a class="btn btn-ghost" href={publishedDocs} rel="noreferrer">
+              Documentation ↗
+            </a>
+          )
+        }
+        <a class="btn btn-ghost" href={platform.links.repository} rel="noreferrer">Repository ↗</a>
         <a class="btn btn-ghost" href={brand.hosts.app}>app.goliathresearch.com</a>
       </div>
-      <p class="note">
+      <p class="note" style="margin-top: 0.9rem;">
         <code>app.goliathresearch.com</code> is the live GoliathApp platform host (the signed-in operator
-        portal). It is not a static site in this repository. Live application hosts are listed on the{" "}
-        <a href="/apps/">Apps</a> page.
+        portal). Live application hosts are listed on the <a href="/apps/">Apps</a> page.
       </p>
     </div>
   </section>
-  <section class="section">
+
+  {
+    valueProp && (
+      <section class="section" aria-labelledby="platform-benefits-heading">
+        <div class="wrap">
+          <h2 id="platform-benefits-heading">Why teams build on {platform.name}</h2>
+          <p class="prose">{valueProp.summary}</p>
+          <div class="benefit-grid">
+            {valueProp.benefits.map((benefit) => (
+              <article class="benefit-card">
+                {benefit.tag && <span class="chip">{benefit.tag}</span>}
+                <h3>{benefit.title}</h3>
+                <p>{benefit.description}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+    )
+  }
+
+  <DiagramGallery
+    id="platform-diagrams-heading"
+    heading="Architecture & core subsystem diagrams"
+    intro="Directly from the GoliathApp documentation—illustrating platform inheritance, gateway-to-worker execution, Meta class modeling, the semantic layer, hash-chained audit history, and authorized event ingest."
+    diagrams={appDiagrams}
+    initialVisible={3}
+    moreLabel="Explore semantic layer, audit history, retention, and device adapter diagrams"
+    docsHref={publishedDocs}
+    docsLabel="Open GoliathApp docs"
+  />
+
+  <section class="section" aria-labelledby="platform-manifest-heading">
     <div class="wrap">
-      <h2>Verified capabilities from the manifest</h2>
+      <h2 id="platform-manifest-heading">Verified capabilities from the manifest</h2>
+      <Markdown source={platform.description} />
       <div class="feature-grid">
         {
           highlighted.map((feature) => (
