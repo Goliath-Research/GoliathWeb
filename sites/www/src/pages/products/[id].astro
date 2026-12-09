@@ -74,9 +74,22 @@ const productDiagrams = diagramsForProduct(product.id);
       {
         product.id === "goliathalign" && (
           <p class="prose">
-            <strong>Current status:</strong> GoliathAlign is ready and working today for linear and pangenome
-            sequence alignment on both <strong>NVIDIA</strong> and <strong>AMD</strong> GPU platforms, with
-            continuous development to implement additional features and expand to other hardware platforms.
+            <strong>Current status:</strong> GoliathAlign is ready and working today for linear WGBS,
+            pangenome graph, and Nanopore long-read bacterial methylome alignment across Linux x86-64, Linux
+            ARM64, and macOS Apple Silicon on <strong>CPU</strong>, <strong>NVIDIA CUDA</strong>, and{" "}
+            <strong>AMD ROCm/HIP</strong>—portable across AWS, Azure, GCP, OCI, RunPod, and on-premises
+            clusters, with continuous development for additional platforms and hardware targets.
+          </p>
+        )
+      }
+      {
+        product.id === "goliathomics" && (
+          <p class="prose">
+            <strong>Compliance status:</strong> Built on <a href="/products/goliathapp/">GoliathApp</a>&apos;s
+            OpenBao-backed secrets, verified TLS, and audit foundation, GoliathOmics&apos;s HIPAA compliance
+            technical safeguards are partially implemented and nearing completion (alongside its risk analysis,
+            policy, workforce training, and BAA program). Use de-identified, synthetic, or non-human bacterial
+            data until formal sign-off.
           </p>
         )
       }

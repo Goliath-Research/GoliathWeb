@@ -47,15 +47,15 @@ const PRODUCT_DOMAIN_LABELS: Record<string, string> = {
   goliathcrop: "Agriculture & Field Trials",
   goliathfactory: "Manufacturing & Quality Ops",
   goliathrealty: "Real Estate Brokerage Ops",
-  goliathalign: "GPU Sequence Alignment",
-  "goliath-extractor": "DNA Methylation Extraction",
+  goliathalign: "Multi-Platform Sequence Alignment",
+  "goliath-extractor": "DNA Methylation & Base-Modification Extraction",
 };
 
 const PRODUCT_USER_SUMMARIES: Record<string, string> = {
   goliathapp:
-    "Reusable software foundation providing role-based access control, semantic data schemas, workflow orchestration, user-defined actions, and distributed compute workers.",
+    "Enterprise-hardened application platform with RBAC, OpenBao-backed secrets and Transit KEKs, verified TLS, semantic schemas, workflow orchestration, distributed workers, and extensibility for HIPAA-compliant child apps.",
   goliathomics:
-    "Bioinformatics workflow application built on GoliathApp that orchestrates sequencing pipelines using GoliathAlign, GoliathExtractor, and domain process packs.",
+    "Bioinformatics workflow application built on GoliathApp orchestrating bisulfite, pangenome, and Nanopore long-read pipelines with GoliathAlign and GoliathExtractor; HIPAA compliance is partially implemented on GoliathApp and nearing completion.",
   goliathgroundstation:
     "Launch operations and ground-station monitoring application on GoliathApp with telemetry gateway ingest, OPC fan-out, and operator identity.",
   goliathcrop:
@@ -65,9 +65,9 @@ const PRODUCT_USER_SUMMARIES: Record<string, string> = {
   goliathrealty:
     "Planned real estate brokerage application on GoliathApp for brokers, agents, and clients: listings, transactions, compliance review, escrow ledger, and commissions.",
   goliathalign:
-    "Ready-to-use GPU sequence aligner working for both linear and pangenome alignment on NVIDIA and AMD platforms, with continuous development for new features and hardware.",
+    "Ready-to-use Mojo sequence aligner for linear WGBS, pangenome graphs, and Nanopore bacterial long-read methylomes across CPU, NVIDIA CUDA, and AMD ROCm/HIP on major clouds and on-prem clusters.",
   "goliath-extractor":
-    "Ready-to-use high-performance methylation extraction tool (an optimized fork of MethylDackel) that runs standalone from the command line or inside GoliathOmics workflows.",
+    "Standalone dual-mode native C extractor supporting bisulfite methylation (CG, CHG, CHH) and native HTSlib MM/ML modBAM extraction (m6A, m4C, 5mC, 5hmC) for bacterial gDNA and long reads into Zstd HDF5.",
 };
 
 export function categoryLabel(category: string): string {

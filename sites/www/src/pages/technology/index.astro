@@ -56,10 +56,10 @@ const techDiagrams = featuredDiagramsById([
       </p>
       <p class="prose">
         Across scientific research, agriculture, and industrial operations, teams repeatedly need the same
-        foundational software machinery: multi-tenant identity and role-based access control, structured data
-        and action vocabularies, multi-step workflow orchestration, and distributed worker execution.
-        <strong>{platform.name}</strong> implements that shared foundation so domain applications do not have to
-        rebuild it from scratch.
+        foundational software machinery: multi-tenant identity and role-based access control, OpenBao secret
+        management, structured data and action vocabularies, multi-step workflow orchestration, and
+        distributed worker execution. <strong>{platform.name}</strong> implements that hardened shared
+        foundation—and is extensible for HIPAA compliance in regulated child applications.
       </p>
       <div class="cta-row">
         <a class="btn btn-primary" href="/partnerships/">Propose a pilot or validation workflow</a>
@@ -104,8 +104,8 @@ const techDiagrams = featuredDiagramsById([
           <p class="eyebrow">Platform Layer</p>
           <h3>{platform.name}</h3>
           <p>
-            Handles organization and project permissions, dispatches workflow jobs to remote compute workers,
-            and records structured execution state.
+            Manages RBAC, OpenBao-backed secrets and Transit key encryption, verified TLS, scoped worker
+            credentials, and compliance hooks extensible to HIPAA child apps.
           </p>
           <p><a href="/platform/">Platform details</a></p>
         </article>
@@ -113,8 +113,9 @@ const techDiagrams = featuredDiagramsById([
           <p class="eyebrow">Domain Application</p>
           <h3>{omics.name}</h3>
           <p>
-            Extends {platform.name} with genomics schemas, {omicsSummary.omicsActionCount} registered
-            <code>omics</code>-namespace actions, and domain process packs.
+            Extends {platform.name} with genomics schemas, {omicsSummary.omicsActionCount} registered{" "}
+            <code>omics</code>-namespace actions, and domain process packs—with HIPAA compliance partially
+            implemented and nearing completion.
           </p>
           <p><a href="/omics/">Explore {omics.name}</a></p>
         </article>
@@ -122,11 +123,11 @@ const techDiagrams = featuredDiagramsById([
           <p class="eyebrow">Standalone Compute Utilities · Ready Now</p>
           <h3>{align.name} &amp; {extractor.name}</h3>
           <p>
-            <strong>{align.name}</strong> is ready and working today for both <strong>linear</strong> and{" "}
-            <strong>pangenome</strong> alignment on <strong>NVIDIA</strong> and <strong>AMD</strong> GPU
-            platforms, with continuous development to implement additional features and expand to other
-            platforms. <strong>{extractor.name}</strong> is a performance-optimized fork of MethylDackel
-            focused on methylation extraction.
+            <strong>{align.name}</strong> runs linear WGBS, pangenome graph, and Nanopore long-read bacterial
+            methylome alignment across CPU, <strong>NVIDIA CUDA</strong>, and <strong>AMD ROCm/HIP</strong>{" "}
+            on major clouds and on-prem clusters. <strong>{extractor.name}</strong> is a dual-mode native C
+            extractor supporting bisulfite (CG/CHG/CHH) and direct HTSlib <code>--mod-bam</code> extraction
+            (m6A, m4C, 5mC, 5hmC) into Zstd HDF5.
           </p>
           <p>
             <a href={`/products/${align.id}/`}>{align.name}</a> ·{" "}

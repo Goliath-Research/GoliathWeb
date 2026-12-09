@@ -45,10 +45,11 @@ const homeDiagrams = featuredDiagramsById([
             </p>
             <h2>One open core — apps inherit it all</h2>
             <p>
-              <strong>GoliathApp</strong> gives every child application RBAC, schema-driven editors, visual
-              workflows, audit trails, and distributed workers. <strong>GoliathOmics</strong> delivers a
-              shared multi-omics informatics layer (methylation, RNA-seq, proteomics) with zero per-seat
-              licensing.
+              <strong>GoliathApp</strong> gives every child application RBAC, OpenBao-backed secrets management,
+              schema-driven editors, visual workflows, audit trails, and distributed workers—extensible for
+              HIPAA-compliant child apps. <strong>GoliathOmics</strong> delivers a shared multi-omics
+              informatics layer (methylation, native modBAM, RNA-seq, proteomics) with zero per-seat
+              licensing and HIPAA compliance nearing completion.
             </p>
           </div>
           <div class="cta-row">
@@ -188,9 +189,9 @@ const homeDiagrams = featuredDiagramsById([
               <span>
                 <h2>GoliathAlign</h2>
                 <p>
-                  Ready, standalone GPU sequence alignment tool working for both linear and pangenome alignment
-                  on NVIDIA and AMD platforms, under continuous development for additional features and
-                  platform expansion.
+                  Ready, standalone Mojo sequence aligner for linear WGBS, pangenome graphs, and Nanopore
+                  long-read bacterial methylomes across CPU, NVIDIA CUDA, and AMD ROCm/HIP—portable across
+                  major clouds and on-prem hardware.
                 </p>
               </span>
             </a>
@@ -201,8 +202,9 @@ const homeDiagrams = featuredDiagramsById([
               <span>
                 <h2>GoliathExtractor</h2>
                 <p>
-                  Standalone open-source bioinformatics utility: a performance-optimized fork of MethylDackel
-                  focused on methylation extraction.
+                  Standalone native C extractor supporting both bisulfite (CG/CHG/CHH) and direct HTSlib{" "}
+                  <code>--mod-bam</code> extraction (m6A, m4C, 5mC, 5hmC) for bacterial gDNA and long reads
+                  with Zstd HDF5 and JSON QC contracts.
                 </p>
               </span>
             </a>
@@ -238,8 +240,9 @@ const homeDiagrams = featuredDiagramsById([
               <span>
                 <h2>GoliathApp (Platform Initiative)</h2>
                 <p>
-                  The shared application platform: role-based access control, declarative semantic schemas, a
-                  workflow engine, user-defined actions, and distributed workers.
+                  The enterprise-hardened application platform: RBAC, OpenBao secrets and Transit key
+                  management, verified TLS, semantic schemas, a workflow engine, user-defined actions, and
+                  extensibility for HIPAA-compliant child apps.
                 </p>
               </span>
             </a>
@@ -251,7 +254,8 @@ const homeDiagrams = featuredDiagramsById([
                 <h2>GoliathOmics (Genomics Reference Application)</h2>
                 <p>
                   Genomics and bioinformatics workflows built on GoliathApp, integrating GoliathAlign,
-                  GoliathExtractor, and domain process packs.
+                  GoliathExtractor, and domain process packs—with HIPAA compliance partially implemented and
+                  nearing completion.
                 </p>
               </span>
             </a>
@@ -353,27 +357,27 @@ const homeDiagrams = featuredDiagramsById([
           </p>
         </article>
         <article class="benefit-card">
-          <span class="chip">Shared Core</span>
-          <h3>Inherit the whole authoring UI</h3>
+          <span class="chip">Enterprise &amp; OpenBao</span>
+          <h3>Inherit UI, secrets, and compliance hooks</h3>
           <p>
-            Every app built on GoliathApp gets RBAC, schema-driven editors, visual workflows, audit history,
-            and distributed workers out of the box.
+            Every app built on GoliathApp inherits RBAC, OpenBao-backed secrets and Transit encryption,
+            verified TLS, schema-driven editors, visual workflows, and hooks to layer HIPAA compliance.
           </p>
         </article>
         <article class="benefit-card">
-          <span class="chip">Multi-Omics &amp; GPU Portable</span>
-          <h3>One informatics layer across assays &amp; GPUs</h3>
+          <span class="chip">Multi-Cloud &amp; Hardware</span>
+          <h3>One informatics layer across assays &amp; platforms</h3>
           <p>
-            Run methylation, RNA-seq, and proteomics on one platform, accelerated by GoliathAlign on both
-            NVIDIA CUDA and AMD ROCm hardware.
+            Run bisulfite, Nanopore modBAM, RNA-seq, and proteomics on one platform, powered by GoliathAlign
+            across CPU, NVIDIA CUDA, and AMD ROCm/HIP on major clouds and on-prem clusters.
           </p>
         </article>
         <article class="benefit-card">
-          <span class="chip">Audit &amp; SaMD Ready</span>
-          <h3>Built-in provenance from discovery to pivotal</h3>
+          <span class="chip">HIPAA &amp; SaMD Path</span>
+          <h3>Built-in provenance nearing full HIPAA completion</h3>
           <p>
-            Hash-chained history, QC auto-remediation, locked validation partitions, and reproducible bundles
-            turn early pipelines into regulated-ready assets.
+            Hash-chained history, QC auto-remediation, sealed validation partitions, and GoliathOmics HIPAA
+            technical safeguards (partially implemented, nearing completion) bridge research to clinic.
           </p>
         </article>
       </div>

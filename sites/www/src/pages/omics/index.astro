@@ -21,23 +21,25 @@ const omicsDiagrams = diagramsForProduct("goliathomics");
 
 <Layout
   title="GoliathOmics"
-  description="GoliathOmics is an open-source multi-omics informatics layer for DNA methylation, RNA-seq, and proteomics—shared from day one with zero per-seat licensing."
+  description="GoliathOmics is an open-source multi-omics informatics layer for DNA methylation, native --mod-bam, RNA-seq, and proteomics—shared from day one with zero per-seat licensing and HIPAA compliance nearing completion."
 >
   <section class="hero">
     <div class="wrap">
       <p class="eyebrow">Open-Source Multi-Omics Platform · Built on GoliathApp</p>
       <h1>{omics.name}</h1>
       <p class="lede">
-        One open-source informatics layer for DNA methylation, RNA-seq, and proteomics—shared by labs,
-        cohorts, and incubators from day one, instead of every team building its own pipelines from scratch.
+        One open-source informatics layer for DNA methylation, native long-read base modifications, RNA-seq,
+        and proteomics—shared by labs, cohorts, and incubators from day one, instead of every team building its
+        own pipelines from scratch.
       </p>
 
       <div class="pitch-callout">
-        <p class="eyebrow">Why GoliathOmics</p>
+        <p class="eyebrow">Why GoliathOmics · HIPAA compliance in active completion</p>
         <p>
-          <strong>Zero per-seat license fees.</strong> Deploy one governed, audit-ready platform that every
-          research group or portfolio company can run immediately—and extend with modular assay packs as new
-          protocols or SBIR/STTR-funded studies come online.
+          <strong>Zero per-seat license fees.</strong> Deploy one governed, OpenBao-secured platform built on{" "}
+          <a href="/platform/">GoliathApp</a>. Omics-level HIPAA technical safeguards are partially implemented
+          today with the remaining PHI controls, policies, risk analysis, training, and BAA program nearing
+          completion (use de-identified, synthetic, or non-human data until formal sign-off).
         </p>
       </div>
 
@@ -116,12 +118,14 @@ const omicsDiagrams = diagramsForProduct("goliathomics");
     <div class="wrap">
       <h2 id="omics-stack-heading">How {omics.name} fits into the Goliath stack</h2>
       <p class="prose">
-        <strong>{omics.name}</strong> inherits role-based access control, visual workflow authoring,
-        semantic queries, and distributed workers from <a href="/platform/">GoliathApp</a>, and integrates
-        two ready, standalone open-source utilities:{" "}
-        <a href={`/products/${align.id}/`}>{align.name}</a> (linear and pangenome alignment on NVIDIA and AMD
-        GPUs) and <a href={`/products/${extractor.id}/`}>{extractor.name}</a> (high-throughput methylation
-        extraction), plus domain process packs.
+        <strong>{omics.name}</strong> inherits role-based access control, OpenBao secret management, verified
+        TLS, visual workflow authoring, semantic queries, and distributed workers from{" "}
+        <a href="/platform/">GoliathApp</a>—giving Omics the extensible foundation for its in-progress HIPAA
+        compliance layer. It also integrates two ready, standalone open-source utilities:{" "}
+        <a href={`/products/${align.id}/`}>{align.name}</a> (linear, pangenome, and Nanopore long-read
+        alignment across CPU, NVIDIA, and AMD hardware on major clouds) and{" "}
+        <a href={`/products/${extractor.id}/`}>{extractor.name}</a> (dual-mode native C bisulfite and{" "}
+        <code>--mod-bam</code> extraction for m6A, m4C, 5mC, and 5hmC), plus domain process packs.
       </p>
       <p class="prose">
         {align.name} and {extractor.name} also run completely standalone on the command line with zero

@@ -20,7 +20,7 @@ const VALUE_PROPS: Record<string, ProductValueProp> = {
   goliathomics: {
     headline: "One shared open-source informatics layer — instead of every lab or startup building from scratch",
     summary:
-      "GoliathOmics gives biotech incubators, academic cores, and biomarker teams a single open-source platform for DNA methylation, RNA-seq, and proteomics from day one, with zero per-seat license fees.",
+      "GoliathOmics gives biotech incubators, academic cores, and biomarker teams a single open-source platform for DNA methylation (WGBS/EM-seq and native --mod-bam), RNA-seq, and proteomics from day one, with zero per-seat license fees and HIPAA compliance actively nearing completion.",
     benefits: [
       {
         tag: "Shared Service",
@@ -36,9 +36,9 @@ const VALUE_PROPS: Record<string, ProductValueProp> = {
       },
       {
         tag: "Multi-Omics",
-        title: "Methylation, RNA-seq, and proteomics under one roof",
+        title: "Methylation, native --mod-bam, RNA-seq, and proteomics",
         description:
-          "Run WGBS, EM-Seq, cfDNA, RNA expression, and mass-spec proteomics on one unified feature seam, permission model, and execution engine.",
+          "Run bisulfite WGBS/EM-seq, Nanopore bacterial gDNA native base modification (--mod-bam for m6A, m4C, 5mC, 5hmC), RNA expression, and mass-spec proteomics on one unified feature seam, permission model, and execution engine.",
       },
       {
         tag: "Modular Packs",
@@ -54,9 +54,15 @@ const VALUE_PROPS: Record<string, ProductValueProp> = {
       },
       {
         tag: "Hardware Freedom",
-        title: "GPU-accelerated on both NVIDIA and AMD",
+        title: "Portable across NVIDIA, AMD, CPU, and major clouds",
         description:
-          "Integrates standalone GoliathAlign (CUDA and ROCm) and GoliathExtractor so teams avoid single-vendor cloud or hardware lock-in.",
+          "Integrates standalone GoliathAlign (NVIDIA CUDA, AMD ROCm/HIP, and CPU across AWS, Azure, GCP, OCI, RunPod, and on-prem) and GoliathExtractor so teams avoid single-vendor cloud or hardware lock-in.",
+      },
+      {
+        tag: "HIPAA In Progress",
+        title: "HIPAA compliance partially implemented, nearing completion",
+        description:
+          "Built on GoliathApp's OpenBao-hardened secrets and TLS foundation with core technical safeguards partially implemented and the remaining PHI controls, policies, risk analysis, training, and BAA program in active completion (de-identified, synthetic, or non-human data until formal sign-off).",
       },
     ],
     audiences: [
@@ -78,9 +84,9 @@ const VALUE_PROPS: Record<string, ProductValueProp> = {
     ],
   },
   goliathapp: {
-    headline: "One open, enterprise-grade core — every app built on it inherits the full authoring UI",
+    headline: "One open, enterprise-hardened core — every app built on it inherits the UI and security foundation",
     summary:
-      "Stop spending months rebuilding authentication, role permissions, workflow queues, and admin screens. Add only your domain classes, data, and worker code.",
+      "Stop spending months rebuilding authentication, OpenBao secret management, role permissions, workflow queues, and admin screens. Add your domain classes, data, compliance overlays, and worker code on one hardened platform.",
     benefits: [
       {
         tag: "Full UI Inheritance",
@@ -89,10 +95,16 @@ const VALUE_PROPS: Record<string, ProductValueProp> = {
           "Every child application automatically receives schema-driven data grids, property grids, tree editors, and a visual workflow designer from the Meta class model.",
       },
       {
-        tag: "Enterprise Core",
-        title: "RBAC, audit history, and electronic signatures built in",
+        tag: "Enterprise Security",
+        title: "OpenBao secrets, verified TLS, RBAC, and audit history built in",
         description:
-          "Role-based access control, hash-chained Meta object change history, workflow run retention with legal holds, and signed actions ship out of the box.",
+          "Self-hosted OpenBao (via a pluggable vault provider registry) manages platform secrets, Transit key-encryption keys, and short-lived PostgreSQL logins alongside verified TLS, task-scoped worker storage credentials, hash-chained history, legal holds, and electronic signatures.",
+      },
+      {
+        tag: "Compliance Ready",
+        title: "Extensible foundation for HIPAA-compliant child apps",
+        description:
+          "Provides access audit hooks, output-schema validation, and immutable provenance so regulated child applications can layer domain-specific HIPAA technical safeguards without rebuilding core platform security.",
       },
       {
         tag: "Fast Pilots",
@@ -121,21 +133,21 @@ const VALUE_PROPS: Record<string, ProductValueProp> = {
     ],
   },
   goliathalign: {
-    headline: "High-throughput GPU sequence alignment without single-vendor hardware lock-in",
+    headline: "High-throughput sequence alignment across major clouds and GPU/CPU hardware",
     summary:
-      "Run linear and pangenome sequence alignment today on both NVIDIA CUDA and AMD ROCm GPUs from a single standalone open-source binary.",
+      "Run linear WGBS, pangenome graph, and Nanopore long-read bacterial methylome alignment from a single MIT-licensed Mojo toolkit on CPU, NVIDIA CUDA, and AMD ROCm/HIP.",
     benefits: [
       {
-        tag: "Cross-Vendor GPU",
-        title: "Runs on both NVIDIA and AMD GPUs",
+        tag: "Multi-Platform & Cloud",
+        title: "Runs across NVIDIA, AMD, CPU & major clouds",
         description:
-          "Avoid paying a hardware monopoly tax—deploy on available NVIDIA or AMD GPU nodes with portable Mojo kernels.",
+          "Deploy on Linux x86-64, Linux ARM64, and macOS Apple Silicon across CPU, NVIDIA CUDA, and AMD ROCm/HIP via Mojo DeviceContext—portable across AWS, Azure, GCP, OCI, RunPod, and on-premises clusters.",
       },
       {
-        tag: "Linear + Pangenome",
-        title: "One tool for linear WGBS and pangenome graphs",
+        tag: "Linear, Pangenome & Long-Read",
+        title: "One toolkit for bisulfite, graphs, and Nanopore methylomes",
         description:
-          "Supports both classical linear bisulfite alignment and pangenome graph alignment without juggling separate incompatible toolchains.",
+          "Combines linear bisulfite alignment (MojoFq2bamMeth), pangenome graphs (MojoGiraffe), and MIT-licensed Nanopore bacterial long-read alignment and motif profiling (MojoLongReadAlign and MojoMotifProfile).",
       },
       {
         tag: "Standalone",
@@ -146,15 +158,21 @@ const VALUE_PROPS: Record<string, ProductValueProp> = {
     ],
   },
   "goliath-extractor": {
-    headline: "Faster, cleaner DNA methylation extraction that drops straight into existing workflows",
+    headline: "Native C DNA methylation and MM/ML base-modification extraction into Zstd HDF5",
     summary:
-      "A performance-optimized fork of MethylDackel that produces compact, analysis-ready methylation outputs on the command line or inside GoliathOmics.",
+      "An independent dual-mode C engine supporting both bisulfite sequencing (CG, CHG, CHH) and native HTSlib MM/ML modBAM extraction (m6A, m4C, 5mC, 5hmC) for bacterial gDNA and long reads.",
     benefits: [
       {
-        tag: "Throughput",
-        title: "Optimized for large whole-genome cohorts",
+        tag: "Native --mod-bam",
+        title: "Bacterial gDNA and long-read m6A, m4C, 5mC, and 5hmC",
         description:
-          "Engineered for high-throughput WGBS and EM-Seq cohorts where legacy extractors become a storage and wall-clock bottleneck.",
+          "Parses SAM/BAM MM and ML modification tags directly via HTSlib across chromosomes and plasmids with configurable --mod-contexts and probability thresholds—no bisulfite conversion required.",
+      },
+      {
+        tag: "Bisulfite & HDF5",
+        title: "Bisulfite contexts, sidecars, and Zstd HDF5 outputs",
+        description:
+          "Extracts strand-specific CG, CHG, and CHH counts with overlap clipping, compact 12-byte HDF5 datasets, read-level pattern and CpG haplotype sidecars, and standardized QC manifests.",
       },
       {
         tag: "Standalone CLI",
@@ -166,7 +184,7 @@ const VALUE_PROPS: Record<string, ProductValueProp> = {
         tag: "Reproducible",
         title: "Open-source and version-pinned releases",
         description:
-          "Published with reproducible release tarballs and automated parity checks so longitudinal studies stay consistent.",
+          "Published with reproducible release tarballs (v2026.12.1) and automated container smoke checks so longitudinal studies stay consistent.",
       },
     ],
   },
