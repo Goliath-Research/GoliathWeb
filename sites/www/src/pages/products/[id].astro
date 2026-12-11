@@ -76,10 +76,12 @@ const productDiagrams = diagramsForProduct(product.id);
           <p class="prose">
             <strong>Current status:</strong> GoliathAlign is in alpha. Linear WGBS and pangenome graph alignment run in
             Mojo; Nanopore long-read bacterial methylome alignment currently runs on Python engines (Mojo
-            kernels are in development). Targets include Linux x86-64, Linux
-            ARM64, and macOS Apple Silicon on <strong>CPU</strong>, <strong>NVIDIA CUDA</strong>, and{" "}
-            <strong>AMD ROCm/HIP</strong>—portable across AWS, Azure, GCP, OCI, RunPod, and on-premises
-            clusters, with continuous development for additional platforms and hardware targets.
+            kernels are in development). Because it is written in Mojo, GoliathAlign supports every platform Modular reports for
+            Mojo and MAX—<strong>NVIDIA</strong>, <strong>AMD</strong>, <strong>Apple silicon</strong>,
+            <strong>AWS Trainium</strong>, <strong>Google TPU</strong>, <strong>Broadcom</strong>, and
+            more—across AWS, Azure, GCP, OCI, RunPod, and on-premises clusters. Our hardware is limited, so we
+            test directly on CPU (Linux x86-64 and ARM64), NVIDIA CUDA, and AMD ROCm/HIP; other targets rely on
+            Modular&apos;s platform support and have not been benchmarked by us.
           </p>
         )
       }

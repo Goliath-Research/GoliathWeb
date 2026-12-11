@@ -124,8 +124,10 @@ const techDiagrams = featuredDiagramsById([
           <h3>{align.name} &amp; {extractor.name}</h3>
           <p>
             <strong>{align.name}</strong> runs linear WGBS and pangenome graph alignment in Mojo, plus Nanopore long-read bacterial
-            methylome alignment (Python engines today; Mojo kernels in development), across CPU, <strong>NVIDIA CUDA</strong>, and <strong>AMD ROCm/HIP</strong>{" "}
-            on major clouds and on-prem clusters. <strong>{extractor.name}</strong> is a dual-mode native C
+            methylome alignment (Python engines today; Mojo kernels in development), on major clouds and on-prem clusters. Its Mojo
+            code targets every platform Modular supports (NVIDIA, AMD, Apple silicon, AWS Trainium, Google
+            TPU, Broadcom, and more); we test directly on CPU, <strong>NVIDIA</strong>, and{" "}
+            <strong>AMD</strong>. <strong>{extractor.name}</strong> is a dual-mode native C
             extractor supporting bisulfite (CG/CHG/CHH) and direct HTSlib <code>--mod-bam</code> extraction
             (m6A, m4C, 5mC, 5hmC) into Zstd HDF5.
           </p>

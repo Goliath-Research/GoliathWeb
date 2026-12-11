@@ -56,7 +56,7 @@ const VALUE_PROPS: Record<string, ProductValueProp> = {
         tag: "Hardware Freedom",
         title: "Portable across NVIDIA, AMD, CPU, and major clouds",
         description:
-          "Integrates standalone GoliathAlign (NVIDIA CUDA, AMD ROCm/HIP, and CPU across AWS, Azure, GCP, OCI, RunPod, and on-prem) and GoliathExtractor so teams avoid single-vendor cloud or hardware lock-in.",
+          "Integrates standalone GoliathAlign (Mojo, portable to every platform Modular supports across AWS, Azure, GCP, OCI, RunPod, and on-prem) and GoliathExtractor so teams avoid single-vendor cloud or hardware lock-in.",
       },
       {
         tag: "HIPAA In Progress",
@@ -135,13 +135,13 @@ const VALUE_PROPS: Record<string, ProductValueProp> = {
   goliathalign: {
     headline: "High-throughput sequence alignment across major clouds and GPU/CPU hardware",
     summary:
-      "Run linear WGBS, pangenome graph, and Nanopore long-read bacterial methylome alignment on CPU, NVIDIA CUDA, and AMD ROCm/HIP, with Mojo linear and graph aligners (long-read alignment currently runs on Python engines).",
+      "Run linear WGBS, pangenome graph, and Nanopore long-read bacterial methylome alignment, with Mojo linear and graph aligners that run on every platform Modular supports (long-read alignment currently runs on Python engines).",
     benefits: [
       {
         tag: "Multi-Platform & Cloud",
-        title: "Runs across NVIDIA, AMD, CPU & major clouds",
+        title: "Every platform Modular supports, across major clouds",
         description:
-          "Deploy on Linux x86-64, Linux ARM64, and macOS Apple Silicon across CPU, NVIDIA CUDA, and AMD ROCm/HIP via Mojo DeviceContext—portable across AWS, Azure, GCP, OCI, RunPod, and on-premises clusters.",
+          "The Mojo code targets every platform Modular reports for Mojo and MAX—NVIDIA, AMD, Apple silicon, AWS Trainium, Google TPU, Broadcom, and more—across AWS, Azure, GCP, OCI, RunPod, and on-premises clusters. With limited hardware on hand, we test directly on CPU, NVIDIA, and AMD.",
       },
       {
         tag: "Linear, Pangenome & Long-Read",
