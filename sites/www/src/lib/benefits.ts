@@ -135,7 +135,7 @@ const VALUE_PROPS: Record<string, ProductValueProp> = {
   goliathalign: {
     headline: "High-throughput sequence alignment across major clouds and GPU/CPU hardware",
     summary:
-      "Run linear WGBS, pangenome graph, and Nanopore long-read bacterial methylome alignment, with Mojo linear and graph aligners that run on every platform Modular supports (long-read alignment currently runs on Python engines).",
+      "Run linear WGBS, pangenome graph, and Nanopore long-read bacterial methylome alignment, with Mojo linear, graph, and long-read aligners that run on every platform Modular supports.",
     benefits: [
       {
         tag: "Multi-Platform & Cloud",
@@ -147,7 +147,7 @@ const VALUE_PROPS: Record<string, ProductValueProp> = {
         tag: "Linear, Pangenome & Long-Read",
         title: "One toolkit for bisulfite, graphs, and Nanopore methylomes",
         description:
-          "Combines Mojo linear bisulfite alignment (MojoFq2bamMeth) and pangenome graph mapping (MojoGiraffe, with vg giraffe as the default CPU graph engine) with MIT-licensed Nanopore bacterial long-read alignment and motif profiling. Long-read alignment currently runs on Python engines; Mojo kernels are in development.",
+          "Combines Mojo linear bisulfite alignment (MojoFq2bamMeth) and pangenome graph mapping (MojoGiraffe, with vg giraffe as the default CPU graph engine) with MIT-licensed Nanopore bacterial long-read alignment and motif profiling (MojoLongReadAlign and MojoMotifProfile), which run in native Mojo by default and are validated directly on CPU and AMD ROCm.",
       },
       {
         tag: "Standalone",

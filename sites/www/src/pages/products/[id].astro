@@ -74,9 +74,10 @@ const productDiagrams = diagramsForProduct(product.id);
       {
         product.id === "goliathalign" && (
           <p class="prose">
-            <strong>Current status:</strong> GoliathAlign is in alpha. Linear WGBS and pangenome graph alignment run in
-            Mojo; Nanopore long-read bacterial methylome alignment currently runs on Python engines (Mojo
-            kernels are in development). Because it is written in Mojo, GoliathAlign supports every platform Modular reports for
+            <strong>Current status:</strong> GoliathAlign is in alpha. Linear WGBS alignment, pangenome graph alignment,
+            and Nanopore long-read bacterial methylome alignment and motif profiling (MojoLongReadAlign and
+            MojoMotifProfile) run in Mojo by default; the long-read Mojo engines are validated directly on CPU
+            and AMD ROCm, with byte-identical output. Because it is written in Mojo, GoliathAlign supports every platform Modular reports for
             Mojo and MAX—<strong>NVIDIA</strong>, <strong>AMD</strong>, <strong>Apple silicon</strong>,
             <strong>AWS Trainium</strong>, <strong>Google TPU</strong>, <strong>Broadcom</strong>, and
             more—across AWS, Azure, GCP, OCI, RunPod, and on-premises clusters. Our hardware is limited, so we
