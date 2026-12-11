@@ -59,10 +59,10 @@ const VALUE_PROPS: Record<string, ProductValueProp> = {
           "Integrates standalone GoliathAlign (Mojo, portable to every platform Modular supports across AWS, Azure, GCP, OCI, RunPod, and on-prem) and GoliathExtractor so teams avoid single-vendor cloud or hardware lock-in.",
       },
       {
-        tag: "HIPAA In Progress",
-        title: "HIPAA technical safeguards in progress (Phase 0 foundations)",
+        tag: "HIPAA Planned / In Progress",
+        title: "HIPAA compliance planned and in progress",
         description:
-          "Built on GoliathApp's security foundation. Phase 0 foundations are done; most Omics-specific technical safeguards, the risk analysis, policies, workforce training, and BAA program are not yet complete, and no HIPAA certification is claimed. Not ready for identifiable patient data—use de-identified, synthetic, or non-human data only.",
+          "Built on GoliathApp's security foundation. Core technical safeguards are in progress, with remaining controls, testing, risk analysis, policies, workforce training, and BAA program still to finish. No HIPAA certification is claimed, and it is not ready for identifiable patient data—use de-identified, synthetic, or non-human data only.",
       },
     ],
     audiences: [
@@ -96,9 +96,9 @@ const VALUE_PROPS: Record<string, ProductValueProp> = {
       },
       {
         tag: "Enterprise Security",
-        title: "OpenBao-ready secrets, verified TLS, RBAC, and audit history",
+        title: "OpenBao-backed secrets, verified TLS, RBAC, and audit history",
         description:
-          "GoliathApp's security contract on main defines OpenBao Transit and KV providers (local key providers are refused in production), issued short-lived PostgreSQL logins, MFA step-up, break-glass access, task-scoped worker storage credentials, and hash-chained history, alongside verified TLS, legal holds, and electronic signatures. Production hosts are still being cut over to this build, so OpenBao-backed secrets are not yet live there.",
+          "GoliathApp's security contract on main defines OpenBao Transit and KV providers (local key providers are refused in production), issued short-lived PostgreSQL logins, MFA step-up, break-glass access, task-scoped worker storage credentials, and hash-chained history, alongside verified TLS, legal holds, and electronic signatures. The platform host serving app.goliathresearch.com and omics.goliathresearch.com runs on OpenBao-issued short-lived database logins, while restricted-field encryption on write (G1) is not yet wired.",
       },
       {
         tag: "Compliance Foundation",
@@ -126,9 +126,9 @@ const VALUE_PROPS: Record<string, ProductValueProp> = {
       },
       {
         tag: "Zero Lock-In",
-        title: "Open source on standard PostgreSQL",
+        title: "MIT-licensed open source on standard PostgreSQL",
         description:
-          "No proprietary database or per-seat SaaS tax—run on your own infrastructure, Neon, or any managed PostgreSQL host.",
+          "MIT-licensed (IP owned by Goliath Research Inc.) with no proprietary database or per-seat SaaS tax—run on your own infrastructure, Neon, or any managed PostgreSQL host.",
       },
     ],
   },
@@ -141,7 +141,7 @@ const VALUE_PROPS: Record<string, ProductValueProp> = {
         tag: "Multi-Platform & Cloud",
         title: "Every platform Modular supports, across major clouds",
         description:
-          "The Mojo code targets every platform Modular reports for Mojo and MAX—NVIDIA, AMD, Apple silicon, AWS Trainium, Google TPU, Broadcom, and more—across AWS, Azure, GCP, OCI, RunPod, and on-premises clusters. With limited hardware on hand, we test directly on CPU, NVIDIA, and AMD.",
+          "Ready and tested directly on CPU, NVIDIA, and AMD, awaiting availability of additional target hardware. The Mojo code targets every platform Modular reports for Mojo and MAX—NVIDIA, AMD, Apple silicon, AWS Trainium, Google TPU, Broadcom, and more—across AWS, Azure, GCP, OCI, RunPod, and on-premises clusters.",
       },
       {
         tag: "Linear, Pangenome & Long-Read",
@@ -158,13 +158,13 @@ const VALUE_PROPS: Record<string, ProductValueProp> = {
     ],
   },
   "goliath-extractor": {
-    headline: "Native C DNA methylation and MM/ML base-modification extraction into Zstd HDF5",
+    headline: "Native C extractor for DNA methylation and microbial gDNA into Zstd HDF5",
     summary:
-      "An independent dual-mode C engine supporting both bisulfite sequencing (CG, CHG, CHH) and native HTSlib MM/ML modBAM extraction (m6A, m4C, 5mC, 5hmC) for bacterial gDNA and long reads.",
+      "An independent dual-mode native C extractor for DNA methylation and microbial gDNA (not a fork of MethylDackel), supporting both bisulfite sequencing (CG, CHG, CHH) and native HTSlib MM/ML modBAM extraction (m6A, m4C, 5mC, 5hmC) for bacterial gDNA and long reads.",
     benefits: [
       {
         tag: "Native --mod-bam",
-        title: "Bacterial gDNA and long-read m6A, m4C, 5mC, and 5hmC",
+        title: "Microbial gDNA and long-read m6A, m4C, 5mC, and 5hmC",
         description:
           "Parses SAM/BAM MM and ML modification tags directly via HTSlib across chromosomes and plasmids with configurable --mod-contexts and probability thresholds—no bisulfite conversion required.",
       },
@@ -184,7 +184,7 @@ const VALUE_PROPS: Record<string, ProductValueProp> = {
         tag: "Reproducible",
         title: "Open-source and version-pinned releases",
         description:
-          "Published with reproducible release tarballs (v2026.12.1) and automated container smoke checks so longitudinal studies stay consistent.",
+          "Published with reproducible, version-pinned release tarballs on GitHub Releases and automated container smoke checks so longitudinal studies stay consistent.",
       },
     ],
   },

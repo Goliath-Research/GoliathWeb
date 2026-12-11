@@ -23,32 +23,37 @@ const highlighted = platform.features.filter((feature) =>
 const valueProp = valuePropFor("goliathapp");
 const appDiagrams = diagramsForProduct("goliathapp");
 const publishedDocs = platform.links.docs ? safeUrl(platform.links.docs) : undefined;
+const databasePopulationDocs = publishedDocs
+  ? `${publishedDocs.replace(/\/$/, "")}/database-population/`
+  : undefined;
+const databasePopulationSource = `${platform.links.repository.replace(/\/$/, "")}/blob/${platform.source.ref}/docs/database-population.md`;
 ---
 
 <Layout
   title="GoliathApp"
-  description="GoliathApp is an enterprise-hardened open core—every app built on it inherits an OpenBao-ready secrets and key contract, verified TLS, RBAC, editors, visual workflows, audit history, and hooks for HIPAA technical safeguards."
+  description="GoliathApp is an MIT-licensed, enterprise-hardened open core (IP owned by Goliath Research Inc.)—every app built on it inherits an OpenBao-backed secrets and key contract, verified TLS, RBAC, editors, visual workflows, audit history, and hooks for HIPAA technical safeguards."
 >
   <section class="hero">
     <div class="wrap">
-      <p class="eyebrow">Open Platform Core · {platform.name}</p>
+      <p class="eyebrow">Open Platform Core · {platform.name} · MIT-Licensed</p>
       <h1>{platform.name}</h1>
       <p class="lede">
-        One open core with an enterprise security foundation. Every application built on GoliathApp inherits
-        the full authoring UI, an OpenBao-ready secret and key-management contract, verified TLS,
-        role-based access control, workflow orchestration, and distributed workers—and can layer domain
-        HIPAA technical safeguards on top.
+        One MIT-licensed open core (IP owned by Goliath Research Inc.) with an enterprise security foundation.
+        Every application built on GoliathApp inherits the full authoring UI, an OpenBao-backed secret and
+        key-management contract, verified TLS, role-based access control, workflow orchestration, and
+        distributed workers—and can layer domain HIPAA technical safeguards on top.
       </p>
 
       <div class="pitch-callout">
         <p class="eyebrow">Security &amp; extensibility built into the core</p>
         <p>
           Reference applications like <strong>GoliathOmics</strong> and <strong>GoliathGroundStation</strong>
-          inherit RBAC, hash-chained audit history, and an OpenBao-ready secrets and Transit key contract
+          inherit RBAC, hash-chained audit history, and an OpenBao-backed secrets and Transit key contract
           (including issued short-lived PostgreSQL logins and task-scoped worker credentials) from{" "}
           <strong>{platform.name}</strong> <code>main</code>—the shared foundation for child apps to build
-          HIPAA technical safeguards. The OpenBao and short-lived-login features are implemented in the
-          platform code; current production hosts are still being cut over, so they are not yet in use there.
+          HIPAA technical safeguards. The platform host serving <code>app.goliathresearch.com</code> and{" "}
+          <code>omics.goliathresearch.com</code> runs on OpenBao-issued short-lived database logins, while
+          restricted-field encryption on write (G1) is not yet wired.
         </p>
       </div>
 
@@ -81,12 +86,20 @@ const publishedDocs = platform.links.docs ? safeUrl(platform.links.docs) : undef
             </a>
           )
         }
+        <a class="btn btn-ghost" href={databasePopulationDocs ?? databasePopulationSource} rel="noreferrer">
+          PostgreSQL population guide ↗
+        </a>
         <a class="btn btn-ghost" href={platform.links.repository} rel="noreferrer">Repository ↗</a>
         <a class="btn btn-ghost" href={brand.hosts.app}>app.goliathresearch.com</a>
       </div>
       <p class="note" style="margin-top: 0.9rem;">
         <code>app.goliathresearch.com</code> is the live GoliathApp platform host (the signed-in operator
-        portal). Live application hosts are listed on the <a href="/apps/">Apps</a> page.
+        portal). Live application hosts are listed on the <a href="/apps/">Apps</a> page. For schema apply and
+        seeding order, see the{" "}
+        <a href={databasePopulationDocs ?? databasePopulationSource} rel="noreferrer">
+          GoliathApp PostgreSQL database population docs
+        </a>{" "}
+        (<a href={databasePopulationSource} rel="noreferrer"><code>docs/database-population.md</code></a>).
       </p>
     </div>
   </section>

@@ -15,13 +15,17 @@ const extractor = requireProduct(products, "goliath-extractor");
 const processPacks = omics.features.find((feature) => /process pack/i.test(feature.title));
 const publishedDocs = omics.links.docs ? safeUrl(omics.links.docs) : undefined;
 const workflowDiagrams = publishedDocs ? `${publishedDocs.replace(/\/$/, "")}/workflows/` : undefined;
+const databasePopulationDocs = publishedDocs
+  ? `${publishedDocs.replace(/\/$/, "")}/architecture/database-population/`
+  : undefined;
+const databasePopulationSource = `${omics.links.repository.replace(/\/$/, "")}/blob/${omics.source.ref}/docs/architecture/database-population.md`;
 const valueProp = valuePropFor("goliathomics");
 const omicsDiagrams = diagramsForProduct("goliathomics");
 ---
 
 <Layout
   title="GoliathOmics"
-  description="GoliathOmics is an open-source multi-omics informatics layer for DNA methylation, native --mod-bam, RNA-seq, and proteomics—shared from day one with zero per-seat licensing. HIPAA technical safeguards are in progress; not for identifiable patient data."
+  description="GoliathOmics is an open-source multi-omics informatics layer for DNA methylation, native --mod-bam, RNA-seq, and proteomics—shared from day one with zero per-seat licensing. HIPAA compliance is planned/in progress; not yet certified for identifiable patient data."
 >
   <section class="hero">
     <div class="wrap">
@@ -34,13 +38,13 @@ const omicsDiagrams = diagramsForProduct("goliathomics");
       </p>
 
       <div class="pitch-callout">
-        <p class="eyebrow">Why GoliathOmics · HIPAA technical safeguards in progress</p>
+        <p class="eyebrow">Why GoliathOmics · HIPAA compliance planned / in progress</p>
         <p>
           <strong>Zero per-seat license fees.</strong> Deploy one governed platform built on{" "}
-          <a href="/platform/">GoliathApp</a>&apos;s security foundation. Omics-level HIPAA technical safeguards
-          are in progress (Phase 0 foundations only); the remaining controls, policies, risk analysis,
-          training, and BAA program are not complete, and no HIPAA certification is claimed. Use
-          de-identified, synthetic, or non-human data only—not identifiable patient data.
+          <a href="/platform/">GoliathApp</a>&apos;s security foundation. HIPAA compliance is planned and in
+          progress once remaining controls, testing, policies, risk analysis, training, and the BAA program
+          finish; no HIPAA certification is claimed yet. Use de-identified, synthetic, or non-human data
+          only—not identifiable patient data.
         </p>
       </div>
 
@@ -50,7 +54,7 @@ const omicsDiagrams = diagramsForProduct("goliathomics");
         {
           workflowDiagrams && (
             <a class="btn btn-ghost" href={workflowDiagrams} rel="noreferrer">
-              All 41 workflow diagrams ↗
+              All 43 workflow diagrams ↗
             </a>
           )
         }
@@ -61,6 +65,9 @@ const omicsDiagrams = diagramsForProduct("goliathomics");
             </a>
           )
         }
+        <a class="btn btn-ghost" href={databasePopulationDocs ?? databasePopulationSource} rel="noreferrer">
+          PostgreSQL population guide ↗
+        </a>
         <a class="btn btn-ghost" href={brand.hosts.omics}>omics.goliathresearch.com</a>
       </div>
     </div>
@@ -112,7 +119,7 @@ const omicsDiagrams = diagramsForProduct("goliathomics");
     initialVisible={3}
     moreLabel="Explore sample prep, deployment, and compiled DomainProgram workflow diagrams"
     docsHref={workflowDiagrams ?? publishedDocs}
-    docsLabel="Browse all 41 workflow diagrams"
+    docsLabel="Browse all 43 workflow diagrams"
   />
 
   <section class="section" aria-labelledby="omics-stack-heading">
@@ -121,13 +128,23 @@ const omicsDiagrams = diagramsForProduct("goliathomics");
       <p class="prose">
         <strong>{omics.name}</strong> inherits role-based access control, verified TLS, visual workflow authoring,
         semantic queries, and distributed workers from{" "}
-        <a href="/platform/">GoliathApp</a>, and is being moved onto its OpenBao-ready secrets contract—the
-        foundation for its in-progress HIPAA technical safeguards. It also integrates two standalone
-        open-source utilities:{" "}
-        <a href={`/products/${align.id}/`}>{align.name}</a> (linear, pangenome, and Nanopore long-read
-        alignment across CPU, NVIDIA, and AMD hardware on major clouds) and{" "}
-        <a href={`/products/${extractor.id}/`}>{extractor.name}</a> (dual-mode native C bisulfite and{" "}
+        <a href="/platform/">GoliathApp</a>. The platform host serving <code>app.goliathresearch.com</code> and{" "}
+        <code>omics.goliathresearch.com</code> runs on OpenBao-issued short-lived database logins, while
+        restricted-field encryption on write (G1) is not yet wired—part of the foundation for its planned and
+        in-progress HIPAA compliance program. It also integrates two standalone open-source utilities:{" "}
+        <a href={`/products/${align.id}/`}>{align.name}</a> (ready, tested on CPU, NVIDIA, and AMD, awaiting
+        availability of additional target hardware; linear, pangenome, and Nanopore long-read alignment) and{" "}
+        <a href={`/products/${extractor.id}/`}>{extractor.name}</a> (independent native C extractor for DNA
+        methylation and microbial gDNA, not a fork of MethylDackel, supporting bisulfite and{" "}
         <code>--mod-bam</code> extraction for m6A, m4C, 5mC, and 5hmC), plus domain process packs.
+      </p>
+      <p class="prose">
+        For how PostgreSQL schemas, Meta classes, and reference data are populated on top of GoliathApp, see
+        the{" "}
+        <a href={databasePopulationDocs ?? databasePopulationSource} rel="noreferrer">
+          GoliathOmics PostgreSQL database population guide
+        </a>{" "}
+        (<a href={databasePopulationSource} rel="noreferrer"><code>docs/architecture/database-population.md</code></a>).
       </p>
       <p class="prose">
         {align.name} and {extractor.name} also run completely standalone on the command line with zero

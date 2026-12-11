@@ -14,6 +14,7 @@ import {
   categoryLabel,
   emptyDependencyNote,
   productDomainLabel,
+  productLicenseLabel,
   productUserSummary,
   statusClass,
   statusLabel,
@@ -67,22 +68,32 @@ const productDiagrams = diagramsForProduct(product.id);
         <span class:list={["chip", statusClass(product.status, product.id)]}>
           {statusLabel(product.status, product.id)}
         </span>
-        <span class="chip">License: {product.license}</span>
+        <span class="chip">License: {productLicenseLabel(product.id, product.license)}</span>
       </p>
       <h1>{product.name}</h1>
       <p class="lede">{valueProp ? valueProp.headline : productUserSummary(product.id, product.tagline)}</p>
       {
+        product.id === "goliathapp" && (
+          <p class="prose">
+            <strong>Licensing &amp; OpenBao status:</strong> GoliathApp is MIT-licensed, with IP owned by
+            Goliath Research Inc. The platform host serving <code>app.goliathresearch.com</code> and{" "}
+            <code>omics.goliathresearch.com</code> runs on OpenBao-issued short-lived database logins, while
+            restricted-field encryption on write (G1) is not yet wired.
+          </p>
+        )
+      }
+      {
         product.id === "goliathalign" && (
           <p class="prose">
-            <strong>Current status:</strong> GoliathAlign is in alpha. Linear WGBS alignment, pangenome graph alignment,
-            and Nanopore long-read bacterial methylome alignment and motif profiling (MojoLongReadAlign and
-            MojoMotifProfile) run in Mojo by default; the long-read Mojo engines are validated directly on CPU
-            and AMD ROCm, with byte-identical output. Because it is written in Mojo, GoliathAlign supports every platform Modular reports for
-            Mojo and MAX—<strong>NVIDIA</strong>, <strong>AMD</strong>, <strong>Apple silicon</strong>,
+            <strong>Current status:</strong> GoliathAlign is ready and tested directly on CPU (Linux x86-64 and
+            ARM64), <strong>NVIDIA</strong> CUDA, and <strong>AMD</strong> ROCm/HIP, awaiting availability of
+            additional target hardware. Linear WGBS alignment, pangenome graph alignment, and Nanopore long-read
+            bacterial methylome alignment and motif profiling (MojoLongReadAlign and MojoMotifProfile) run in
+            Mojo by default; the long-read Mojo engines are validated directly on CPU and AMD ROCm, with
+            byte-identical output. Because it is written in Mojo, GoliathAlign targets every platform Modular
+            reports for Mojo and MAX—<strong>NVIDIA</strong>, <strong>AMD</strong>, <strong>Apple silicon</strong>,
             <strong>AWS Trainium</strong>, <strong>Google TPU</strong>, <strong>Broadcom</strong>, and
-            more—across AWS, Azure, GCP, OCI, RunPod, and on-premises clusters. Our hardware is limited, so we
-            test directly on CPU (Linux x86-64 and ARM64), NVIDIA CUDA, and AMD ROCm/HIP; other targets rely on
-            Modular&apos;s platform support and have not been benchmarked by us.
+            more—across AWS, Azure, GCP, OCI, RunPod, and on-premises clusters.
           </p>
         )
       }
@@ -90,10 +101,10 @@ const productDiagrams = diagramsForProduct(product.id);
         product.id === "goliathomics" && (
           <p class="prose">
             <strong>Compliance status:</strong> GoliathOmics is built on <a href="/products/goliathapp/">GoliathApp</a>&apos;s
-            security foundation, but its HIPAA technical safeguards are still in progress (Phase 0 foundations
-            only; most Omics-specific controls, the risk analysis, policies, workforce training, and BAA
-            program are not yet complete). It holds no HIPAA certification and is not ready for identifiable
-            patient data. Use de-identified, synthetic, or non-human bacterial data only.
+            security foundation, with HIPAA compliance planned and in progress once remaining controls, testing,
+            risk analysis, policies, workforce training, and the BAA program finish. It holds no HIPAA
+            certification yet and is not ready for identifiable patient data. Use de-identified, synthetic, or
+            non-human bacterial data only.
           </p>
         )
       }
@@ -113,7 +124,7 @@ const productDiagrams = diagramsForProduct(product.id);
         {
           workflowDiagrams && (
             <a class="btn btn-ghost" href={workflowDiagrams} rel="noreferrer">
-              All 41 workflow diagrams ↗
+              All 43 workflow diagrams ↗
             </a>
           )
         }
@@ -171,7 +182,7 @@ const productDiagrams = diagramsForProduct(product.id);
     initialVisible={3}
     moreLabel={`More ${product.name} diagrams`}
     docsHref={workflowDiagrams ?? publishedDocs ?? docsSource}
-    docsLabel={workflowDiagrams ? "Browse all 41 workflow diagrams" : `Open ${product.name} docs`}
+    docsLabel={workflowDiagrams ? "Browse all 43 workflow diagrams" : `Open ${product.name} docs`}
   />
 
   <section class="section">

@@ -57,9 +57,10 @@ const techDiagrams = featuredDiagramsById([
       <p class="prose">
         Across scientific research, agriculture, and industrial operations, teams repeatedly need the same
         foundational software machinery: multi-tenant identity and role-based access control, secret and key
-        management (OpenBao-ready), structured data and action vocabularies, multi-step workflow orchestration, and
-        distributed worker execution. <strong>{platform.name}</strong> implements that shared security
-        foundation—and child applications can build HIPAA technical safeguards on top of it.
+        management (OpenBao-backed), structured data and action vocabularies, multi-step workflow orchestration, and
+        distributed worker execution. <strong>{platform.name}</strong> (MIT-licensed, IP owned by Goliath
+        Research Inc.) implements that shared security foundation—and child applications can build HIPAA
+        technical safeguards on top of it.
       </p>
       <div class="cta-row">
         <a class="btn btn-primary" href="/partnerships/">Propose a pilot or validation workflow</a>
@@ -104,8 +105,11 @@ const techDiagrams = featuredDiagramsById([
           <p class="eyebrow">Platform Layer</p>
           <h3>{platform.name}</h3>
           <p>
-            Provides RBAC, an OpenBao-ready secrets and Transit key contract, verified TLS, scoped worker
-            credentials, and audit hooks child apps can extend. Production cutover to OpenBao is in progress.
+            Provides RBAC, an OpenBao-backed secrets and Transit key contract, verified TLS, scoped worker
+            credentials, and audit hooks child apps can extend. The platform host serving{" "}
+            <code>app.goliathresearch.com</code> and <code>omics.goliathresearch.com</code> runs on
+            OpenBao-issued short-lived database logins, while restricted-field encryption on write (G1) is not
+            yet wired.
           </p>
           <p><a href="/platform/">Platform details</a></p>
         </article>
@@ -114,8 +118,9 @@ const techDiagrams = featuredDiagramsById([
           <h3>{omics.name}</h3>
           <p>
             Extends {platform.name} with genomics schemas, {omicsSummary.omicsActionCount} registered{" "}
-            <code>omics</code>-namespace actions, and domain process packs—with HIPAA technical safeguards in progress
-            (Phase 0 foundations; not certified, not for identifiable patient data).
+            <code>omics</code>-namespace actions, and domain process packs—with HIPAA compliance planned and in
+            progress once remaining controls and testing finish (not yet certified for identifiable patient
+            data).
           </p>
           <p><a href="/omics/">Explore {omics.name}</a></p>
         </article>
@@ -123,12 +128,13 @@ const techDiagrams = featuredDiagramsById([
           <p class="eyebrow">Standalone Compute Utilities · Ready Now</p>
           <h3>{align.name} &amp; {extractor.name}</h3>
           <p>
-            <strong>{align.name}</strong> runs linear WGBS and pangenome graph alignment in Mojo, plus Nanopore long-read bacterial
-            methylome alignment and motif profiling (native Mojo by default; long-read validated on CPU and AMD ROCm), on major clouds and on-prem clusters. Its Mojo
-            code targets every platform Modular supports (NVIDIA, AMD, Apple silicon, AWS Trainium, Google
-            TPU, Broadcom, and more); we test directly on CPU, <strong>NVIDIA</strong>, and{" "}
-            <strong>AMD</strong>. <strong>{extractor.name}</strong> is a dual-mode native C
-            extractor supporting bisulfite (CG/CHG/CHH) and direct HTSlib <code>--mod-bam</code> extraction
+            <strong>{align.name}</strong> is ready and tested directly on CPU, <strong>NVIDIA</strong>, and{" "}
+            <strong>AMD</strong> (awaiting availability of additional target hardware). It runs linear WGBS and
+            pangenome graph alignment in Mojo, plus Nanopore long-read bacterial methylome alignment and motif
+            profiling (native Mojo by default; long-read validated on CPU and AMD ROCm), on major clouds and
+            on-prem clusters, targeting every platform Modular supports. <strong>{extractor.name}</strong> is an
+            independent dual-mode native C extractor for DNA methylation and microbial gDNA (not a fork of
+            MethylDackel) supporting bisulfite (CG/CHG/CHH) and direct HTSlib <code>--mod-bam</code> extraction
             (m6A, m4C, 5mC, 5hmC) into Zstd HDF5.
           </p>
           <p>
