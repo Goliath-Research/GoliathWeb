@@ -20,7 +20,7 @@ const VALUE_PROPS: Record<string, ProductValueProp> = {
   goliathomics: {
     headline: "One shared open-source informatics layer — instead of every lab or startup building from scratch",
     summary:
-      "GoliathOmics gives biotech incubators, academic cores, and biomarker teams a single open-source platform for DNA methylation (WGBS/EM-seq and native --mod-bam), RNA-seq, and proteomics from day one, with zero per-seat license fees and HIPAA compliance actively nearing completion.",
+      "GoliathOmics gives biotech incubators, academic cores, and biomarker teams a single open-source platform for DNA methylation (WGBS/EM-seq and native --mod-bam), RNA-seq, and proteomics from day one, with zero per-seat license fees. HIPAA technical safeguards are in progress; not for identifiable patient data.",
     benefits: [
       {
         tag: "Shared Service",
@@ -60,9 +60,9 @@ const VALUE_PROPS: Record<string, ProductValueProp> = {
       },
       {
         tag: "HIPAA In Progress",
-        title: "HIPAA compliance partially implemented, nearing completion",
+        title: "HIPAA technical safeguards in progress (Phase 0 foundations)",
         description:
-          "Built on GoliathApp's OpenBao-hardened secrets and TLS foundation with core technical safeguards partially implemented and the remaining PHI controls, policies, risk analysis, training, and BAA program in active completion (de-identified, synthetic, or non-human data until formal sign-off).",
+          "Built on GoliathApp's security foundation. Phase 0 foundations are done; most Omics-specific technical safeguards, the risk analysis, policies, workforce training, and BAA program are not yet complete, and no HIPAA certification is claimed. Not ready for identifiable patient data—use de-identified, synthetic, or non-human data only.",
       },
     ],
     audiences: [
@@ -84,9 +84,9 @@ const VALUE_PROPS: Record<string, ProductValueProp> = {
     ],
   },
   goliathapp: {
-    headline: "One open, enterprise-hardened core — every app built on it inherits the UI and security foundation",
+    headline: "One open core with an enterprise security foundation — every app built on it inherits the UI and security contract",
     summary:
-      "Stop spending months rebuilding authentication, OpenBao secret management, role permissions, workflow queues, and admin screens. Add your domain classes, data, compliance overlays, and worker code on one hardened platform.",
+      "Stop spending months rebuilding authentication, secret and key management, role permissions, workflow queues, and admin screens. Add your domain classes, data, compliance overlays, and worker code on one hardened platform.",
     benefits: [
       {
         tag: "Full UI Inheritance",
@@ -96,15 +96,15 @@ const VALUE_PROPS: Record<string, ProductValueProp> = {
       },
       {
         tag: "Enterprise Security",
-        title: "OpenBao secrets, verified TLS, RBAC, and audit history built in",
+        title: "OpenBao-ready secrets, verified TLS, RBAC, and audit history",
         description:
-          "Self-hosted OpenBao (via a pluggable vault provider registry) manages platform secrets, Transit key-encryption keys, and short-lived PostgreSQL logins alongside verified TLS, task-scoped worker storage credentials, hash-chained history, legal holds, and electronic signatures.",
+          "GoliathApp's security contract on main defines OpenBao Transit and KV providers (local key providers are refused in production), issued short-lived PostgreSQL logins, MFA step-up, break-glass access, task-scoped worker storage credentials, and hash-chained history, alongside verified TLS, legal holds, and electronic signatures. Production hosts are still being cut over to this build, so OpenBao-backed secrets are not yet live there.",
       },
       {
-        tag: "Compliance Ready",
-        title: "Extensible foundation for HIPAA-compliant child apps",
+        tag: "Compliance Foundation",
+        title: "Building blocks for child-app HIPAA technical safeguards",
         description:
-          "Provides access audit hooks, output-schema validation, and immutable provenance so regulated child applications can layer domain-specific HIPAA technical safeguards without rebuilding core platform security.",
+          "Provides access audit hooks, output-schema validation, and immutable provenance so regulated child applications can build domain-specific HIPAA technical safeguards without rebuilding core platform security. GoliathApp itself carries no HIPAA certification; compliance is the responsibility of each deployment and child app.",
       },
       {
         tag: "Fast Pilots",
@@ -135,7 +135,7 @@ const VALUE_PROPS: Record<string, ProductValueProp> = {
   goliathalign: {
     headline: "High-throughput sequence alignment across major clouds and GPU/CPU hardware",
     summary:
-      "Run linear WGBS, pangenome graph, and Nanopore long-read bacterial methylome alignment from a single MIT-licensed Mojo toolkit on CPU, NVIDIA CUDA, and AMD ROCm/HIP.",
+      "Run linear WGBS, pangenome graph, and Nanopore long-read bacterial methylome alignment on CPU, NVIDIA CUDA, and AMD ROCm/HIP, with Mojo linear and graph aligners (long-read alignment currently runs on Python engines).",
     benefits: [
       {
         tag: "Multi-Platform & Cloud",
@@ -147,7 +147,7 @@ const VALUE_PROPS: Record<string, ProductValueProp> = {
         tag: "Linear, Pangenome & Long-Read",
         title: "One toolkit for bisulfite, graphs, and Nanopore methylomes",
         description:
-          "Combines linear bisulfite alignment (MojoFq2bamMeth), pangenome graphs (MojoGiraffe), and MIT-licensed Nanopore bacterial long-read alignment and motif profiling (MojoLongReadAlign and MojoMotifProfile).",
+          "Combines Mojo linear bisulfite alignment (MojoFq2bamMeth) and pangenome graph mapping (MojoGiraffe, with vg giraffe as the default CPU graph engine) with MIT-licensed Nanopore bacterial long-read alignment and motif profiling. Long-read alignment currently runs on Python engines; Mojo kernels are in development.",
       },
       {
         tag: "Standalone",

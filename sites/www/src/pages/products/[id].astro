@@ -74,8 +74,9 @@ const productDiagrams = diagramsForProduct(product.id);
       {
         product.id === "goliathalign" && (
           <p class="prose">
-            <strong>Current status:</strong> GoliathAlign is ready and working today for linear WGBS,
-            pangenome graph, and Nanopore long-read bacterial methylome alignment across Linux x86-64, Linux
+            <strong>Current status:</strong> GoliathAlign is in alpha. Linear WGBS and pangenome graph alignment run in
+            Mojo; Nanopore long-read bacterial methylome alignment currently runs on Python engines (Mojo
+            kernels are in development). Targets include Linux x86-64, Linux
             ARM64, and macOS Apple Silicon on <strong>CPU</strong>, <strong>NVIDIA CUDA</strong>, and{" "}
             <strong>AMD ROCm/HIP</strong>—portable across AWS, Azure, GCP, OCI, RunPod, and on-premises
             clusters, with continuous development for additional platforms and hardware targets.
@@ -85,11 +86,11 @@ const productDiagrams = diagramsForProduct(product.id);
       {
         product.id === "goliathomics" && (
           <p class="prose">
-            <strong>Compliance status:</strong> Built on <a href="/products/goliathapp/">GoliathApp</a>&apos;s
-            OpenBao-backed secrets, verified TLS, and audit foundation, GoliathOmics&apos;s HIPAA compliance
-            technical safeguards are partially implemented and nearing completion (alongside its risk analysis,
-            policy, workforce training, and BAA program). Use de-identified, synthetic, or non-human bacterial
-            data until formal sign-off.
+            <strong>Compliance status:</strong> GoliathOmics is built on <a href="/products/goliathapp/">GoliathApp</a>&apos;s
+            security foundation, but its HIPAA technical safeguards are still in progress (Phase 0 foundations
+            only; most Omics-specific controls, the risk analysis, policies, workforce training, and BAA
+            program are not yet complete). It holds no HIPAA certification and is not ready for identifiable
+            patient data. Use de-identified, synthetic, or non-human bacterial data only.
           </p>
         )
       }
