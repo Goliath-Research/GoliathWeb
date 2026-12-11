@@ -53,9 +53,9 @@ const PRODUCT_DOMAIN_LABELS: Record<string, string> = {
 
 const PRODUCT_USER_SUMMARIES: Record<string, string> = {
   goliathapp:
-    "Enterprise-hardened application platform with RBAC, OpenBao-backed secrets and Transit KEKs, verified TLS, semantic schemas, workflow orchestration, distributed workers, and extensibility for HIPAA-compliant child apps.",
+    "Application platform with an enterprise security foundation: RBAC, an OpenBao-ready secrets and Transit key contract, verified TLS, audit history, semantic schemas, workflow orchestration, and distributed workers. Child apps extend it for domain safeguards; production cutover to OpenBao is in progress.",
   goliathomics:
-    "Bioinformatics workflow application built on GoliathApp orchestrating bisulfite, pangenome, and Nanopore long-read pipelines with GoliathAlign and GoliathExtractor; HIPAA compliance is partially implemented on GoliathApp and nearing completion.",
+    "Bioinformatics workflow application built on GoliathApp orchestrating bisulfite, pangenome, and Nanopore long-read pipelines with GoliathAlign and GoliathExtractor; HIPAA technical safeguards are in progress (Phase 0 foundations); not certified and not ready for identifiable patient data.",
   goliathgroundstation:
     "Launch operations and ground-station monitoring application on GoliathApp with telemetry gateway ingest, OPC fan-out, and operator identity.",
   goliathcrop:
@@ -65,7 +65,7 @@ const PRODUCT_USER_SUMMARIES: Record<string, string> = {
   goliathrealty:
     "Planned real estate brokerage application on GoliathApp for brokers, agents, and clients: listings, transactions, compliance review, escrow ledger, and commissions.",
   goliathalign:
-    "Ready-to-use Mojo sequence aligner for linear WGBS, pangenome graphs, and Nanopore bacterial long-read methylomes across CPU, NVIDIA CUDA, and AMD ROCm/HIP on major clouds and on-prem clusters.",
+    "Mojo sequence aligner for linear WGBS and pangenome graphs, plus Nanopore bacterial long-read methylome alignment and motif profiling (native Mojo by default), portable to every platform Modular supports (NVIDIA, AMD, Apple silicon, AWS Trainium, Google TPU, Broadcom, and more); tested directly on CPU, NVIDIA, and AMD.",
   "goliath-extractor":
     "Standalone dual-mode native C extractor supporting bisulfite methylation (CG, CHG, CHH) and native HTSlib MM/ML modBAM extraction (m6A, m4C, 5mC, 5hmC) for bacterial gDNA and long reads into Zstd HDF5.",
 };

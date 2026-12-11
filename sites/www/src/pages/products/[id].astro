@@ -74,22 +74,26 @@ const productDiagrams = diagramsForProduct(product.id);
       {
         product.id === "goliathalign" && (
           <p class="prose">
-            <strong>Current status:</strong> GoliathAlign is ready and working today for linear WGBS,
-            pangenome graph, and Nanopore long-read bacterial methylome alignment across Linux x86-64, Linux
-            ARM64, and macOS Apple Silicon on <strong>CPU</strong>, <strong>NVIDIA CUDA</strong>, and{" "}
-            <strong>AMD ROCm/HIP</strong>—portable across AWS, Azure, GCP, OCI, RunPod, and on-premises
-            clusters, with continuous development for additional platforms and hardware targets.
+            <strong>Current status:</strong> GoliathAlign is in alpha. Linear WGBS alignment, pangenome graph alignment,
+            and Nanopore long-read bacterial methylome alignment and motif profiling (MojoLongReadAlign and
+            MojoMotifProfile) run in Mojo by default; the long-read Mojo engines are validated directly on CPU
+            and AMD ROCm, with byte-identical output. Because it is written in Mojo, GoliathAlign supports every platform Modular reports for
+            Mojo and MAX—<strong>NVIDIA</strong>, <strong>AMD</strong>, <strong>Apple silicon</strong>,
+            <strong>AWS Trainium</strong>, <strong>Google TPU</strong>, <strong>Broadcom</strong>, and
+            more—across AWS, Azure, GCP, OCI, RunPod, and on-premises clusters. Our hardware is limited, so we
+            test directly on CPU (Linux x86-64 and ARM64), NVIDIA CUDA, and AMD ROCm/HIP; other targets rely on
+            Modular&apos;s platform support and have not been benchmarked by us.
           </p>
         )
       }
       {
         product.id === "goliathomics" && (
           <p class="prose">
-            <strong>Compliance status:</strong> Built on <a href="/products/goliathapp/">GoliathApp</a>&apos;s
-            OpenBao-backed secrets, verified TLS, and audit foundation, GoliathOmics&apos;s HIPAA compliance
-            technical safeguards are partially implemented and nearing completion (alongside its risk analysis,
-            policy, workforce training, and BAA program). Use de-identified, synthetic, or non-human bacterial
-            data until formal sign-off.
+            <strong>Compliance status:</strong> GoliathOmics is built on <a href="/products/goliathapp/">GoliathApp</a>&apos;s
+            security foundation, but its HIPAA technical safeguards are still in progress (Phase 0 foundations
+            only; most Omics-specific controls, the risk analysis, policies, workforce training, and BAA
+            program are not yet complete). It holds no HIPAA certification and is not ready for identifiable
+            patient data. Use de-identified, synthetic, or non-human bacterial data only.
           </p>
         )
       }

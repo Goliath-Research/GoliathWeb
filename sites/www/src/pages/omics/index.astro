@@ -21,7 +21,7 @@ const omicsDiagrams = diagramsForProduct("goliathomics");
 
 <Layout
   title="GoliathOmics"
-  description="GoliathOmics is an open-source multi-omics informatics layer for DNA methylation, native --mod-bam, RNA-seq, and proteomics—shared from day one with zero per-seat licensing and HIPAA compliance nearing completion."
+  description="GoliathOmics is an open-source multi-omics informatics layer for DNA methylation, native --mod-bam, RNA-seq, and proteomics—shared from day one with zero per-seat licensing. HIPAA technical safeguards are in progress; not for identifiable patient data."
 >
   <section class="hero">
     <div class="wrap">
@@ -34,12 +34,13 @@ const omicsDiagrams = diagramsForProduct("goliathomics");
       </p>
 
       <div class="pitch-callout">
-        <p class="eyebrow">Why GoliathOmics · HIPAA compliance in active completion</p>
+        <p class="eyebrow">Why GoliathOmics · HIPAA technical safeguards in progress</p>
         <p>
-          <strong>Zero per-seat license fees.</strong> Deploy one governed, OpenBao-secured platform built on{" "}
-          <a href="/platform/">GoliathApp</a>. Omics-level HIPAA technical safeguards are partially implemented
-          today with the remaining PHI controls, policies, risk analysis, training, and BAA program nearing
-          completion (use de-identified, synthetic, or non-human data until formal sign-off).
+          <strong>Zero per-seat license fees.</strong> Deploy one governed platform built on{" "}
+          <a href="/platform/">GoliathApp</a>&apos;s security foundation. Omics-level HIPAA technical safeguards
+          are in progress (Phase 0 foundations only); the remaining controls, policies, risk analysis,
+          training, and BAA program are not complete, and no HIPAA certification is claimed. Use
+          de-identified, synthetic, or non-human data only—not identifiable patient data.
         </p>
       </div>
 
@@ -118,10 +119,11 @@ const omicsDiagrams = diagramsForProduct("goliathomics");
     <div class="wrap">
       <h2 id="omics-stack-heading">How {omics.name} fits into the Goliath stack</h2>
       <p class="prose">
-        <strong>{omics.name}</strong> inherits role-based access control, OpenBao secret management, verified
-        TLS, visual workflow authoring, semantic queries, and distributed workers from{" "}
-        <a href="/platform/">GoliathApp</a>—giving Omics the extensible foundation for its in-progress HIPAA
-        compliance layer. It also integrates two ready, standalone open-source utilities:{" "}
+        <strong>{omics.name}</strong> inherits role-based access control, verified TLS, visual workflow authoring,
+        semantic queries, and distributed workers from{" "}
+        <a href="/platform/">GoliathApp</a>, and is being moved onto its OpenBao-ready secrets contract—the
+        foundation for its in-progress HIPAA technical safeguards. It also integrates two standalone
+        open-source utilities:{" "}
         <a href={`/products/${align.id}/`}>{align.name}</a> (linear, pangenome, and Nanopore long-read
         alignment across CPU, NVIDIA, and AMD hardware on major clouds) and{" "}
         <a href={`/products/${extractor.id}/`}>{extractor.name}</a> (dual-mode native C bisulfite and{" "}
