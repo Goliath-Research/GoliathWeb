@@ -670,7 +670,7 @@ export const ALL_DIAGRAMS: readonly AppDiagram[] = [
   ggs["GoliathGroundStation\\nCustom app: tenancy, config, campaigns"]
   app["GoliathApp\\nRBAC, portal shell, DomainPrograms"]
   bridge["Ground gateway (singleton)\\nIngest, decode, publish OPC UA"]
-  codec["Codec / TMoIP utilities\\nStandalone like Align / MethylExtractor"]
+  codec["Codec / TMoIP utilities\\nStandalone like GoliathAlign / GoliathExtractor"]
   ui["Monitor stations (N)\\nLabVIEW and other OPC clients"]
   web -->|presents| ggs
   ggs -->|depends on| app

@@ -45,12 +45,13 @@ const homeDiagrams = featuredDiagramsById([
             </p>
             <h2>One open core — apps inherit it all</h2>
             <p>
-              <strong>GoliathApp</strong> gives every child application RBAC, OpenBao-ready secrets management,
-              schema-driven editors, visual workflows, audit trails, and distributed workers—an enterprise security
-              foundation that child apps inherit and extend. <strong>GoliathOmics</strong> delivers a shared
-              multi-omics informatics layer (methylation, native modBAM, RNA-seq, proteomics) with zero per-seat
-              licensing; its HIPAA technical safeguards are in progress and it is not yet suitable for
-              identifiable patient data.
+              <strong>GoliathApp</strong> (MIT-licensed, IP owned by Goliath Research Inc.) gives every child
+              application RBAC, OpenBao-backed secrets management, schema-driven editors, visual workflows,
+              audit trails, and distributed workers—an enterprise security foundation that child apps inherit
+              and extend. <strong>GoliathOmics</strong> delivers a shared multi-omics informatics layer
+              (methylation, native modBAM, RNA-seq, proteomics) with zero per-seat licensing; HIPAA compliance
+              is planned and in progress once remaining controls and testing finish, and it is not yet certified
+              for identifiable patient data.
             </p>
           </div>
           <div class="cta-row">
@@ -190,9 +191,10 @@ const homeDiagrams = featuredDiagramsById([
               <span>
                 <h2>GoliathAlign</h2>
                 <p>
-                  Standalone Mojo sequence aligner for linear WGBS and pangenome graphs, portable to every
-                  platform Modular supports (tested directly on CPU, NVIDIA, and AMD), plus Nanopore long-read
-                  bacterial methylome alignment and motif profiling, now native Mojo by default.
+                  Standalone Mojo sequence aligner (ready; tested directly on CPU, NVIDIA, and AMD, awaiting
+                  availability of additional target hardware) for linear WGBS and pangenome graphs, plus
+                  Nanopore long-read bacterial methylome alignment and motif profiling, now native Mojo by
+                  default.
                 </p>
               </span>
             </a>
@@ -203,9 +205,9 @@ const homeDiagrams = featuredDiagramsById([
               <span>
                 <h2>GoliathExtractor</h2>
                 <p>
-                  Standalone native C extractor supporting both bisulfite (CG/CHG/CHH) and direct HTSlib{" "}
-                  <code>--mod-bam</code> extraction (m6A, m4C, 5mC, 5hmC) for bacterial gDNA and long reads
-                  with Zstd HDF5 and JSON QC contracts.
+                  Standalone native C extractor for DNA methylation and microbial gDNA (not a fork of
+                  MethylDackel), supporting both bisulfite (CG/CHG/CHH) and direct HTSlib{" "}
+                  <code>--mod-bam</code> extraction (m6A, m4C, 5mC, 5hmC) with Zstd HDF5 and JSON QC contracts.
                 </p>
               </span>
             </a>
@@ -241,9 +243,11 @@ const homeDiagrams = featuredDiagramsById([
               <span>
                 <h2>GoliathApp (Platform Initiative)</h2>
                 <p>
-                  The enterprise security foundation for child apps: RBAC, an OpenBao-ready secrets and Transit
-                  key contract, verified TLS, audit history, semantic schemas, a workflow engine, and
-                  user-defined actions. Production cutover to OpenBao is still in progress.
+                  The MIT-licensed enterprise security foundation for child apps (IP owned by Goliath Research
+                  Inc.): RBAC, an OpenBao-backed secrets and Transit key contract, verified TLS, audit history,
+                  semantic schemas, a workflow engine, and user-defined actions. The platform host serving
+                  app.goliathresearch.com and omics.goliathresearch.com runs on OpenBao-issued short-lived
+                  database logins, while restricted-field encryption on write (G1) is not yet wired.
                 </p>
               </span>
             </a>
@@ -255,8 +259,8 @@ const homeDiagrams = featuredDiagramsById([
                 <h2>GoliathOmics (Genomics Reference Application)</h2>
                 <p>
                   Genomics and bioinformatics workflows built on GoliathApp, integrating GoliathAlign,
-                  GoliathExtractor, and domain process packs—with HIPAA technical safeguards in progress (Phase 0
-                  foundations; not certified, not for identifiable patient data).
+                  GoliathExtractor, and domain process packs—with HIPAA compliance planned and in progress once
+                  remaining controls and testing finish (not yet certified for identifiable patient data).
                 </p>
               </span>
             </a>
@@ -361,7 +365,7 @@ const homeDiagrams = featuredDiagramsById([
           <span class="chip">Enterprise &amp; OpenBao</span>
           <h3>Inherit UI, secrets, and compliance hooks</h3>
           <p>
-            Every app built on GoliathApp inherits RBAC, an OpenBao-ready secrets and Transit encryption
+            Every app built on GoliathApp inherits RBAC, an OpenBao-backed secrets and Transit encryption
             contract, verified TLS, audit history, schema-driven editors, and visual workflows, plus hooks
             that child apps use to build their own HIPAA technical safeguards.
           </p>

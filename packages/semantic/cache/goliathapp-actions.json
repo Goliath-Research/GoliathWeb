@@ -1,5 +1,288 @@
 {
   "actions": {
+    "inv.stock.adjust": {
+      "base_namespace": null,
+      "capability": "inv.stock",
+      "description": "Signed quantity adjustment on a stock lot (cycle count variance, shrink, etc.).",
+      "display_name": "Adjust stock",
+      "entity_code": "stock_lot",
+      "exposure": "rbac",
+      "level": "core",
+      "namespace": "inv",
+      "required_permission": "inv.stock.adjust",
+      "schema_version": "1",
+      "schemas": {
+        "input": {
+          "content_hash": "9f6658f8078eb444d03f3c0dbe538501800e3227ff1bb43e03e69e2be8a250a7",
+          "schema_id": "goliath.actions/inv/inv.stock.adjust/input/1",
+          "schema_json": {
+            "additionalProperties": false,
+            "properties": {
+              "organization_id": {
+                "title": "Organization Id",
+                "type": "integer"
+              },
+              "qty_delta": {
+                "title": "Qty Delta",
+                "type": "string"
+              },
+              "reason_code": {
+                "title": "Reason Code",
+                "type": "string"
+              },
+              "stock_lot_id": {
+                "title": "Stock Lot Id",
+                "type": "integer"
+              },
+              "user_id": {
+                "title": "User Id",
+                "type": "integer"
+              }
+            },
+            "required": [
+              "organization_id",
+              "user_id",
+              "stock_lot_id",
+              "qty_delta",
+              "reason_code"
+            ],
+            "title": "AdjustStockInput",
+            "type": "object"
+          },
+          "schema_version": "1"
+        },
+        "output": {
+          "content_hash": "a02274628bff6177b90fdf9a7676426341bf7b0a4483bedde607da494bff8f19",
+          "schema_id": "goliath.actions/inv/inv.stock.adjust/output/1",
+          "schema_json": {
+            "additionalProperties": false,
+            "properties": {
+              "adjustment_id": {
+                "title": "Adjustment Id",
+                "type": "integer"
+              },
+              "qty_on_hand": {
+                "title": "Qty On Hand",
+                "type": "number"
+              },
+              "result_code": {
+                "default": 0,
+                "description": "0 = success",
+                "title": "Result Code",
+                "type": "integer"
+              }
+            },
+            "required": [
+              "adjustment_id",
+              "qty_on_hand"
+            ],
+            "title": "AdjustStockOutput",
+            "type": "object"
+          },
+          "schema_version": "1"
+        }
+      }
+    },
+    "inv.stock.issue": {
+      "base_namespace": null,
+      "capability": "inv.stock",
+      "description": "Domain-neutral issue that decrements a lot and records an opaque ref. Child apps extend with traveler/genealogy wiring.",
+      "display_name": "Issue stock (stub)",
+      "entity_code": "stock_lot",
+      "exposure": "rbac",
+      "level": "core",
+      "namespace": "inv",
+      "required_permission": "inv.stock.issue",
+      "schema_version": "1",
+      "schemas": {
+        "input": {
+          "content_hash": "0d2391daa2586c9b50b5123b7af57dea7935c8e4febbf554df33d1e2fff1a864",
+          "schema_id": "goliath.actions/inv/inv.stock.issue/input/1",
+          "schema_json": {
+            "additionalProperties": false,
+            "properties": {
+              "organization_id": {
+                "title": "Organization Id",
+                "type": "integer"
+              },
+              "qty": {
+                "title": "Qty",
+                "type": "string"
+              },
+              "ref_id": {
+                "title": "Ref Id",
+                "type": "string"
+              },
+              "ref_type": {
+                "title": "Ref Type",
+                "type": "string"
+              },
+              "stock_lot_id": {
+                "title": "Stock Lot Id",
+                "type": "integer"
+              },
+              "user_id": {
+                "title": "User Id",
+                "type": "integer"
+              }
+            },
+            "required": [
+              "organization_id",
+              "user_id",
+              "stock_lot_id",
+              "qty",
+              "ref_type",
+              "ref_id"
+            ],
+            "title": "IssueStockStubInput",
+            "type": "object"
+          },
+          "schema_version": "1"
+        },
+        "output": {
+          "content_hash": "f9b65f9159bb36316912131399918147bd1679a389b720c1c13ce25c71a1f68d",
+          "schema_id": "goliath.actions/inv/inv.stock.issue/output/1",
+          "schema_json": {
+            "additionalProperties": false,
+            "properties": {
+              "qty_on_hand": {
+                "title": "Qty On Hand",
+                "type": "number"
+              },
+              "result_code": {
+                "default": 0,
+                "description": "0 = success",
+                "title": "Result Code",
+                "type": "integer"
+              },
+              "stock_move_id": {
+                "title": "Stock Move Id",
+                "type": "integer"
+              }
+            },
+            "required": [
+              "stock_move_id",
+              "qty_on_hand"
+            ],
+            "title": "IssueStockStubOutput",
+            "type": "object"
+          },
+          "schema_version": "1"
+        }
+      }
+    },
+    "inv.stock.receive": {
+      "base_namespace": null,
+      "capability": "inv.stock",
+      "description": "Receive a purchase order line into a bin lot. Updates moving average cost unless the item uses standard costing.",
+      "display_name": "Receive stock",
+      "entity_code": "stock_lot",
+      "exposure": "rbac",
+      "level": "core",
+      "namespace": "inv",
+      "required_permission": "inv.stock.receive",
+      "schema_version": "1",
+      "schemas": {
+        "input": {
+          "content_hash": "0848fe480311b289386f50f8fc084c025abee9b0e50a46cbf276c2d94152b461",
+          "schema_id": "goliath.actions/inv/inv.stock.receive/input/1",
+          "schema_json": {
+            "additionalProperties": false,
+            "properties": {
+              "bin_id": {
+                "title": "Bin Id",
+                "type": "integer"
+              },
+              "lot_number": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Lot Number"
+              },
+              "organization_id": {
+                "title": "Organization Id",
+                "type": "integer"
+              },
+              "po_line_id": {
+                "title": "Po Line Id",
+                "type": "integer"
+              },
+              "qty": {
+                "title": "Qty",
+                "type": "string"
+              },
+              "unit_price_override": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Unit Price Override"
+              },
+              "user_id": {
+                "title": "User Id",
+                "type": "integer"
+              }
+            },
+            "required": [
+              "organization_id",
+              "user_id",
+              "po_line_id",
+              "bin_id",
+              "qty"
+            ],
+            "title": "ReceiveStockInput",
+            "type": "object"
+          },
+          "schema_version": "1"
+        },
+        "output": {
+          "content_hash": "5d5fe48295e83fc477017dca7171f020b81c365e885851eb57528470f49f7ecd",
+          "schema_id": "goliath.actions/inv/inv.stock.receive/output/1",
+          "schema_json": {
+            "additionalProperties": false,
+            "properties": {
+              "avg_unit_cost": {
+                "title": "Avg Unit Cost",
+                "type": "number"
+              },
+              "receipt_id": {
+                "title": "Receipt Id",
+                "type": "integer"
+              },
+              "result_code": {
+                "default": 0,
+                "description": "0 = success",
+                "title": "Result Code",
+                "type": "integer"
+              },
+              "stock_lot_id": {
+                "title": "Stock Lot Id",
+                "type": "integer"
+              }
+            },
+            "required": [
+              "receipt_id",
+              "stock_lot_id",
+              "avg_unit_cost"
+            ],
+            "title": "ReceiveStockOutput",
+            "type": "object"
+          },
+          "schema_version": "1"
+        }
+      }
+    },
     "validation.plan_iterations": {
       "base_namespace": null,
       "capability": "validation.plan-iterations",
@@ -395,6 +678,168 @@
         }
       }
     },
+    "workflow.device_adapter.command": {
+      "base_namespace": null,
+      "capability": "device.adapter",
+      "description": "Workflow-to-adapter command with typed ack_kind (never treat protocol_accepted as physical). Default deny unless GOLIATH_ADAPTER_COMMAND_SAFETY points to a policy hook.",
+      "display_name": "Device adapter command (generic safety)",
+      "entity_code": "workflow",
+      "exposure": "hidden",
+      "level": "engine",
+      "namespace": "engine",
+      "required_permission": null,
+      "schema_version": "1",
+      "schemas": {
+        "input": {
+          "content_hash": "24cdc8d05a8156f1cee94aed554bb2e87985ae80eb643050c23e510740f55c87",
+          "schema_id": "goliath.actions/engine/workflow.device_adapter.command/input/1",
+          "schema_json": {
+            "additionalProperties": false,
+            "properties": {
+              "arguments": {
+                "additionalProperties": true,
+                "title": "Arguments",
+                "type": "object"
+              },
+              "command_key": {
+                "description": "Stable command name (child apps interpret)",
+                "title": "Command Key",
+                "type": "string"
+              },
+              "correlation_key": {
+                "default": "",
+                "description": "Optional workflow correlation",
+                "title": "Correlation Key",
+                "type": "string"
+              },
+              "idempotency_key": {
+                "description": "Workflow-scoped idempotency token",
+                "title": "Idempotency Key",
+                "type": "string"
+              },
+              "target": {
+                "additionalProperties": true,
+                "description": "Adapter-specific target hint (e.g. mqtt_topic, ha_service); never trusted for org scope",
+                "title": "Target",
+                "type": "object"
+              },
+              "timeout_seconds": {
+                "default": 30.0,
+                "maximum": 3600.0,
+                "minimum": 0.0,
+                "title": "Timeout Seconds",
+                "type": "number"
+              }
+            },
+            "required": [
+              "command_key",
+              "idempotency_key"
+            ],
+            "title": "DeviceAdapterCommandInput",
+            "type": "object"
+          },
+          "schema_version": "1"
+        },
+        "output": {
+          "content_hash": "2ddca08df35b101dcee6c67560a519701003823a3c40d3e2d5c48302b7046fbf",
+          "schema_id": "goliath.actions/engine/workflow.device_adapter.command/output/1",
+          "schema_json": {
+            "additionalProperties": false,
+            "properties": {
+              "ack_kind": {
+                "description": "protocol_accepted: broker/HA accepted only; never conflate with physical_confirmed",
+                "enum": [
+                  "protocol_accepted",
+                  "physical_pending",
+                  "physical_confirmed",
+                  "rejected"
+                ],
+                "title": "Ack Kind",
+                "type": "string"
+              },
+              "detail": {
+                "default": "",
+                "title": "Detail",
+                "type": "string"
+              },
+              "simulated": {
+                "default": true,
+                "title": "Simulated",
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "ack_kind"
+            ],
+            "title": "DeviceAdapterCommandOutput",
+            "type": "object"
+          },
+          "schema_version": "1"
+        }
+      }
+    },
+    "workflow.device_adapter.observe": {
+      "base_namespace": null,
+      "capability": "device.adapter",
+      "description": "Scheduled or follow-on protocol read after telemetry (simulation by default).",
+      "display_name": "Device adapter observe (claimed read)",
+      "entity_code": "workflow",
+      "exposure": "hidden",
+      "level": "engine",
+      "namespace": "engine",
+      "required_permission": null,
+      "schema_version": "1",
+      "schemas": {
+        "input": {
+          "content_hash": "d6420adf80eb69eabe10bbab10a3a3cee4e09c8263cce9683b99b3b1afc57792",
+          "schema_id": "goliath.actions/engine/workflow.device_adapter.observe/input/1",
+          "schema_json": {
+            "additionalProperties": false,
+            "description": "In-workflow observe step: adapter process fills output after protocol read (claimed task).",
+            "properties": {
+              "context": {
+                "additionalProperties": true,
+                "title": "Context",
+                "type": "object"
+              },
+              "observe_key": {
+                "default": "",
+                "title": "Observe Key",
+                "type": "string"
+              }
+            },
+            "title": "DeviceAdapterObserveInput",
+            "type": "object"
+          },
+          "schema_version": "1"
+        },
+        "output": {
+          "content_hash": "d7158d3f2df1e0b0f929fa0f1033b7618538a2e9757e16d9edafb043c882ae66",
+          "schema_id": "goliath.actions/engine/workflow.device_adapter.observe/output/1",
+          "schema_json": {
+            "additionalProperties": false,
+            "properties": {
+              "readings": {
+                "items": {
+                  "additionalProperties": true,
+                  "type": "object"
+                },
+                "title": "Readings",
+                "type": "array"
+              },
+              "simulated": {
+                "default": true,
+                "title": "Simulated",
+                "type": "boolean"
+              }
+            },
+            "title": "DeviceAdapterObserveOutput",
+            "type": "object"
+          },
+          "schema_version": "1"
+        }
+      }
+    },
     "workflow.fs_stat": {
       "base_namespace": null,
       "capability": "workflow.compute",
@@ -438,7 +883,7 @@
           "schema_version": "1"
         },
         "output": {
-          "content_hash": "c6f08b9e761214dd0a9cd1b341e99e272b906b1286850bf16280f061be4294cc",
+          "content_hash": "18725a7a4e1893dfa4ee522c9787d63e6c7d1dfefd6e6bfcb25fba2b85a0bec3",
           "schema_id": "goliath.actions/engine/workflow.fs_stat/output/1",
           "schema_json": {
             "additionalProperties": false,
@@ -446,6 +891,7 @@
               "detail": {
                 "anyOf": [
                   {
+                    "maxLength": 256,
                     "type": "string"
                   },
                   {
