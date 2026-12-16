@@ -191,10 +191,10 @@ const homeDiagrams = featuredDiagramsById([
               <span>
                 <h2>GoliathAlign</h2>
                 <p>
-                  Standalone Mojo sequence aligner (ready; tested directly on CPU, NVIDIA, and AMD, awaiting
-                  availability of additional target hardware) for linear WGBS and pangenome graphs, plus
-                  Nanopore long-read bacterial methylome alignment and motif profiling, now native Mojo by
-                  default.
+                  Standalone Mojo 1.4 / MAX 27.1 sequence aligner (tested directly on CPU, NVIDIA, and AMD,
+                  ready for MAX hardware plugins via open <code>DeviceContext(api=...)</code>) with SIMD FASTQ,
+                  pure-Mojo parallel BGZF BAM, cached AOT CLI, and parallelized Nanopore long-read alignment
+                  and motif profiling.
                 </p>
               </span>
             </a>
@@ -374,9 +374,10 @@ const homeDiagrams = featuredDiagramsById([
           <span class="chip">Multi-Cloud &amp; Hardware</span>
           <h3>One informatics layer across assays &amp; platforms</h3>
           <p>
-            Run bisulfite, Nanopore modBAM, RNA-seq, and proteomics on one platform, powered by GoliathAlign,
-            whose Mojo code targets every platform Modular supports—NVIDIA, AMD, Apple silicon, AWS Trainium,
-            Google TPU, Broadcom, and more—on major clouds and on-prem clusters.
+            Run bisulfite, Nanopore modBAM, RNA-seq, and proteomics on one platform, powered by GoliathAlign
+            on Mojo 1.4 / MAX 27.1—with open <code>DeviceContext(api=...)</code> dispatch across CPU, NVIDIA,
+            AMD, Apple Metal, and MAX hardware plugins (OpenCL, Qualcomm, and upcoming AWS Trainium, Google
+            TPU, and Broadcom plugins).
           </p>
         </article>
         <article class="benefit-card">

@@ -65,7 +65,7 @@ const PRODUCT_USER_SUMMARIES: Record<string, string> = {
   goliathrealty:
     "Planned real estate brokerage application on GoliathApp for brokers, agents, and clients: listings, transactions, compliance review, escrow ledger, and commissions.",
   goliathalign:
-    "Ready Mojo sequence aligner for linear WGBS and pangenome graphs, plus Nanopore bacterial long-read methylome alignment and motif profiling (native Mojo by default), portable to every platform Modular supports; tested directly on CPU, NVIDIA, and AMD, awaiting availability of additional target hardware.",
+    "Ready Mojo 1.4 / MAX 27.1 sequence aligner with SIMD FASTQ, pure-Mojo parallel BGZF BAM, cached AOT CLI, and open DeviceContext(api=...) dispatch for built-in CPU/CUDA/HIP/Metal and MAX hardware plugins; tested directly on CPU, NVIDIA, and AMD, awaiting hardware availability and vendor plugin releases for remaining platforms.",
   "goliath-extractor":
     "Standalone native C extractor for DNA methylation and microbial gDNA (not a fork of MethylDackel), supporting bisulfite methylation (CG, CHG, CHH) and native HTSlib MM/ML modBAM extraction (m6A, m4C, 5mC, 5hmC) into Zstd HDF5.",
 };

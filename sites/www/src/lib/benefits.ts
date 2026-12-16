@@ -133,21 +133,21 @@ const VALUE_PROPS: Record<string, ProductValueProp> = {
     ],
   },
   goliathalign: {
-    headline: "High-throughput sequence alignment across major clouds and GPU/CPU hardware",
+    headline: "High-throughput sequence alignment in Mojo 1.4 across clouds and MAX plugins",
     summary:
-      "Run linear WGBS, pangenome graph, and Nanopore long-read bacterial methylome alignment, with Mojo linear, graph, and long-read aligners that run on every platform Modular supports.",
+      "Run linear WGBS (SIMD FASTQ + pure-Mojo parallel BGZF BAM), pangenome graph, and Nanopore long-read bacterial methylome alignment with open DeviceContext(api=...) and MAX hardware plugin dispatch.",
     benefits: [
       {
-        tag: "Multi-Platform & Cloud",
-        title: "Every platform Modular supports, across major clouds",
+        tag: "MAX Plugins & Cloud",
+        title: "Built-in CPU/GPU targets plus MAX hardware plugins",
         description:
-          "Ready and tested directly on CPU, NVIDIA, and AMD, awaiting availability of additional target hardware. The Mojo code targets every platform Modular reports for Mojo and MAX—NVIDIA, AMD, Apple silicon, AWS Trainium, Google TPU, Broadcom, and more—across AWS, Azure, GCP, OCI, RunPod, and on-premises clusters.",
+          "Ready and tested directly on CPU, NVIDIA CUDA, and AMD ROCm/HIP, with built-in Apple Metal and open DeviceContext(api=...) passthrough for MAX hardware plugins (OpenCL, Qualcomm, and upcoming AWS Trainium, Google TPU, and Broadcom plugins) via explicit -device / -target_accelerator flags and host autodetection—awaiting hardware availability and vendor plugin releases for remaining platforms.",
       },
       {
         tag: "Linear, Pangenome & Long-Read",
-        title: "One toolkit for bisulfite, graphs, and Nanopore methylomes",
+        title: "Pure-Mojo BGZF BAM, SIMD FASTQ & Nanopore methylomes",
         description:
-          "Combines Mojo linear bisulfite alignment (MojoFq2bamMeth) and pangenome graph mapping (MojoGiraffe, with vg giraffe as the default CPU graph engine) with MIT-licensed Nanopore bacterial long-read alignment and motif profiling (MojoLongReadAlign and MojoMotifProfile), which run in native Mojo by default and are validated directly on CPU and AMD ROCm.",
+          "Combines Mojo 1.4 linear bisulfite alignment (MojoFq2bamMeth with SIMD FASTQ conversion, native parallel BGZF BAM output, and cached AOT CLI) and pangenome graph mapping (MojoGiraffe, with vg giraffe as the default CPU graph engine) with parallelized MIT Nanopore long-read alignment and motif profiling (MojoLongReadAlign and MojoMotifProfile, validated directly on CPU and AMD ROCm).",
       },
       {
         tag: "Standalone",

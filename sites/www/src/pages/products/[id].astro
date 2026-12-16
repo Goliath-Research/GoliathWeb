@@ -85,15 +85,19 @@ const productDiagrams = diagramsForProduct(product.id);
       {
         product.id === "goliathalign" && (
           <p class="prose">
-            <strong>Current status:</strong> GoliathAlign is ready and tested directly on CPU (Linux x86-64 and
-            ARM64), <strong>NVIDIA</strong> CUDA, and <strong>AMD</strong> ROCm/HIP, awaiting availability of
-            additional target hardware. Linear WGBS alignment, pangenome graph alignment, and Nanopore long-read
-            bacterial methylome alignment and motif profiling (MojoLongReadAlign and MojoMotifProfile) run in
-            Mojo by default; the long-read Mojo engines are validated directly on CPU and AMD ROCm, with
-            byte-identical output. Because it is written in Mojo, GoliathAlign targets every platform Modular
-            reports for Mojo and MAX—<strong>NVIDIA</strong>, <strong>AMD</strong>, <strong>Apple silicon</strong>,
-            <strong>AWS Trainium</strong>, <strong>Google TPU</strong>, <strong>Broadcom</strong>, and
-            more—across AWS, Azure, GCP, OCI, RunPod, and on-premises clusters.
+            <strong>Current status:</strong> GoliathAlign runs on Mojo 1.4 / MAX 27.1 and is tested directly
+            on CPU (Linux x86-64 and ARM64), <strong>NVIDIA</strong> CUDA, and <strong>AMD</strong> ROCm/HIP.
+            Linear WGBS alignment (<code>MojoFq2bamMeth</code> with SIMD FASTQ conversion, pure-Mojo parallel
+            BGZF BAM emission, and cached AOT CLI), pangenome graph alignment, and Nanopore long-read bacterial
+            methylome alignment and motif profiling (<code>MojoLongReadAlign</code> and{" "}
+            <code>MojoMotifProfile</code>) run in Mojo by default; the long-read Mojo engines are validated
+            directly on CPU and AMD ROCm, with byte-identical output. Open{" "}
+            <code>DeviceContext(api=...)</code> dispatch and explicit <code>-device</code> /{" "}
+            <code>-target_accelerator</code> CLI flags support built-in CPU, NVIDIA, AMD, and{" "}
+            <strong>Apple silicon</strong> (Metal) alongside Modular MAX hardware plugins (OpenCL, Qualcomm,
+            and upcoming <strong>AWS Trainium</strong>, <strong>Google TPU</strong>, and{" "}
+            <strong>Broadcom</strong> plugins) across major clouds and on-premises clusters, awaiting hardware
+            availability and vendor plugin release cleanup for testing those remaining targets.
           </p>
         )
       }
