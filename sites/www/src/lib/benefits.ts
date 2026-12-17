@@ -20,7 +20,7 @@ const VALUE_PROPS: Record<string, ProductValueProp> = {
   goliathomics: {
     headline: "One shared open-source informatics layer — instead of every lab or startup building from scratch",
     summary:
-      "GoliathOmics gives biotech incubators, academic cores, and biomarker teams a single open-source platform for DNA methylation (WGBS/EM-seq and native --mod-bam), RNA-seq, and proteomics from day one, with zero per-seat license fees. HIPAA technical safeguards are in progress; not for identifiable patient data.",
+      "GoliathOmics gives biotech incubators, academic cores, and biomarker teams a single open-source platform for DNA methylation (WGBS/EM-seq and native --mod-bam), RNA-seq, and proteomics from day one, with zero per-seat license fees. Built with HIPAA-aligned technical safeguards—not a compliance claim; organizational controls and gated rollout still apply.",
     benefits: [
       {
         tag: "Shared Service",
@@ -59,10 +59,10 @@ const VALUE_PROPS: Record<string, ProductValueProp> = {
           "Integrates standalone GoliathAlign (Mojo, portable to every platform Modular supports across AWS, Azure, GCP, OCI, RunPod, and on-prem) and GoliathExtractor so teams avoid single-vendor cloud or hardware lock-in.",
       },
       {
-        tag: "HIPAA Planned / In Progress",
-        title: "HIPAA compliance planned and in progress",
+        tag: "HIPAA-Aligned Safeguards",
+        title: "Built with HIPAA-aligned technical safeguards — not a compliance claim",
         description:
-          "Built on GoliathApp's security foundation. Core technical safeguards are in progress, with remaining controls, testing, risk analysis, policies, workforce training, and BAA program still to finish. No HIPAA certification is claimed, and it is not ready for identifiable patient data—use de-identified, synthetic, or non-human data only.",
+          "Built on GoliathApp's security foundation with G1 AES-256-GCM restricted-field encryption, client-side GLTHENC1 file encryption, read auditing, fail-closed production OpenBao KeyProvider enforcement, leak review, and a gated production rollout guide. Software alone is not a HIPAA compliance claim or certification: before processing identifiable patient data (PHI), operators must complete written risk analysis, policies and officers, workforce training, executed BAAs/DUAs or Expert Determination, and the owner-gated rollout; until then, use de-identified, synthetic, or non-human data only.",
       },
     ],
     audiences: [
@@ -96,15 +96,15 @@ const VALUE_PROPS: Record<string, ProductValueProp> = {
       },
       {
         tag: "Enterprise Security",
-        title: "OpenBao-backed secrets, verified TLS, RBAC, and audit history",
+        title: "OpenBao-backed secrets, G1 encryption, verified TLS, RBAC, and audit history",
         description:
-          "GoliathApp's security contract on main defines OpenBao Transit and KV providers (local key providers are refused in production), issued short-lived PostgreSQL logins, MFA step-up, break-glass access, task-scoped worker storage credentials, and hash-chained history, alongside verified TLS, legal holds, and electronic signatures. The platform host serving app.goliathresearch.com and omics.goliathresearch.com runs on OpenBao-issued short-lived database logins, while restricted-field encryption on write (G1) is not yet wired.",
+          "GoliathApp's security contract on main provides OpenBao Transit and KV providers (refusing local key providers in production), OpenBao-issued short-lived PostgreSQL logins, G1 field-level AES-256-GCM encryption on write/read, MFA step-up, break-glass access, task-scoped worker storage credentials, and hash-chained history, alongside verified TLS, access audit hooks, legal holds, and electronic signatures.",
       },
       {
         tag: "Compliance Foundation",
-        title: "Building blocks for child-app HIPAA technical safeguards",
+        title: "Foundation for child-app HIPAA technical safeguards",
         description:
-          "Provides access audit hooks, output-schema validation, and immutable provenance so regulated child applications can build domain-specific HIPAA technical safeguards without rebuilding core platform security. GoliathApp itself carries no HIPAA certification; compliance is the responsibility of each deployment and child app.",
+          "Provides G1 restricted-field encryption, access audit hooks, output-schema validation, and immutable provenance so regulated child applications can build HIPAA technical safeguards without rebuilding core platform security. GoliathApp itself carries no HIPAA certification; compliance is the responsibility of each deployment and child app.",
       },
       {
         tag: "Fast Pilots",

@@ -105,11 +105,10 @@ const techDiagrams = featuredDiagramsById([
           <p class="eyebrow">Platform Layer</p>
           <h3>{platform.name}</h3>
           <p>
-            Provides RBAC, an OpenBao-backed secrets and Transit key contract, verified TLS, scoped worker
-            credentials, and audit hooks child apps can extend. The platform host serving{" "}
-            <code>app.goliathresearch.com</code> and <code>omics.goliathresearch.com</code> runs on
-            OpenBao-issued short-lived database logins, while restricted-field encryption on write (G1) is not
-            yet wired.
+            Provides RBAC, OpenBao-backed secrets and Transit key providers (refusing local keys in
+            production), OpenBao-issued short-lived PostgreSQL logins, G1 field-level AES-256-GCM encryption,
+            verified TLS, scoped worker credentials, and audit hooks child apps extend for HIPAA technical
+            safeguards.
           </p>
           <p><a href="/platform/">Platform details</a></p>
         </article>
@@ -118,9 +117,9 @@ const techDiagrams = featuredDiagramsById([
           <h3>{omics.name}</h3>
           <p>
             Extends {platform.name} with genomics schemas, {omicsSummary.omicsActionCount} registered{" "}
-            <code>omics</code>-namespace actions, and domain process packs—with HIPAA compliance planned and in
-            progress once remaining controls and testing finish (not yet certified for identifiable patient
-            data).
+            <code>omics</code>-namespace actions, and domain process packs—built with HIPAA-aligned technical
+            safeguards (not a compliance claim; organizational/legal prerequisites and gated rollout required
+            before processing PHI).
           </p>
           <p><a href="/omics/">Explore {omics.name}</a></p>
         </article>

@@ -53,9 +53,9 @@ const PRODUCT_DOMAIN_LABELS: Record<string, string> = {
 
 const PRODUCT_USER_SUMMARIES: Record<string, string> = {
   goliathapp:
-    "MIT-licensed application platform (IP owned by Goliath Research Inc.) with an enterprise security foundation: RBAC, an OpenBao-backed secrets and Transit key contract, verified TLS, audit history, semantic schemas, workflow orchestration, and distributed workers. The platform host serving app.goliathresearch.com and omics.goliathresearch.com runs on OpenBao-issued short-lived database logins, while restricted-field encryption on write (G1) is not yet wired.",
+    "MIT-licensed application platform (IP owned by Goliath Research Inc.) with an enterprise security foundation: RBAC, OpenBao-backed secrets and Transit key providers (refusing local keys in production), OpenBao-issued short-lived PostgreSQL logins, G1 field-level AES-256-GCM encryption, verified TLS, audit history, semantic schemas, workflow orchestration, and distributed workers.",
   goliathomics:
-    "Bioinformatics workflow application built on GoliathApp orchestrating bisulfite, pangenome, and Nanopore long-read pipelines with GoliathAlign and GoliathExtractor; HIPAA compliance is planned/in progress once remaining controls and testing finish (not yet certified for identifiable patient data).",
+    "Bioinformatics workflow application built on GoliathApp orchestrating bisulfite, pangenome, and Nanopore long-read pipelines with GoliathAlign and GoliathExtractor; built with HIPAA-aligned technical safeguards (not a compliance claim—organizational/legal prerequisites and gated rollout required before processing PHI).",
   goliathgroundstation:
     "Launch operations and ground-station monitoring application on GoliathApp with telemetry gateway ingest, OPC fan-out, and operator identity.",
   goliathcrop:
