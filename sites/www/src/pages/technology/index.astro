@@ -105,11 +105,10 @@ const techDiagrams = featuredDiagramsById([
           <p class="eyebrow">Platform Layer</p>
           <h3>{platform.name}</h3>
           <p>
-            Provides RBAC, an OpenBao-backed secrets and Transit key contract, verified TLS, scoped worker
-            credentials, and audit hooks child apps can extend. The platform host serving{" "}
-            <code>app.goliathresearch.com</code> and <code>omics.goliathresearch.com</code> runs on
-            OpenBao-issued short-lived database logins, while restricted-field encryption on write (G1) is not
-            yet wired.
+            Provides RBAC, OpenBao-backed secrets and Transit key providers (refusing local keys in
+            production), OpenBao-issued short-lived PostgreSQL logins, G1 field-level AES-256-GCM encryption,
+            verified TLS, scoped worker credentials, and audit hooks child apps extend for HIPAA technical
+            safeguards.
           </p>
           <p><a href="/platform/">Platform details</a></p>
         </article>
@@ -118,9 +117,9 @@ const techDiagrams = featuredDiagramsById([
           <h3>{omics.name}</h3>
           <p>
             Extends {platform.name} with genomics schemas, {omicsSummary.omicsActionCount} registered{" "}
-            <code>omics</code>-namespace actions, and domain process packs—with HIPAA compliance planned and in
-            progress once remaining controls and testing finish (not yet certified for identifiable patient
-            data).
+            <code>omics</code>-namespace actions, and domain process packs—built with HIPAA-aligned technical
+            safeguards (not a compliance claim; organizational/legal prerequisites and gated rollout required
+            before processing PHI).
           </p>
           <p><a href="/omics/">Explore {omics.name}</a></p>
         </article>
@@ -128,14 +127,16 @@ const techDiagrams = featuredDiagramsById([
           <p class="eyebrow">Standalone Compute Utilities · Ready Now</p>
           <h3>{align.name} &amp; {extractor.name}</h3>
           <p>
-            <strong>{align.name}</strong> is ready and tested directly on CPU, <strong>NVIDIA</strong>, and{" "}
-            <strong>AMD</strong> (awaiting availability of additional target hardware). It runs linear WGBS and
-            pangenome graph alignment in Mojo, plus Nanopore long-read bacterial methylome alignment and motif
-            profiling (native Mojo by default; long-read validated on CPU and AMD ROCm), on major clouds and
-            on-prem clusters, targeting every platform Modular supports. <strong>{extractor.name}</strong> is an
-            independent dual-mode native C extractor for DNA methylation and microbial gDNA (not a fork of
-            MethylDackel) supporting bisulfite (CG/CHG/CHH) and direct HTSlib <code>--mod-bam</code> extraction
-            (m6A, m4C, 5mC, 5hmC) into Zstd HDF5.
+            <strong>{align.name}</strong> runs on Mojo 1.4 / MAX 27.1 and is tested directly on CPU,{" "}
+            <strong>NVIDIA</strong>, and <strong>AMD</strong> (with open <code>DeviceContext(api=...)</code>{" "}
+            dispatch for Apple Metal and MAX hardware plugins, awaiting hardware availability and vendor
+            plugin releases for remaining targets). It pairs SIMD FASTQ conversion, pure-Mojo parallel BGZF BAM
+            emission, and pangenome graph alignment with parallelized Nanopore long-read bacterial methylome
+            alignment and motif profiling (native Mojo by default; long-read validated on CPU and AMD ROCm)
+            across major clouds and on-prem clusters. <strong>{extractor.name}</strong> is an independent
+            dual-mode native C extractor for DNA methylation and microbial gDNA (not a fork of MethylDackel)
+            supporting bisulfite (CG/CHG/CHH) and direct HTSlib <code>--mod-bam</code> extraction (m6A, m4C,
+            5mC, 5hmC) into Zstd HDF5.
           </p>
           <p>
             <a href={`/products/${align.id}/`}>{align.name}</a> ·{" "}

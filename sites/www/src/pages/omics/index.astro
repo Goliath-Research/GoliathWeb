@@ -25,7 +25,7 @@ const omicsDiagrams = diagramsForProduct("goliathomics");
 
 <Layout
   title="GoliathOmics"
-  description="GoliathOmics is an open-source multi-omics informatics layer for DNA methylation, native --mod-bam, RNA-seq, and proteomics—shared from day one with zero per-seat licensing. HIPAA compliance is planned/in progress; not yet certified for identifiable patient data."
+  description="GoliathOmics is an open-source multi-omics informatics layer for DNA methylation, native --mod-bam, RNA-seq, and proteomics—shared from day one with zero per-seat licensing. Built with HIPAA-aligned technical safeguards (not a compliance claim; organizational/legal prerequisites and gated rollout required for PHI)."
 >
   <section class="hero">
     <div class="wrap">
@@ -38,13 +38,15 @@ const omicsDiagrams = diagramsForProduct("goliathomics");
       </p>
 
       <div class="pitch-callout">
-        <p class="eyebrow">Why GoliathOmics · HIPAA compliance planned / in progress</p>
+        <p class="eyebrow">Why GoliathOmics · Built with HIPAA-aligned safeguards (not a compliance claim)</p>
         <p>
           <strong>Zero per-seat license fees.</strong> Deploy one governed platform built on{" "}
-          <a href="/platform/">GoliathApp</a>&apos;s security foundation. HIPAA compliance is planned and in
-          progress once remaining controls, testing, policies, risk analysis, training, and the BAA program
-          finish; no HIPAA certification is claimed yet. Use de-identified, synthetic, or non-human data
-          only—not identifiable patient data.
+          <a href="/platform/">GoliathApp</a>&apos;s security foundation—with G1 restricted-field encryption,
+          client-side <code>GLTHENC1</code> file encryption, read auditing, fail-closed production OpenBao key
+          enforcement, automated leak review, and a gated rollout guide. Software alone is not a HIPAA
+          compliance claim or certification: use de-identified, synthetic, or non-human data until written risk
+          analysis, policies and officers, workforce training, executed BAAs/DUAs or Expert Determination, and
+          the owner-gated production rollout are complete.
         </p>
       </div>
 
@@ -129,9 +131,10 @@ const omicsDiagrams = diagramsForProduct("goliathomics");
         <strong>{omics.name}</strong> inherits role-based access control, verified TLS, visual workflow authoring,
         semantic queries, and distributed workers from{" "}
         <a href="/platform/">GoliathApp</a>. The platform host serving <code>app.goliathresearch.com</code> and{" "}
-        <code>omics.goliathresearch.com</code> runs on OpenBao-issued short-lived database logins, while
-        restricted-field encryption on write (G1) is not yet wired—part of the foundation for its planned and
-        in-progress HIPAA compliance program. It also integrates two standalone open-source utilities:{" "}
+        <code>omics.goliathresearch.com</code> pairs OpenBao-issued short-lived database logins with G1
+        restricted-field AES-256-GCM encryption, client-side <code>GLTHENC1</code> object encryption, read
+        auditing, fail-closed production OpenBao enforcement, and leak review—built with HIPAA-aligned technical
+        safeguards (not a compliance claim). It also integrates two standalone open-source utilities:{" "}
         <a href={`/products/${align.id}/`}>{align.name}</a> (ready, tested on CPU, NVIDIA, and AMD, awaiting
         availability of additional target hardware; linear, pangenome, and Nanopore long-read alignment) and{" "}
         <a href={`/products/${extractor.id}/`}>{extractor.name}</a> (independent native C extractor for DNA

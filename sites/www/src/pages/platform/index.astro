@@ -48,12 +48,11 @@ const databasePopulationSource = `${platform.links.repository.replace(/\/$/, "")
         <p class="eyebrow">Security &amp; extensibility built into the core</p>
         <p>
           Reference applications like <strong>GoliathOmics</strong> and <strong>GoliathGroundStation</strong>
-          inherit RBAC, hash-chained audit history, and an OpenBao-backed secrets and Transit key contract
-          (including issued short-lived PostgreSQL logins and task-scoped worker credentials) from{" "}
-          <strong>{platform.name}</strong> <code>main</code>—the shared foundation for child apps to build
-          HIPAA technical safeguards. The platform host serving <code>app.goliathresearch.com</code> and{" "}
-          <code>omics.goliathresearch.com</code> runs on OpenBao-issued short-lived database logins, while
-          restricted-field encryption on write (G1) is not yet wired.
+          inherit RBAC, hash-chained audit history, G1 field-level AES-256-GCM encryption, MFA step-up,
+          break-glass access, legal holds, e-signatures, and an OpenBao-backed secrets and Transit key contract
+          (refusing local key providers in production, issuing short-lived PostgreSQL logins and task-scoped
+          worker credentials) from <strong>{platform.name}</strong> <code>main</code>—the shared foundation for
+          child apps to build HIPAA technical safeguards.
         </p>
       </div>
 

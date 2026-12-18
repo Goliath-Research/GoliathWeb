@@ -53,9 +53,9 @@ const PRODUCT_DOMAIN_LABELS: Record<string, string> = {
 
 const PRODUCT_USER_SUMMARIES: Record<string, string> = {
   goliathapp:
-    "MIT-licensed application platform (IP owned by Goliath Research Inc.) with an enterprise security foundation: RBAC, an OpenBao-backed secrets and Transit key contract, verified TLS, audit history, semantic schemas, workflow orchestration, and distributed workers. The platform host serving app.goliathresearch.com and omics.goliathresearch.com runs on OpenBao-issued short-lived database logins, while restricted-field encryption on write (G1) is not yet wired.",
+    "MIT-licensed application platform (IP owned by Goliath Research Inc.) with an enterprise security foundation: RBAC, OpenBao-backed secrets and Transit key providers (refusing local keys in production), OpenBao-issued short-lived PostgreSQL logins, G1 field-level AES-256-GCM encryption, verified TLS, audit history, semantic schemas, workflow orchestration, and distributed workers.",
   goliathomics:
-    "Bioinformatics workflow application built on GoliathApp orchestrating bisulfite, pangenome, and Nanopore long-read pipelines with GoliathAlign and GoliathExtractor; HIPAA compliance is planned/in progress once remaining controls and testing finish (not yet certified for identifiable patient data).",
+    "Bioinformatics workflow application built on GoliathApp orchestrating bisulfite, pangenome, and Nanopore long-read pipelines with GoliathAlign and GoliathExtractor; built with HIPAA-aligned technical safeguards (not a compliance claim—organizational/legal prerequisites and gated rollout required before processing PHI).",
   goliathgroundstation:
     "Launch operations and ground-station monitoring application on GoliathApp with telemetry gateway ingest, OPC fan-out, and operator identity.",
   goliathcrop:
@@ -65,7 +65,7 @@ const PRODUCT_USER_SUMMARIES: Record<string, string> = {
   goliathrealty:
     "Planned real estate brokerage application on GoliathApp for brokers, agents, and clients: listings, transactions, compliance review, escrow ledger, and commissions.",
   goliathalign:
-    "Ready Mojo sequence aligner for linear WGBS and pangenome graphs, plus Nanopore bacterial long-read methylome alignment and motif profiling (native Mojo by default), portable to every platform Modular supports; tested directly on CPU, NVIDIA, and AMD, awaiting availability of additional target hardware.",
+    "Ready Mojo 1.4 / MAX 27.1 sequence aligner with SIMD FASTQ, pure-Mojo parallel BGZF BAM, cached AOT CLI, and open DeviceContext(api=...) dispatch for built-in CPU/CUDA/HIP/Metal and MAX hardware plugins; tested directly on CPU, NVIDIA, and AMD, awaiting hardware availability and vendor plugin releases for remaining platforms.",
   "goliath-extractor":
     "Standalone native C extractor for DNA methylation and microbial gDNA (not a fork of MethylDackel), supporting bisulfite methylation (CG, CHG, CHH) and native HTSlib MM/ML modBAM extraction (m6A, m4C, 5mC, 5hmC) into Zstd HDF5.",
 };
