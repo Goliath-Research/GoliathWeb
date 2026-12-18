@@ -1,8 +1,12 @@
 ---
 import { liveApps, loadProducts, sortByHierarchy } from "@goliath/catalog";
-import { brand } from "@goliath/ui/brand";
 import DiagramGallery from "../components/DiagramGallery.astro";
 import Hierarchy from "../components/Hierarchy.astro";
+import {
+  ACADEMY_ELIGIBILITY_PATH,
+  FLORIDA_RESTRICTION_CHIP,
+  FLORIDA_RESTRICTION_SHORT,
+} from "../lib/academyEligibility.ts";
 import { featuredDiagramsById } from "../lib/diagrams.ts";
 import Layout from "../layouts/Layout.astro";
 
@@ -65,6 +69,7 @@ const homeDiagrams = featuredDiagramsById([
             <p class="kicker">
               <span class="chip status-live">Learn It · Available Today</span>
               <span class="chip">Academy</span>
+              <span class="chip status-restricted">{FLORIDA_RESTRICTION_CHIP}</span>
             </p>
             <h2>Learn with Goliath Research Academy</h2>
             <p>
@@ -72,10 +77,11 @@ const homeDiagrams = featuredDiagramsById([
               statistics, machine learning, and data visualization built around editable, executable Marimo
               notebooks running directly in the browser (WASM) with zero local setup.
             </p>
+            <p class="eligibility-notice">{FLORIDA_RESTRICTION_SHORT}</p>
           </div>
           <div class="cta-row">
             <a class="btn btn-primary" href="/academy/">Explore the Academy</a>
-            <a class="btn btn-ghost" href={brand.academy}>academy.goliathresearch.com</a>
+            <a class="btn btn-ghost" href={ACADEMY_ELIGIBILITY_PATH}>Check eligibility &amp; portal</a>
           </div>
         </article>
 
@@ -140,7 +146,7 @@ const homeDiagrams = featuredDiagramsById([
           <p>
             Practical, notebook-based education in Python, statistics, and machine learning. Learners work
             through concise e-books, editable in-browser Marimo (WASM) notebooks, assessments, and real-world
-            examples.
+            examples. Not available to students in Florida (Chapter 1005, F.S.).
           </p>
           <p><a href="/academy/">Academy overview &amp; courses</a></p>
         </article>
@@ -180,7 +186,8 @@ const homeDiagrams = featuredDiagramsById([
                 <p>
                   Practical courses in Python, Computational Statistics, Supervised Learning, Unsupervised
                   Learning, and Deep Learning delivered through e-books and editable, executable Marimo (WASM)
-                  notebooks running right in the browser at academy.goliathresearch.com.
+                  notebooks running right in the browser at academy.goliathresearch.com. Available to eligible
+                  students outside Florida (not offered in Florida under Chapter 1005, F.S.).
                 </p>
               </span>
             </a>

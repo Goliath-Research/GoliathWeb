@@ -1,6 +1,7 @@
 import { liveAppNavItems, liveApps } from "@goliath/catalog";
 import { brand } from "@goliath/ui/brand";
 import type { FooterLink, NavItem } from "@goliath/ui/types";
+import { ACADEMY_ELIGIBILITY_PATH } from "./academyEligibility.ts";
 
 export const nav: NavItem[] = [
   { href: "/academy/", label: "Academy" },
@@ -15,7 +16,7 @@ export const nav: NavItem[] = [
 
 export const footerLinks: FooterLink[] = [
   { href: "/academy/", label: "Academy" },
-  { href: brand.academy, label: "academy.goliathresearch.com" },
+  { href: ACADEMY_ELIGIBILITY_PATH, label: "Academy Eligibility" },
   { href: "/technology/", label: "Technology" },
   { href: "/partnerships/", label: "Partnerships" },
   { href: "/products/", label: "Products" },

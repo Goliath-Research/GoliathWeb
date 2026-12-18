@@ -1,6 +1,10 @@
 ---
 import { brand } from "@goliath/ui/brand";
 import Layout from "../../layouts/Layout.astro";
+import {
+  ACADEMY_ELIGIBILITY_PATH,
+  FLORIDA_RESTRICTION_SHORT,
+} from "../../lib/academyEligibility.ts";
 ---
 
 <Layout
@@ -16,13 +20,17 @@ import Layout from "../../layouts/Layout.astro";
         pilot, write to <a href={brand.contactMailto}>{brand.contactEmail}</a>.
       </p>
       <p>
-        Individual course enrollment and self-paced learning take place directly on{" "}
-        <a href={brand.academy}>Goliath Research Academy</a> (<code>academy.goliathresearch.com</code>).
+        Individual course enrollment and self-paced learning take place on{" "}
+        <a href={ACADEMY_ELIGIBILITY_PATH}>Goliath Research Academy</a> (<code>academy.goliathresearch.com</code>)
+        for eligible students outside Florida.
+      </p>
+      <p class="eligibility-notice">
+        <strong>Eligibility notice:</strong> {FLORIDA_RESTRICTION_SHORT}
       </p>
       <div class="cta-row">
         <a class="btn btn-primary" href={brand.contactMailto}>{brand.contactEmail}</a>
         <a class="btn btn-ghost" href="/partnerships/">Partnership opportunities</a>
-        <a class="btn btn-ghost" href={brand.academy}>academy.goliathresearch.com</a>
+        <a class="btn btn-ghost" href={ACADEMY_ELIGIBILITY_PATH}>Academy eligibility &amp; portal</a>
       </div>
     </div>
   </section>

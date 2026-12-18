@@ -793,3 +793,112 @@ dl.fields dd { margin: 0; color: var(--muted); }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
 }
+
+.chip.status-restricted {
+  background: var(--early-bg);
+  color: var(--early);
+}
+
+.btn:disabled,
+.btn[aria-disabled="true"] {
+  cursor: not-allowed;
+  opacity: 0.55;
+  pointer-events: none;
+}
+
+.eligibility-notice {
+  margin: 0.85rem 0 1rem;
+  padding: 0.8rem 1rem;
+  border-left: 3px solid var(--early);
+  border-radius: 0.55rem;
+  background: var(--early-bg);
+  color: var(--ink);
+  font-size: 0.96rem;
+  line-height: 1.5;
+}
+
+.eligibility-notice strong {
+  color: var(--early);
+}
+
+.eligibility-gate {
+  margin-top: 1.5rem;
+  padding: 1.35rem 1.45rem;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--early);
+  border-radius: 1.1rem;
+  box-shadow: var(--shadow);
+  max-width: 52rem;
+}
+
+.eligibility-gate h2 {
+  font-size: 1.55rem;
+  margin: 0.35rem 0 0.65rem;
+}
+
+.eligibility-copy {
+  color: var(--muted);
+  margin: 0 0 1rem;
+}
+
+.eligibility-options {
+  margin: 0 0 1.1rem;
+  padding: 0;
+  border: 0;
+  display: grid;
+  gap: 0.65rem;
+}
+
+.eligibility-options legend {
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 0.55rem;
+  padding: 0;
+}
+
+.eligibility-option {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+  padding: 0.7rem 0.9rem;
+  border: 1px solid var(--line);
+  border-radius: 0.75rem;
+  background: rgba(255, 252, 248, 0.75);
+  cursor: pointer;
+}
+
+.eligibility-option:hover {
+  border-color: var(--accent);
+}
+
+.eligibility-option:focus-within {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.eligibility-option input[type="radio"] {
+  margin-top: 0.25rem;
+  accent-color: var(--accent);
+  flex-shrink: 0;
+}
+
+.eligibility-alert {
+  margin-top: 1rem;
+  padding: 0.9rem 1rem;
+  border: 1px solid color-mix(in srgb, var(--early) 45%, var(--line));
+  border-left: 4px solid var(--early);
+  border-radius: 0.65rem;
+  background: var(--early-bg);
+  color: var(--ink);
+}
+
+.eligibility-alert strong {
+  color: var(--early);
+}
+
+.eligibility-noscript {
+  margin: 1rem 0 0;
+  color: var(--muted);
+  font-size: 0.95rem;
+}

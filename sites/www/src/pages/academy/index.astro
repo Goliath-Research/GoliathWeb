@@ -1,15 +1,22 @@
 ---
-import { brand } from "@goliath/ui/brand";
+import AcademyAccessGate from "../../components/AcademyAccessGate.astro";
 import Layout from "../../layouts/Layout.astro";
+import {
+  FLORIDA_RESTRICTION_CHIP,
+  FLORIDA_RESTRICTION_SHORT,
+} from "../../lib/academyEligibility.ts";
 ---
 
 <Layout
   title="Goliath Research Academy"
-  description="Goliath Research Academy provides practical, notebook-based education in Python, statistics, and machine learning with concise explanations and executable examples."
+  description="Goliath Research Academy provides practical, notebook-based education in Python, statistics, and machine learning. Not available to Florida residents or students located in Florida (Chapter 1005, F.S.)."
 >
   <section class="hero">
     <div class="wrap">
-      <p class="eyebrow">Educational Offering · Available Today</p>
+      <p class="eyebrow">Educational Offering · Available Outside Florida</p>
+      <p class="kicker">
+        <span class="chip status-restricted">{FLORIDA_RESTRICTION_CHIP}</span>
+      </p>
       <h1>Goliath Research Academy</h1>
       <p class="lede">
         Goliath Research Academy provides practical, notebook-based education in Python, statistics, and
@@ -19,14 +26,11 @@ import Layout from "../../layouts/Layout.astro";
       <p class="prose">
         Our learning materials combine structured e-books, editable and executable <strong>Marimo</strong>
         notebooks running directly in the browser via WebAssembly (WASM), and real-world datasets—allowing
-        students, entrepreneurs, and working professionals to study core mathematical and computational
-        concepts and run code immediately with zero local setup. Courses and assessments are hosted on our
-        learning portal at <a href={brand.academy}>academy.goliathresearch.com</a>.
+        students, entrepreneurs, and working professionals outside Florida to study core mathematical and
+        computational concepts and run code immediately with zero local setup. Courses and assessments are
+        hosted on our learning portal at <code>academy.goliathresearch.com</code>.
       </p>
-      <div class="cta-row">
-        <a class="btn btn-primary" href={brand.academy}>Go to academy.goliathresearch.com</a>
-        <a class="btn btn-ghost" href="/partnerships/">Education partnerships</a>
-      </div>
+      <AcademyAccessGate />
     </div>
   </section>
 
@@ -79,6 +83,9 @@ import Layout from "../../layouts/Layout.astro";
         its clear syntax, reproducible notebook workflows, and comprehensive libraries for statistics and
         machine learning.
       </p>
+      <p class="eligibility-notice">
+        <strong>Eligibility notice:</strong> {FLORIDA_RESTRICTION_SHORT}
+      </p>
       <div class="feature-grid">
         <article class="card">
           <p class="kicker"><span class="chip status-live">Core Foundation</span></p>
@@ -121,13 +128,14 @@ import Layout from "../../layouts/Layout.astro";
       <div class="band">
         <h2>For schools, training programs, and education partners</h2>
         <p>
-          We work with educators, accelerators, and training organizations on course delivery, cohort
-          instruction, and curriculum licensing. We are also exploring how our software platform can support
-          practical learning and applied student projects.
+          We work with educators, accelerators, and training organizations outside Florida on course delivery,
+          cohort instruction, and curriculum licensing. To comply with Chapter 1005, F.S., Academy courses are
+          not available to Florida residents or students physically located in Florida. We are also exploring
+          how our software platform can support practical learning and applied student projects.
         </p>
         <div class="cta-row">
           <a class="btn btn-primary" href="/partnerships/">Discuss an education partnership</a>
-          <a class="btn btn-ghost" href={brand.academy}>Visit academy.goliathresearch.com</a>
+          <a class="btn btn-ghost" href="#enrollment-eligibility">Verify eligibility &amp; visit Academy</a>
         </div>
       </div>
     </div>
