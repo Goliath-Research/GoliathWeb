@@ -2,33 +2,33 @@
 import AcademyAccessGate from "../../components/AcademyAccessGate.astro";
 import Layout from "../../layouts/Layout.astro";
 import {
-  FLORIDA_RESTRICTION_CHIP,
-  FLORIDA_RESTRICTION_SHORT,
+  AVOCATIONAL_CHIP,
+  AVOCATIONAL_STATUTORY_STATEMENT,
 } from "../../lib/academyEligibility.ts";
 ---
 
 <Layout
   title="Goliath Research Academy"
-  description="Goliath Research Academy provides practical, notebook-based education in Python, statistics, and machine learning. Not available to Florida residents or students located in Florida (Chapter 1005, F.S.)."
+  description="Goliath Research Academy offers avocational, non-credit self-study courses in Python, statistics, and machine learning for personal enrichment and enjoyment (§ 1005.02(3), F.S.)."
 >
   <section class="hero">
     <div class="wrap">
-      <p class="eyebrow">Educational Offering · Available Outside Florida</p>
+      <p class="eyebrow">Avocational Offering · Personal Enrichment &amp; Self-Study</p>
       <p class="kicker">
-        <span class="chip status-restricted">{FLORIDA_RESTRICTION_CHIP}</span>
+        <span class="chip status-restricted">{AVOCATIONAL_CHIP}</span>
       </p>
       <h1>Goliath Research Academy</h1>
       <p class="lede">
-        Goliath Research Academy provides practical, notebook-based education in Python, statistics, and
-        machine learning. Learners work through concise explanations and executable examples, with self-paced
-        and instructor-assisted learning options.
+        Goliath Research Academy offers avocational, non-credit notebook-based courses in Python, statistics,
+        and machine learning for personal enrichment and enjoyment. Learners work through concise explanations
+        and executable examples, with self-paced and instructor-assisted options.
       </p>
       <p class="prose">
         Our learning materials combine structured e-books, editable and executable <strong>Marimo</strong>
         notebooks running directly in the browser via WebAssembly (WASM), and real-world datasets—allowing
-        students, entrepreneurs, and working professionals outside Florida to study core mathematical and
-        computational concepts and run code immediately with zero local setup. Courses and assessments are
-        hosted on our learning portal at <code>academy.goliathresearch.com</code>.
+        curious learners to explore core mathematical and computational concepts for personal enrichment and
+        run code immediately with zero local setup. Courses and interactive exercises are hosted on our
+        learning portal at <code>academy.goliathresearch.com</code>.
       </p>
       <AcademyAccessGate />
     </div>
@@ -58,10 +58,10 @@ import {
           </p>
         </article>
         <article class="card">
-          <h3>Real-World Examples &amp; Assessments</h3>
+          <h3>Worked Examples &amp; Interactive Exercises</h3>
           <p>
-            Worked examples and structured assessments connect theory to practical scientific, business, and
-            engineering datasets.
+            Worked examples and self-check exercises connect mathematical concepts to illustrative scientific
+            and everyday datasets.
           </p>
         </article>
         <article class="card">
@@ -84,7 +84,7 @@ import {
         machine learning.
       </p>
       <p class="eligibility-notice">
-        <strong>Eligibility notice:</strong> {FLORIDA_RESTRICTION_SHORT}
+        <strong>Avocational notice (§ 1005.02(3), F.S.):</strong> {AVOCATIONAL_STATUTORY_STATEMENT}
       </p>
       <div class="feature-grid">
         <article class="card">
@@ -126,16 +126,16 @@ import {
   <section class="section">
     <div class="wrap">
       <div class="band">
-        <h2>For schools, training programs, and education partners</h2>
+        <h2>For educators and curriculum licensing partners</h2>
         <p>
-          We work with educators, accelerators, and training organizations outside Florida on course delivery,
-          cohort instruction, and curriculum licensing. To comply with Chapter 1005, F.S., Academy courses are
-          not available to Florida residents or students physically located in Florida. We are also exploring
-          how our software platform can support practical learning and applied student projects.
+          We work with educators and learning communities on licensing e-books and editable Marimo notebooks
+          for avocational, personal-enrichment study. All Academy courses are avocational and non-occupational
+          (§ 1005.02(3), F.S.) and do not award degrees, diplomas, or employment credentials. We are also
+          exploring how our software platform can support interactive exploration and open-source study.
         </p>
         <div class="cta-row">
-          <a class="btn btn-primary" href="/partnerships/">Discuss an education partnership</a>
-          <a class="btn btn-ghost" href="#enrollment-eligibility">Verify eligibility &amp; visit Academy</a>
+          <a class="btn btn-primary" href="/partnerships/">Discuss curriculum licensing</a>
+          <a class="btn btn-ghost" href="#avocational-notice">Review notice &amp; visit Academy</a>
         </div>
       </div>
     </div>

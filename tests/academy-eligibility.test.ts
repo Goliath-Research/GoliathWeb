@@ -4,7 +4,7 @@ import { join } from "node:path";
 import test from "node:test";
 import {
   ACADEMY_PORTAL_URL,
-  isEligibleForAcademy,
+  isAvocationalAcknowledged,
   resolveAcademyPortalHref,
 } from "../sites/www/src/lib/academyEligibility.ts";
 
@@ -21,14 +21,12 @@ function collectSourceFiles(dir: string): string[] {
   return out;
 }
 
-test("only explicit non-florida selection unlocks Academy portal URL", () => {
-  assert.equal(isEligibleForAcademy("unset"), false);
-  assert.equal(isEligibleForAcademy("florida"), false);
-  assert.equal(isEligibleForAcademy("non-florida"), true);
+test("only explicit avocational acknowledgment unlocks Academy portal URL", () => {
+  assert.equal(isAvocationalAcknowledged(false), false);
+  assert.equal(isAvocationalAcknowledged(true), true);
 
-  assert.equal(resolveAcademyPortalHref("unset"), null);
-  assert.equal(resolveAcademyPortalHref("florida"), null);
-  assert.equal(resolveAcademyPortalHref("non-florida"), ACADEMY_PORTAL_URL);
+  assert.equal(resolveAcademyPortalHref(false), null);
+  assert.equal(resolveAcademyPortalHref(true), ACADEMY_PORTAL_URL);
 });
 
 test("no un-gated direct anchor links to academy.goliathresearch.com remain in sites/www/src", () => {
@@ -56,18 +54,32 @@ test("no un-gated direct anchor links to academy.goliathresearch.com remain in s
   }
 });
 
-test("key Academy-facing pages disclose the Florida Chapter 1005, F.S. restriction", () => {
+test("key Academy-facing pages disclose § 1005.02(3) avocational status and avoid FL geo-gate or occupational wording", () => {
   const pages = [
     join(process.cwd(), "sites", "www", "src", "pages", "academy", "index.astro"),
     join(process.cwd(), "sites", "www", "src", "pages", "index.astro"),
     join(process.cwd(), "sites", "www", "src", "pages", "contact", "index.astro"),
     join(process.cwd(), "sites", "www", "src", "pages", "partnerships", "index.astro"),
   ];
+  const forbidden = [
+    /outside Florida/i,
+    /Not available in Florida/i,
+    /not available to Florida/i,
+    /working professionals/i,
+    /technical staff/i,
+  ];
   for (const page of pages) {
     const text = readFileSync(page, "utf8");
     assert.ok(
-      text.includes("Chapter 1005, F.S.") || text.includes("academyEligibility"),
-      `missing Chapter 1005, F.S. restriction reference in ${page}`,
+      text.includes("1005.02(3)") || text.includes("academyEligibility"),
+      `missing § 1005.02(3) avocational reference in ${page}`,
     );
+    for (const pattern of forbidden) {
+      assert.equal(
+        pattern.test(text),
+        false,
+        `unexpected wording ${pattern} found in ${page}`,
+      );
+    }
   }
 });

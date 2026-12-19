@@ -3,9 +3,9 @@ import { liveApps, loadProducts, sortByHierarchy } from "@goliath/catalog";
 import DiagramGallery from "../components/DiagramGallery.astro";
 import Hierarchy from "../components/Hierarchy.astro";
 import {
-  ACADEMY_ELIGIBILITY_PATH,
-  FLORIDA_RESTRICTION_CHIP,
-  FLORIDA_RESTRICTION_SHORT,
+  ACADEMY_NOTICE_PATH,
+  AVOCATIONAL_CHIP,
+  AVOCATIONAL_SHORT_NOTICE,
 } from "../lib/academyEligibility.ts";
 import { featuredDiagramsById } from "../lib/diagrams.ts";
 import Layout from "../layouts/Layout.astro";
@@ -32,9 +32,9 @@ const homeDiagrams = featuredDiagramsById([
         software for data-intensive applications.
       </p>
       <p class="prose">
-        Goliath Research Inc. is an independent software and education company operating since 2021. We help
-        students, entrepreneurs, and professionals develop practical skills in Python, statistics, and data
-        science through <strong>Goliath Research Academy</strong>. Alongside our educational offerings, we are
+        Goliath Research Inc. is an independent software and education company operating since 2021. We offer
+        avocational, non-credit self-study materials in Python, statistics, and data science for personal
+        enrichment through <strong>Goliath Research Academy</strong>. Alongside our educational offerings, we are
         developing a reusable software platform intended to support data-intensive applications across
         scientific, agricultural, and industrial domains. We seek education, research, and industry partners to
         help bring these tools into practical use.
@@ -69,7 +69,7 @@ const homeDiagrams = featuredDiagramsById([
             <p class="kicker">
               <span class="chip status-live">Learn It · Available Today</span>
               <span class="chip">Academy</span>
-              <span class="chip status-restricted">{FLORIDA_RESTRICTION_CHIP}</span>
+              <span class="chip status-restricted">{AVOCATIONAL_CHIP}</span>
             </p>
             <h2>Learn with Goliath Research Academy</h2>
             <p>
@@ -77,11 +77,11 @@ const homeDiagrams = featuredDiagramsById([
               statistics, machine learning, and data visualization built around editable, executable Marimo
               notebooks running directly in the browser (WASM) with zero local setup.
             </p>
-            <p class="eligibility-notice">{FLORIDA_RESTRICTION_SHORT}</p>
+            <p class="eligibility-notice">{AVOCATIONAL_SHORT_NOTICE}</p>
           </div>
           <div class="cta-row">
             <a class="btn btn-primary" href="/academy/">Explore the Academy</a>
-            <a class="btn btn-ghost" href={ACADEMY_ELIGIBILITY_PATH}>Check eligibility &amp; portal</a>
+            <a class="btn btn-ghost" href={ACADEMY_NOTICE_PATH}>Avocational notice &amp; portal</a>
           </div>
         </article>
 
@@ -141,12 +141,12 @@ const homeDiagrams = featuredDiagramsById([
         </article>
 
         <article class="card">
-          <p class="eyebrow">Educational Offering · Available Today</p>
+          <p class="eyebrow">Avocational Offering · Personal Enrichment</p>
           <h3>Goliath Research Academy</h3>
           <p>
-            Practical, notebook-based education in Python, statistics, and machine learning. Learners work
-            through concise e-books, editable in-browser Marimo (WASM) notebooks, assessments, and real-world
-            examples. Not available to students in Florida (Chapter 1005, F.S.).
+            Avocational, non-credit notebook-based courses in Python, statistics, and machine learning.
+            Learners work through concise e-books, editable in-browser Marimo (WASM) notebooks, interactive
+            exercises, and worked examples. {AVOCATIONAL_SHORT_NOTICE}
           </p>
           <p><a href="/academy/">Academy overview &amp; courses</a></p>
         </article>
@@ -186,8 +186,9 @@ const homeDiagrams = featuredDiagramsById([
                 <p>
                   Practical courses in Python, Computational Statistics, Supervised Learning, Unsupervised
                   Learning, and Deep Learning delivered through e-books and editable, executable Marimo (WASM)
-                  notebooks running right in the browser at academy.goliathresearch.com. Available to eligible
-                  students outside Florida (not offered in Florida under Chapter 1005, F.S.).
+                  notebooks running right in the browser at academy.goliathresearch.com. Avocational,
+                  non-credit self-study courses for personal enrichment only—not designed or intended to
+                  qualify participants for employment (§ 1005.02(3), F.S.).
                 </p>
               </span>
             </a>

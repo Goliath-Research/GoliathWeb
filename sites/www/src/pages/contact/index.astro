@@ -2,8 +2,8 @@
 import { brand } from "@goliath/ui/brand";
 import Layout from "../../layouts/Layout.astro";
 import {
-  ACADEMY_ELIGIBILITY_PATH,
-  FLORIDA_RESTRICTION_SHORT,
+  ACADEMY_NOTICE_PATH,
+  AVOCATIONAL_STATUTORY_STATEMENT,
 } from "../../lib/academyEligibility.ts";
 ---
 
@@ -20,17 +20,16 @@ import {
         pilot, write to <a href={brand.contactMailto}>{brand.contactEmail}</a>.
       </p>
       <p>
-        Individual course enrollment and self-paced learning take place on{" "}
-        <a href={ACADEMY_ELIGIBILITY_PATH}>Goliath Research Academy</a> (<code>academy.goliathresearch.com</code>)
-        for eligible students outside Florida.
+        Avocational, self-paced courses and interactive exercises take place on{" "}
+        <a href={ACADEMY_NOTICE_PATH}>Goliath Research Academy</a> (<code>academy.goliathresearch.com</code>).
       </p>
       <p class="eligibility-notice">
-        <strong>Eligibility notice:</strong> {FLORIDA_RESTRICTION_SHORT}
+        <strong>Avocational notice (§ 1005.02(3), F.S.):</strong> {AVOCATIONAL_STATUTORY_STATEMENT}
       </p>
       <div class="cta-row">
         <a class="btn btn-primary" href={brand.contactMailto}>{brand.contactEmail}</a>
         <a class="btn btn-ghost" href="/partnerships/">Partnership opportunities</a>
-        <a class="btn btn-ghost" href={ACADEMY_ELIGIBILITY_PATH}>Academy eligibility &amp; portal</a>
+        <a class="btn btn-ghost" href={ACADEMY_NOTICE_PATH}>Avocational notice &amp; Academy portal</a>
       </div>
     </div>
   </section>

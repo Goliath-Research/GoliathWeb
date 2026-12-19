@@ -2,38 +2,39 @@
 import { brand } from "@goliath/ui/brand";
 import {
   ACADEMY_PORTAL_URL,
-  FLORIDA_RESTRICTION_CHIP,
-  FLORIDA_RESTRICTION_NOTICE,
-  FLORIDA_STATUTE_CITATION,
+  AVOCATIONAL_CHIP,
+  AVOCATIONAL_STATUTE_CITATION,
+  AVOCATIONAL_STATUTORY_STATEMENT,
 } from "../lib/academyEligibility.ts";
 ---
 
 <section
-  id="enrollment-eligibility"
+  id="avocational-notice"
   class="eligibility-gate"
-  aria-labelledby="eligibility-heading"
+  aria-labelledby="avocational-heading"
   data-portal-url={ACADEMY_PORTAL_URL}
 >
   <p class="kicker">
-    <span class="chip status-restricted">{FLORIDA_RESTRICTION_CHIP}</span>
+    <span class="chip status-restricted">{AVOCATIONAL_CHIP}</span>
   </p>
-  <h2 id="eligibility-heading">Enrollment &amp; location eligibility</h2>
-  <p class="eligibility-copy">{FLORIDA_RESTRICTION_NOTICE}</p>
+  <h2 id="avocational-heading">Avocational notice &amp; portal access</h2>
+  <p class="eligibility-notice">
+    <strong>Mandatory notice ({AVOCATIONAL_STATUTE_CITATION}):</strong>{" "}
+    {AVOCATIONAL_STATUTORY_STATEMENT}
+  </p>
+  <p class="eligibility-copy">
+    Goliath Research Academy offers non-credit self-study courses solely for avocation, personal enrichment,
+    and enjoyment. It does not award degrees, diplomas, or occupational credentials. Prior to enrollment on{" "}
+    <code>academy.goliathresearch.com</code>, this acknowledgment is also recorded with your account.
+  </p>
 
-  <fieldset class="eligibility-options">
-    <legend>Confirm your location before proceeding to Goliath Research Academy</legend>
-    <label class="eligibility-option">
-      <input type="radio" name="academy-location" value="non-florida" />
-      <span>
-        I confirm that I am <strong>not</strong> a resident of Florida and am <strong>not</strong>{" "}
-        physically located in Florida.
-      </span>
-    </label>
-    <label class="eligibility-option">
-      <input type="radio" name="academy-location" value="florida" />
-      <span>I am a resident of Florida or am physically located in Florida.</span>
-    </label>
-  </fieldset>
+  <label class="eligibility-option" style="margin-bottom: 1.1rem;">
+    <input type="checkbox" name="avocational-ack" />
+    <span>
+      I acknowledge that this program is not designed or intended to qualify its participants and graduates
+      for employment, and is intended solely for avocation, personal enrichment, and enjoyment.
+    </span>
+  </label>
 
   <div class="cta-row">
     <button
@@ -45,21 +46,14 @@ import {
     >
       Continue to academy.goliathresearch.com
     </button>
-    <a class="btn btn-ghost" href="/partnerships/">Education partnerships (outside FL)</a>
-  </div>
-
-  <div class="eligibility-alert" role="alert" data-florida-blocked hidden>
-    <strong>Unavailable in Florida ({FLORIDA_STATUTE_CITATION}).</strong>{" "}
-    Enrollment and course access on Goliath Research Academy are not available to students residing in or
-    physically located in Florida. You are still welcome to explore our open-source software and technical
-    documentation under <a href="/products/">Products</a> and <a href="/technology/">Technology</a>.
+    <a class="btn btn-ghost" href="/partnerships/">Curriculum licensing</a>
   </div>
 
   <noscript>
     <p class="eligibility-noscript">
-      JavaScript is required to complete the non-Florida residency attestation before visiting{" "}
-      <code>academy.goliathresearch.com</code>. If you reside and are located outside Florida and need
-      assistance, contact <a href={brand.contactMailto}>{brand.contactEmail}</a>.
+      JavaScript is required to acknowledge the avocational notice before continuing to{" "}
+      <code>academy.goliathresearch.com</code>. If you need assistance, contact{" "}
+      <a href={brand.contactMailto}>{brand.contactEmail}</a>.
     </p>
   </noscript>
 </section>
@@ -69,34 +63,20 @@ import {
   if (gate) {
     const portalUrl = gate.dataset.portalUrl ?? "";
     const continueBtn = gate.querySelector<HTMLButtonElement>("[data-academy-continue]");
-    const blockedAlert = gate.querySelector<HTMLElement>("[data-florida-blocked]");
-    const radios = gate.querySelectorAll<HTMLInputElement>('input[name="academy-location"]');
+    const checkbox = gate.querySelector<HTMLInputElement>('input[name="avocational-ack"]');
 
-    const syncState = (value: string) => {
-      const eligible = value === "non-florida";
-      const blocked = value === "florida";
+    const syncState = () => {
+      const acknowledged = Boolean(checkbox?.checked);
       if (continueBtn) {
-        continueBtn.disabled = !eligible;
-        continueBtn.setAttribute("aria-disabled", String(!eligible));
-      }
-      if (blockedAlert) {
-        blockedAlert.hidden = !blocked;
+        continueBtn.disabled = !acknowledged;
+        continueBtn.setAttribute("aria-disabled", String(!acknowledged));
       }
     };
 
-    radios.forEach((radio) => {
-      radio.addEventListener("change", () => {
-        if (radio.checked) {
-          syncState(radio.value);
-        }
-      });
-    });
+    checkbox?.addEventListener("change", syncState);
 
     continueBtn?.addEventListener("click", () => {
-      const selected = gate.querySelector<HTMLInputElement>(
-        'input[name="academy-location"]:checked',
-      );
-      if (selected?.value === "non-florida" && portalUrl.startsWith("https://")) {
+      if (checkbox?.checked && portalUrl.startsWith("https://")) {
         window.location.assign(portalUrl);
       }
     });
