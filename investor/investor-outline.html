@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Goliath Research Inc. — Investor Outline</title>
+<style>
+  @page { size: letter; margin: 0.36in 0.42in 0.32in 0.42in; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: #fff; color-scheme: light; }
+  body {
+    font-family: Calibri, "Segoe UI", Arial, sans-serif;
+    color: #1c2430;
+    font-size: 9.5pt;
+    line-height: 1.24;
+  }
+  header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    border-bottom: 2.5px solid #16324f;
+    padding-bottom: 4px;
+    margin-bottom: 6px;
+  }
+  h1 {
+    font-size: 15.5pt;
+    line-height: 1;
+    margin: 0;
+    color: #16324f;
+    letter-spacing: 0.01em;
+  }
+  .sub { margin: 3px 0 0; font-size: 9.4pt; color: #3d4d60; }
+  .meta { text-align: right; font-size: 8.6pt; color: #3d4d60; line-height: 1.35; }
+  .lede {
+    margin: 0 0 6px;
+    font-size: 10.4pt;
+    line-height: 1.25;
+    color: #16324f;
+  }
+  .askbar {
+    display: grid;
+    grid-template-columns: 1.1fr 1.4fr 1.2fr;
+    gap: 8px;
+    margin-bottom: 6px;
+  }
+  .askbar div {
+    background: #f4f7fb;
+    border-left: 3px solid #16324f;
+    padding: 4px 8px;
+  }
+  .askbar strong { display: block; font-size: 8pt; text-transform: uppercase; color: #5b6b7c; }
+  .askbar span { font-size: 9.6pt; }
+  h2 {
+    font-size: 10.4pt;
+    margin: 5px 0 1px;
+    color: #16324f;
+    border-bottom: 1px solid #d5dee8;
+    padding-bottom: 1px;
+  }
+  p { margin: 0 0 3px; }
+  ul { margin: 1px 0 2px 1.05em; padding: 0; }
+  li { margin: 0 0 1px; }
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 0 16px; }
+  table { width: 100%; border-collapse: collapse; margin: 2px 0 3px; font-size: 8.8pt; }
+  th, td { text-align: left; padding: 2px 6px 2px 0; vertical-align: top; }
+  th { color: #5b6b7c; font-weight: 600; width: 38%; }
+  .note { font-size: 8.2pt; color: #4a5968; margin-top: 4px; }
+  .ph { color: #8a4b12; }
+  footer {
+    margin-top: 4px;
+    padding-top: 3px;
+    border-top: 1px solid #d5dee8;
+    font-size: 8.2pt;
+    color: #4a5968;
+  }
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>Goliath Research Inc.</h1>
+    <p class="sub">Investor outline · 20 December 2026 · Winter Haven, Florida</p>
+  </div>
+  <div class="meta">
+    David Izada Rodriguez, President<br />
+    davidizadar@goliathresearch.com<br />
+    Florida profit corporation · filed 2021
+  </div>
+</header>
+
+<p class="lede">Regulated genomics infrastructure on a reusable workflow platform, with a Mojo aligner that runs on NVIDIA, AMD, and CPU today.</p>
+
+<div class="askbar">
+  <div><strong>Raising</strong><span class="ph">[AMOUNT] pre-seed</span></div>
+  <div><strong>Use of funds</strong><span>18 months to two paying genomics pilots, HIPAA-aligned SaaS, published aligner bakeoff</span></div>
+  <div><strong>Demo video</strong><span class="ph">[2-minute video link]</span></div>
+</div>
+
+<h2>1. Problem</h2>
+<p>Methylation, RNA, and proteomics labs run regulated work on fragmented scripts and proprietary GPU stacks. They need a frozen configuration, an audit trail, and a sample that either passes QC or is quarantined. The production linear bisulfite path in many NVIDIA shops is Clara Parabricks <em>fq2bam_meth</em>: proprietary and NVIDIA-only.</p>
+
+<h2>2. Product — Sample Preparation Flow</h2>
+<p>GoliathOmics turns laboratory reads into analysis-ready matrices through a typed workflow stored in PostgreSQL. Alignment is one node. Downstream studies consume only samples that cleared both gates.</p>
+<ul>
+  <li>Ingest FASTQ → align (Clara, GoliathAlign, stock Giraffe, or bisulfite pangenome) → alignment QC → optional cfDNA fragmentomics → extract → extraction QC → archive.</li>
+  <li>Same engine: EM-Seq, epi-GBS, RNA-seq, proteomics, Nanopore native methylomes. Packs select analyte and library protocol.</li>
+  <li>BAMs stay on worker-local scratch. Shared storage gets H5, JSON, and optional archives. Config is frozen at run start. Failed samples stay out of the cohort.</li>
+  <li>After SamplePrep: Monte Carlo stability, panel freeze, training, holdout, blind prediction. Live host: omics.goliathresearch.com · release 2026.10.27.</li>
+</ul>
+
+<div class="cols">
+  <div>
+    <h2>3. Compute wedge</h2>
+    <p>GoliathAlign (Mojo 1.4 / MAX 27.1) writes the linear bisulfite kernels once against <em>DeviceContext</em>. Direct testing covers CPU, NVIDIA, and AMD. Apple, Trainium, TPU, Broadcom, and Qualcomm plugin paths are wired and wait on hardware.</p>
+    <p>19 Dec 2026, AMD Radeon 890M, full GRCh38: mapped 99.14% vs 99.67% BWA-MEM; Spearman 1.000; mapping 1.52× faster than 24-thread BWA-MEM; full 53.3M-read sample exit 0; extractor 24 chromosomes in 17.93 s. Clara wall-clock is still an operator gate.</p>
+  </div>
+  <div>
+    <h2>4. Why Modular matters</h2>
+    <p>On 15 Dec 2026 Modular published MAX hardware plugins and released source for Qualcomm Cloud AI 100 Ultra and Dragonfly AI 200. Hardware-specific code lives in one plugin. Kernels stay device-independent.</p>
+    <p>Sample Preparation Flow already treats the aligner as a worker capability. A new accelerator changes the device target. The lab graph, QC gates, extraction contract, and audit record stay in place.</p>
+    <h2>5. Platform</h2>
+    <p>GoliathApp is the database-governed core: RBAC, Meta model, semantic portal, typed actions, and workers that never open PostgreSQL. GoliathOmics is the production genomics descendant. GroundStation is the second validation application. Crop, Factory, and Realty are planned and not live.</p>
+    <p>HIPAA-ready architecture: field encryption, client-side raw-read encryption, read and storage audit, consent checks, erasure, and restore drills. This is not a HIPAA compliance claim. Identifiable patient data waits on the gated rollout plus policies, training, BAAs, and DUAs.</p>
+  </div>
+</div>
+
+<h2>6. Market and validation</h2>
+<ul>
+  <li>15 Dec 2026: FDA approved GRAIL Galleri (adults 50+, PMA), built on cfDNA methylation. Sensitivity 35% (PATHFINDER 2) and 31.6% (NHS-Galleri). Goliath sells extraction and QC infrastructure for that gap, not another black-box test.</li>
+  <li>NIH/NCI SBIR Phase I submitted 18 Dec 2026 (GRANT14839991). DHS SBIR due 20 Jan 2027: bacterial origin via direct methylome sequencing.</li>
+  <li>Public GitHub stack. Partner conversations: Moffitt / Speros, mid-tier diagnostics, Florida agriculture and manufacturing. <span class="ph">[Insert signed LOI or paid pilot only when real.]</span></li>
+</ul>
+
+<h2>7. Model, team, ask</h2>
+<p>MIT source; Goliath owns the copyright and operated platform. Revenue: SaaS, licensing, paid process packs. <strong>Team.</strong> David Izada Rodriguez — 40+ years mission-critical systems; GOLIATH 4GL, 1986; Epimethyl Analytics R&amp;D Infrastructure (2024–2026); NVIDIA and AMD GPU kernels. Dr. Gladys Casas Cardoso — Ph.D., math / statistics / ML; 13 publications. Inty Sáez Mosquera — collaborator since 2020. <strong>Ask.</strong> <span class="ph">[AMOUNT]</span> / 18 months: two paying pilots, HIPAA-aligned SaaS, published Clara vs GoliathAlign bakeoff, plus SBIR.</p>
+
+<footer>
+  Do not send until raise amount, demo link, and any traction numbers are filled with real figures. Do not claim HIPAA compliance, a Clara speedup, or Qualcomm hardware results. Galleri source: FDA press announcement, 15 Dec 2026. Modular source: modular.com/blog, 15 Dec 2026.
+</footer>
+</body>
+</html>
