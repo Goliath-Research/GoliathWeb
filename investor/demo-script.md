@@ -15,7 +15,8 @@ Hosts: [omics.goliathresearch.com](https://omics.goliathresearch.com) · [www.go
 
 - “HIPAA compliant” or “HIPAA certified.” Say “HIPAA-ready architecture” or “HIPAA-aligned technical safeguards.”
 - A speedup versus Clara or minimap2. The recorded number is **1.52× versus 24-thread BWA-MEM on the mapping stage**, on an integrated AMD GPU.
-- That Qualcomm Cloud AI 100 or Dragonfly has been benchmarked. Say the plugin path is wired and waits on hardware.
+- That Qualcomm Cloud AI 100 or Dragonfly has been benchmarked. Say `dragonfly` is now an auto-detect candidate and waits on hardware.
+- That the 53.3 million read BAM gather is already retimed. Parallel gather is implemented; the full-sample remeasure is pending. The 0.006 s gather figure is from the chr21_22 fixture only.
 - That Crop, Factory, or Realty are live products.
 - Any patient name, MRN, date of birth, or raw FASTQ content. The safe on-screen example is the public canary: Study 79, accession `SRR28293403`, sample code `3311`.
 
@@ -42,7 +43,7 @@ Study 79 (`SamplePrep_e2e_clara_linear_canary`) is a **Clara linear canary**, no
 | 0:12–0:28 | Omics operations dashboard. Pause on Studies by state and Recent alignment results by engine. | “This is the live operator portal. One published study, six sequencing runs, six alignment results. The engine on this canary is Clara Parabricks. The workflow, the audit record, and the QC gates are ours.” |
 | 0:28–0:48 | Study 79 detail. Point at status `published`, run count 6, then the Alignment results tab. | “Every sample is a typed workflow in PostgreSQL. Align, alignment QC, extract, extraction QC. A sample that fails a gate is quarantined. It does not enter the cohort. The BAM stays on the worker that aligned it. Shared storage gets the matrices.” |
 | 0:48–1:05 | Stay on one alignment row. Point at `sample.parabricks_fq2bam` and the local BAM path under `/tmp/methyl-pb`. | “Switching the aligner is a procedure flag, not a new pipeline. The same node runs GoliathAlign when the engine is set to Mojo. QC, fragmentomics, extraction, and the study record do not change.” |
-| 1:05–1:32 | Cut to the AMD report still. Highlight mapped rate, Spearman, and 1.52×. | “GoliathAlign is written in Mojo against one device interface. On 19 December, on an integrated AMD GPU Clara cannot use, two hundred thousand reads against full GRCh38 mapped at 99.14 percent versus 99.67 for 24-thread BWA-MEM. Chromosome correlation was 1.00. The mapping stage was one and a half times faster. The full 53 million read sample completed, and extraction of all 24 chromosomes took 18 seconds.” |
+| 1:05–1:32 | Cut to the AMD report still. Highlight mapped rate, Spearman, 1.52×, and GATK mate-flag 0. | “GoliathAlign is written in Mojo against one device interface. On 19 December, on an integrated AMD GPU Clara cannot use, two hundred thousand reads against full GRCh38 mapped at 99.14 percent versus 99.67 for 24-thread BWA-MEM. Chromosome correlation was 1.00. The mapping stage was one and a half times faster. The full 53 million read sample completed, extraction of all 24 chromosomes took 18 seconds, and GATK mate-strand errors went from 26 million to zero.” |
 | 1:32–1:48 | Same still, or a one-line device list: CPU, NVIDIA, AMD. | “On 15 December Modular published hardware plugins for Qualcomm’s datacenter accelerators, with source. Our kernels already dispatch through that interface. NVIDIA, AMD, and CPU are tested. The next accelerator is a worker target, not a rewrite.” |
 | 1:48–2:00 | Return to the Omics dashboard, or a closing card with the ask placeholder. | “FDA approved the first multi-cancer methylation blood test on 15 December. Sensitivity was about one in three cancers. Labs need better extraction and QC infrastructure to close that gap. That is what we are raising to put into paying pilots. Goliath Research, Winter Haven.” |
 
@@ -56,7 +57,7 @@ Use these exact lines, not paraphrases, if you burn captions:
 2. Two QC gates. Failed samples stay out of the cohort.
 3. Aligner is a worker capability: Clara on this canary, GoliathAlign on the same node.
 4. AMD Radeon 890M, 19 Dec 2026: 99.14% mapped · Spearman 1.000 · 1.52× vs 24-thread BWA-MEM
-5. Full sample: 53.3 million reads, exit 0. Extractor: 24 chromosomes in 17.9 s.
+5. Full sample: 53.3 million reads, exit 0. Extractor: 24 chromosomes in 17.9 s. GATK mate-strand errors: 0.
 6. Tested: CPU, NVIDIA, AMD. MAX plugins wired, including Qualcomm, not yet hardware-tested.
 7. HIPAA-ready architecture. Not a compliance certification.
 8. Raising [AMOUNT] pre-seed · Winter Haven, Florida
@@ -70,7 +71,7 @@ Use this when an investor is on the call and can ask questions. Keep the same cl
 | 0:00–0:40 | Omics operations dashboard. | Same opening as the video. Name the study as a Clara canary so nobody thinks the engine column is GoliathAlign. |
 | 0:40–1:30 | Study 79 → Alignment results. Open one result. | Walk download → align → QC → extract → archive in one sentence per step. Point at the local BAM path as the privacy and I/O control. |
 | 1:30–2:20 | Workflows → Domain programs, or the study’s record actions. Do not click `request_study_start`. | “These actions are methods on the study. The graph is compiled into the database. Workers claim tasks through the gateway. They never open PostgreSQL.” |
-| 2:20–3:20 | AMD report. | Read the three numbers only: mapped-rate delta, Spearman, 1.52× mapping stage. Say the full-sample wall time is still dominated by BAM emit, and the Clara head-to-head is the milestone in the raise. |
+| 2:20–3:20 | AMD report. | Read mapped-rate delta, Spearman, and 1.52× mapping stage. Last completed full sample was 1 h 41 min. Parallel BAM gather is in; full-sample retime is pending after a WSL2 ROCm fault at 47.5 million reads. GATK mate-strand errors are now 0. Clara head-to-head remains the raise milestone. If asked about NM tags: 3.88 million INVALID_TAG_NM remain because NM is computed on the converted reference. |
 | 3:20–4:10 | If asked about other assays, stay in the portal nav: Samples, then mention RNA, proteomics, and Nanopore as additional SamplePrep programs. Do not open unfinished screens. | “Methylation is the wedge. The same platform runs EM-Seq, RNA-seq, proteomics, and a Nanopore bacterial methylome path. That last one is the DHS proposal.” |
 | 4:10–5:00 | Galleri, only if they ask about market. | “FDA approved Galleri on 15 December. 35 percent and 31.6 percent sensitivity. We do not sell a cancer test. We sell the picks and shovels: extraction, fragmentomics, and an audit record.” |
 | 5:00–6:00 | Close on the ask. | Two paying pilots, HIPAA-aligned deployment, published bakeoff, 18 months, plus SBIR. Offer the one-page outline. |
@@ -79,7 +80,7 @@ Use this when an investor is on the call and can ask questions. Keep the same cl
 
 - **Login wall.** Do not type a password on camera. Cut to the 15 December operator-guide stills in `GoliathOmics/docs/images/operator-guide/` (`13-dashboard-omics-ops.png`, `03-study-detail.png`) and say they were captured on the production host.
 - **Study 79 missing.** Use the newest published SamplePrep study whose sample codes are public or synthetic. Read the aligner action from the screen before you name the engine.
-- **Investor asks for a live alignment.** Decline. A full sample on the December AMD run took 1 hour 41 minutes. Offer the completed BAM metrics and the extractor timing instead.
+- **Investor asks for a live alignment.** Decline. The last completed full sample on the December AMD run took 1 hour 41 minutes. Parallel gather is implemented; the 53.3 million read retime is still pending. Offer the completed BAM metrics, GATK mate-flag result, and extractor timing instead.
 - **Investor asks about HIPAA.** “The technical safeguards are in the product. Compliance also requires policies, training, BAAs, and the gated rollout. We do not process identifiable patient data until that is done.”
 
 ## B-roll to shoot once and reuse

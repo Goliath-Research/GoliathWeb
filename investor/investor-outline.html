@@ -111,11 +111,11 @@
   <div>
     <h2>3. Compute wedge</h2>
     <p>GoliathAlign (Mojo 1.4 / MAX 27.1) writes the linear bisulfite kernels once against <em>DeviceContext</em>. Direct testing covers CPU, NVIDIA, and AMD. Apple, Trainium, TPU, Broadcom, and Qualcomm plugin paths are wired and wait on hardware.</p>
-    <p>19 Dec 2026, AMD Radeon 890M, full GRCh38: mapped 99.14% vs 99.67% BWA-MEM; Spearman 1.000; mapping 1.52× faster than 24-thread BWA-MEM; full 53.3M-read sample exit 0; extractor 24 chromosomes in 17.93 s. Clara wall-clock is still an operator gate.</p>
+    <p>19 Dec 2026, AMD Radeon 890M, full GRCh38: mapped 99.14% vs 99.67% BWA-MEM; Spearman 1.000; mapping 1.52× faster than 24-thread BWA-MEM; full 53.3M-read sample exit 0; extractor 24 chromosomes in 17.93 s. GATK 4.7 mate-strand errors: 26.4M → 0. BAM gather is parallelized; full-sample retime pending. Clara wall-clock still an operator gate.</p>
   </div>
   <div>
     <h2>4. Why Modular matters</h2>
-    <p>On 15 Dec 2026 Modular published MAX hardware plugins and released source for Qualcomm Cloud AI 100 Ultra and Dragonfly AI 200. Hardware-specific code lives in one plugin. Kernels stay device-independent.</p>
+    <p>On 15 Dec 2026 Modular published MAX hardware plugins and released source for Qualcomm Cloud AI 100 Ultra and Dragonfly AI 200. GoliathAlign now lists <em>dragonfly</em> among auto-detect candidates. Hardware on those accelerators is not yet tested.</p>
     <p>Sample Preparation Flow already treats the aligner as a worker capability. A new accelerator changes the device target. The lab graph, QC gates, extraction contract, and audit record stay in place.</p>
     <h2>5. Platform</h2>
     <p>GoliathApp is the database-governed core: RBAC, Meta model, semantic portal, typed actions, and workers that never open PostgreSQL. GoliathOmics is the production genomics descendant. GroundStation is the second validation application. Crop, Factory, and Realty are planned and not live.</p>
