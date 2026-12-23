@@ -133,7 +133,7 @@ flowchart LR
 - **Team:**
   - **David Izada Rodriguez** — President & Founder. 40+ years mission-critical systems; built GOLIATH 4GL (1986), Epimethyl Analytics R&D infrastructure (2024–2026), and NVIDIA/AMD GPU kernels.
   - **Dr. Gladys Casas Cardoso** — Ph.D., Mathematics / Statistics / ML; 13 peer-reviewed publications.
-  - **Inty Sáez Mosquera** — Long-term technical collaborator (since 2020).
+  - **Dr. Inty Sáez Mosquera** — Ph.D., Business Informatics; part-time Senior Software Engineer and GoliathApp collaborator since 2021.
 - **Traction & pipeline:** Public GitHub stack; live portal at `omics.goliathresearch.com`; active partner conversations with Moffitt / Speros, mid-tier diagnostics, and Florida agriculture/manufacturing.
 - **The ask:** **Pre-seed financing** for an **18-month runway** to close two paying genomics pilots, complete the HIPAA-aligned production rollout, and publish the head-to-head Clara Parabricks vs. GoliathAlign bakeoff (alongside non-dilutive SBIR awards). Request deck details and a live walkthrough at `davidizadar@goliathresearch.com`.
 
