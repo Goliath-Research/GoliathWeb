@@ -160,7 +160,7 @@ const VALUE_PROPS: Record<string, ProductValueProp> = {
   "goliath-extractor": {
     headline: "Native C extractor for DNA methylation and microbial gDNA into Zstd HDF5",
     summary:
-      "An independent dual-mode native C extractor for DNA methylation and microbial gDNA (not a fork of MethylDackel), supporting both bisulfite sequencing (CG, CHG, CHH) and native HTSlib MM/ML modBAM extraction (m6A, m4C, 5mC, 5hmC) for bacterial gDNA and long reads.",
+      "Dual-mode native C extractor that originated from MethylDackel and was substantially extended with comprehensive QC statistics, coordinate-based mate clipping, and direct HTSlib MM/ML modBAM extraction for gDNA 4mC, 5mC, 6mA, and 5hmC beyond bisulfite contexts.",
     benefits: [
       {
         tag: "Native --mod-bam",
