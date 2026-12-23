@@ -1,0 +1,266 @@
+---
+import { brand } from "@goliath/ui/brand";
+import MermaidDiagram from "../../components/MermaidDiagram.astro";
+import type { AppDiagram } from "../../lib/diagrams.ts";
+import Layout from "../../layouts/Layout.astro";
+
+const workspaceDiagram: AppDiagram = {
+  id: "investor-workspace-arch",
+  group: "Architecture",
+  title: "GoliathApp–Omics Workspace Architecture",
+  benefit:
+    "One reusable, database-governed core powers production genomics and future regulated verticals while calling standalone MIT compute utilities.",
+  sourceDoc: "Goliath-Investor-Brochure.md",
+  sourceUrl: "https://github.com/Goliath-Research/GoliathWeb",
+  mermaid: `flowchart TB
+    w_Web["GoliathWeb External Portals (app / omics.goliathresearch.com)"]
+    subgraph w_Core["GoliathApp - Reusable DB-Governed Core"]
+      w_Meta["Meta Model and RBAC"]
+      w_Comp["DomainProgram Compiler"]
+      w_WF["PostgreSQL 19 Workflow Engine"]
+      w_GW["REST Gateway (No DB on Workers)"]
+    end
+    subgraph w_Vert["Applications on Platform"]
+      w_Omics["GoliathOmics (Production Genomics)"]
+      w_GS["GroundStation (2nd Validation App)"]
+      w_Plan["Planned (Not Live): Crop, Factory, Realty"]
+    end
+    subgraph w_Tools["Standalone MIT Compute and Training"]
+      w_Align["GoliathAlign (Mojo 1.4 / MAX 27.1)"]
+      w_Ext["GoliathExtractor (C / HTSlib / Zstd)"]
+      w_Course["Genomics-with-GoliathOmics Course"]
+    end
+    w_Web --> w_Meta
+    w_Web --> w_Comp
+    w_Meta --> w_WF
+    w_Comp --> w_WF
+    w_WF --> w_GW
+    w_WF --> w_Omics
+    w_WF --> w_GS
+    w_WF -.-> w_Plan
+    w_GW --> w_Align
+    w_GW --> w_Ext
+    w_Omics --> w_Course`,
+};
+
+const pipelineDiagram: AppDiagram = {
+  id: "investor-sampleprep-flow",
+  group: "SamplePrep",
+  title: "Governed SamplePrep & Discovery Pipeline",
+  benefit:
+    "Frozen configurations, two deterministic QC gates, local BAM scratch, and SHA-256-verified zero-pickle model artifacts.",
+  sourceDoc: "Goliath-Investor-Brochure.md",
+  sourceUrl: "https://github.com/Goliath-Research/GoliathOmics",
+  mermaid: `flowchart LR
+    p_In["FASTQ / POD5 / FAST5"] --> p_Aln["5 Swappable Aligners"]
+    p_Aln --> p_QC1["Align QC Gate"]
+    p_QC1 --> p_Frag["cfDNA Fragmentomics"]
+    p_Frag --> p_Ext["GoliathExtractor (QC + mod-bam)"]
+    p_Ext --> p_QC2["Extract QC Gate"]
+    p_QC2 --> p_H5["Zstd HDF5"]
+    p_H5 --> p_ML["skops / JSON+NPZ Models"]`,
+};
+
+const securityDiagram: AppDiagram = {
+  id: "investor-security-stack",
+  group: "Security & Deploy",
+  title: "Zero-Secret Container Stack (OpenBao TLS 1.3 + mTLS · PG 19 RLS)",
+  benefit:
+    "Unified multi-arch ubuntu:26.04 workers (644 MB compressed, UID 10001) with OpenBao just-in-time credentials and dual S3 bucket isolation.",
+  sourceDoc: "Goliath-Investor-Brochure.md",
+  sourceUrl: "https://github.com/Goliath-Research/GoliathOmics/tree/main/deploy/compose",
+  mermaid: `flowchart LR
+    s_User["Operator / Researcher"] --> s_Caddy["Caddy TLS (16MB Cap)"]
+    s_Caddy --> s_Portal["Portal (Non-Root, CSP, CSRF)"]
+    s_Worker["Worker (amd64+arm64, UID 10001)"] --> s_GW["REST Gateway (4MB Cap, Rate Limit)"]
+    s_Portal --> s_Bao["OpenBao (TLS 1.3 + mTLS)"]
+    s_GW --> s_Bao
+    s_Portal --> s_DB["PostgreSQL 19 (TLS, SCRAM, RLS)"]
+    s_GW --> s_DB
+    s_Worker --> s_Pub["goliath-omics (Non-PHI)"]
+    s_Worker --> s_Phi["goliath-omics-phi (GLTHENC1)"]`,
+};
+---
+
+<Layout
+  title="Investors"
+  documentTitle="Investors — Goliath Research Inc. Pre-Seed Brochure"
+  description="Concise pre-seed investor overview of the GoliathApp and GoliathOmics workspace: regulated multi-omics workflows, Mojo 1.4 compute wedge, verified AMD Radeon 890M benchmarks, and zero-secret container stack."
+>
+  <section class="hero">
+    <div class="wrap">
+      <p class="eyebrow">Goliath Research Inc. · Pre-Seed Overview · 23 December 2026</p>
+      <h1>Regulated multi-omics infrastructure, built to run anywhere.</h1>
+      <p class="lede">
+        Goliath Research pairs a reusable, database-governed enterprise core (<strong>GoliathApp</strong>)
+        with a production genomics application (<strong>GoliathOmics</strong>), a hardware-portable Mojo 1.4
+        aligner (<strong>GoliathAlign</strong>), and a zero-secret multi-arch container stack.
+      </p>
+      <div class="cta-row">
+        <a
+          class="btn btn-primary"
+          href="/downloads/Goliath-Research-Investor-Brochure.pdf"
+          download="Goliath-Research-Investor-Brochure.pdf"
+        >
+          Download 2-Page PDF Brochure
+        </a>
+        <a class="btn btn-ghost" href="https://omics.goliathresearch.com" rel="noreferrer">
+          Live Omics Host
+        </a>
+        <a class="btn btn-ghost" href={brand.contactMailto}>Email {brand.contactEmail}</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="catalyst-heading">
+    <div class="wrap">
+      <h2 id="catalyst-heading">1. Problem &amp; Market Catalyst</h2>
+      <div class="pillar-grid">
+        <article class="card">
+          <p class="eyebrow">The Gap</p>
+          <h3>Single-vendor GPU lock-in</h3>
+          <p>
+            Regulated methylation, RNA-seq, and proteomics labs still stitch together scripts on proprietary
+            NVIDIA-only stacks like Clara Parabricks <em>fq2bam_meth</em>. They need frozen configurations,
+            deterministic QC gates, and verifiable provenance.
+          </p>
+        </article>
+        <article class="card">
+          <p class="eyebrow">15 Dec 2026 · FDA</p>
+          <h3>GRAIL Galleri approval</h3>
+          <p>
+            The first FDA-approved cfDNA methylation screening test (PMA, 50+) reported{" "}
+            <strong>35%</strong> (PATHFINDER 2) and <strong>31.6%</strong> (NHS-Galleri) sensitivity. Goliath
+            sells the extraction, fragmentomics, and QC infrastructure labs need to close that gap.
+          </p>
+        </article>
+        <article class="card">
+          <p class="eyebrow">15 Dec 2026 · Compute</p>
+          <h3>Modular MAX plugins &amp; SBIR</h3>
+          <p>
+            Modular published open hardware plugins (including Qualcomm Cloud AI 100 Ultra and Dragonfly AI
+            200). Non-dilutive pipeline: NIH/NCI SBIR Phase I submitted 18 Dec 2026 (
+            <code>GRANT14839991</code>) and DHS SBIR bacterial methylome due 20 Jan 2027.
+          </p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="arch-heading">
+    <div class="wrap">
+      <h2 id="arch-heading">2. Workspace Architecture &amp; SamplePrep Flow</h2>
+      <p class="prose">
+        <code>GoliathApp</code> contains zero genomics types, and <code>GoliathAlign</code> /{" "}
+        <code>GoliathExtractor</code> are standalone MIT utilities. Switching aligners or accelerators changes
+        one worker flag—never the workflow graph, QC gates, or audit trail.
+      </p>
+      <MermaidDiagram diagram={workspaceDiagram} />
+      <MermaidDiagram diagram={pipelineDiagram} />
+      <p class="prose">
+        <strong>GoliathExtractor</strong> originated from MethylDackel and was substantially extended with QC
+        statistics, coordinate mate clipping, auto-detected Zstd HDF5 (<code>libH5Zzstd.so</code>), and direct
+        HTSlib <code>--mod-bam</code> extraction for gDNA <code>4mC</code>, <code>5mC</code>,{" "}
+        <code>6mA</code>, and <code>5hmC</code>. Multi-GB BAMs stay strictly on worker-local scratch (HIPAA{" "}
+        <code>O6</code>).
+      </p>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="bench-heading">
+    <div class="wrap">
+      <h2 id="bench-heading">3. Verified Compute &amp; Multi-Accelerator Wedge</h2>
+      <div class="benefit-grid">
+        <article class="benefit-card">
+          <span class="chip">GRCh38 · 200k Reads</span>
+          <h3>99.14% mapped · 1.52× mapping</h3>
+          <p>
+            AMD Radeon 890M vs. 99.67% on 24-thread BWA-MEM, Spearman <strong>1.000</strong>, mapping stage{" "}
+            <strong>1.52× faster</strong>.
+          </p>
+        </article>
+        <article class="benefit-card">
+          <span class="chip">Full 53.3M Reads (v2)</span>
+          <h3>53m 45s · 25.15× BAM gather</h3>
+          <p>
+            Down from 1 h 41 min (<code>3,225.37 s</code>, exit 0) after parallel BAM gather sped up emission{" "}
+            <strong>25.15×</strong> (<code>2,858.63 s → 113.66 s</code>).
+          </p>
+        </article>
+        <article class="benefit-card">
+          <span class="chip">24 Chromosomes</span>
+          <h3>17.93 s · 0 mate-strand errors</h3>
+          <p>
+            <code>GoliathExtractor</code> processed all 24 chromosomes in 17.93 s; GATK 4.7 mate-strand
+            errors fell from <strong>26.4M → 0</strong>.
+          </p>
+        </article>
+        <article class="benefit-card">
+          <span class="chip">Nanopore · E. coli K-12</span>
+          <h3>4/4 canonical motifs · 0 false positives</h3>
+          <p>
+            Full 1.6 GB <code>LAB_MG1655_WT_5kHz</code> modBAMs discovered <code>5mC:CCWGG</code>,{" "}
+            <code>m6A:GATC</code>, and bipartite EcoKI motifs with 0 <code>m4C</code> false positives.
+          </p>
+        </article>
+      </div>
+      <p class="prose" style="margin-top: 1rem;">
+        <strong>Accelerator coverage:</strong> Directly tested on CPU (<code>x86_64</code>/<code>arm64</code>
+        ), NVIDIA CUDA, and AMD ROCm/HIP. Modular MAX plugins are wired and awaiting hardware for
+        Qualcomm/Dragonfly, Apple Metal, AWS Trainium, Google TPU, and Broadcom. Head-to-head wall-clock
+        benchmarking against NVIDIA Clara Parabricks <code>pbrun fq2bam_meth</code> is a raise milestone (no
+        Clara speedup is claimed).
+      </p>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="sec-heading">
+    <div class="wrap">
+      <h2 id="sec-heading">4. Zero-Secret Security &amp; Multi-Platform Container Stack</h2>
+      <MermaidDiagram diagram={securityDiagram} />
+      <p class="prose">
+        All components deploy from composable Docker Compose profiles (<code>control-plane</code>, optional
+        pinned PostgreSQL 19 or Neon, and <code>worker</code> with NVIDIA/AMD/CPU overrides) using one
+        multi-arch <code>ubuntu:26.04</code> worker image (<code>644 MB</code> compressed, non-root{" "}
+        <code>UID 10001</code>, SHA-256-verified <code>pixi v0.87.0</code>). Static DB passwords and S3 keys
+        never live in Compose or workers: secrets follow the OpenBao (<code>goliath-openbao-1</code>, TLS 1.3 +
+        mTLS) just-in-time lifecycle across dual buckets (<code>goliath-omics</code> non-PHI vs. sealed{" "}
+        <code>goliath-omics-phi</code> with <code>GLTHENC1</code> AES-256-GCM encryption). Model loading
+        enforces SHA-256 verification and safe zero-pickle JSON+NPZ / <code>skops</code> persistence.
+      </p>
+      <p class="eligibility-notice">
+        <strong>HIPAA Disclosure:</strong> GoliathApp and GoliathOmics are built with HIPAA-aligned technical
+        safeguards (<em>HIPAA-ready architecture</em>)—not a HIPAA compliance claim or certification. Real
+        identifiable patient data waits on completing the gated production rollout plus written risk analysis,
+        HIPAA policies/officers, workforce training, signed BAAs/DUAs, and Expert Determination.
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="band">
+        <h2>Pre-Seed Ask · 18-Month Runway</h2>
+        <p>
+          Two paying genomics pilots · HIPAA-aligned SaaS production rollout · published head-to-head NVIDIA
+          Clara Parabricks vs. GoliathAlign bakeoff · advance NIH/NCI &amp; DHS SBIR awards.
+        </p>
+        <p>
+          <strong>Team:</strong> David Izada Rodriguez (President, 40+ yrs mission-critical systems) · Dr.
+          Gladys Casas Cardoso (Ph.D., Math / Statistics / ML; 13 publications) · Inty Sáez Mosquera
+          (collaborator since 2020).
+        </p>
+        <div class="cta-row">
+          <a
+            class="btn btn-primary"
+            href="/downloads/Goliath-Research-Investor-Brochure.pdf"
+            download="Goliath-Research-Investor-Brochure.pdf"
+          >
+            Download 2-Page PDF Brochure
+          </a>
+          <a class="btn btn-ghost" href={brand.contactMailto}>Request Deck &amp; Walkthrough</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</Layout>
