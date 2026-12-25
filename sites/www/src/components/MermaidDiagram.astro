@@ -31,15 +31,13 @@ const href = safeUrl(diagram.sourceUrl);
   </div>
 </figure>
 
-<script is:inline type="module">
+<script>
   /* global window, document, console */
-  const g = window;
+  const g = window as Window & { __goliathMermaidReady?: Promise<void> };
   if (!g.__goliathMermaidReady) {
     g.__goliathMermaidReady = (async () => {
       try {
-        const { default: mermaid } = await import(
-          "https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs"
-        );
+        const { default: mermaid } = await import("mermaid");
         mermaid.initialize({
           startOnLoad: false,
           securityLevel: "strict",
@@ -67,8 +65,8 @@ const href = safeUrl(diagram.sourceUrl);
           },
         });
 
-        const renderVisible = async (root) => {
-          const nodes = Array.from(root.querySelectorAll("pre.mermaid")).filter(
+        const renderVisible = async (root: ParentNode) => {
+          const nodes = Array.from(root.querySelectorAll<HTMLElement>("pre.mermaid")).filter(
             (el) => !el.dataset.processed && !el.closest("details:not([open])"),
           );
           if (nodes.length > 0) {
@@ -78,7 +76,7 @@ const href = safeUrl(diagram.sourceUrl);
 
         await renderVisible(document);
 
-        document.querySelectorAll("details.diagram-disclosure").forEach((details) => {
+        document.querySelectorAll<HTMLDetailsElement>("details.diagram-disclosure").forEach((details) => {
           details.addEventListener("toggle", () => {
             if (details.open) {
               renderVisible(details).catch((err) => {
