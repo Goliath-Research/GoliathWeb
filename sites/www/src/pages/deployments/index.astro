@@ -4,38 +4,97 @@ import Layout from "../../layouts/Layout.astro";
 
 <Layout
   title="Deployments"
-  description="A reserved section for real GoliathApp and GoliathOmics deployment examples. None are published yet."
+  description="Reference architecture for the GoliathOmics zero-secret, multi-platform container deployment on PostgreSQL 19, OpenBao, dual S3 buckets, and unified multi-arch workers."
 >
   <section class="hero">
-    <div class="wrap wrap-narrow">
-      <p class="eyebrow">Examples</p>
+    <div class="wrap">
+      <p class="eyebrow">Reference Architecture</p>
       <h1>Deployments</h1>
       <p class="lede">
-        This section will document real GoliathApp and GoliathOmics deployments. None are published yet.
+        GoliathApp and GoliathOmics deploy from composable Docker Compose profiles across on-premises
+        Linux hosts, cloud VMs, and GPU providers—separating control-plane state, secrets, PHI storage,
+        and stateless multi-arch compute workers.
       </p>
-      <p>
-        The first example reserved here is the current GoliathOmics test setup. A write-up of that setup
-        will cover remote workers, the gateway, the database, and long-term storage. Hosts, versions, and
-        topology are not listed until that example is written.
+      <div class="cta-row">
+        <a
+          class="btn btn-primary"
+          href="https://github.com/Goliath-Research/GoliathOmics/tree/main/deploy/compose"
+          rel="noreferrer"
+        >
+          Docker Compose stack ↗
+        </a>
+        <a
+          class="btn btn-ghost"
+          href="https://goliath-research.github.io/GoliathOmics/deploy-targets/"
+          rel="noreferrer"
+        >
+          Deploy targets guide ↗
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="stack-heading">
+    <div class="wrap">
+      <h2 id="stack-heading">Zero-Secret Multi-Platform Reference Stack</h2>
+      <div class="feature-grid">
+        <article class="card">
+          <h3>Control plane &amp; gateway</h3>
+          <p>
+            A Caddy TLS reverse proxy fronts the non-root portal (<code>app.goliathresearch.com</code> /
+            <code>omics.goliathresearch.com</code>) and the REST gateway (<code>goliath-gateway</code>).
+            Workers communicate strictly over HTTPS with the gateway and hold no database credentials.
+          </p>
+        </article>
+        <article class="card">
+          <h3>PostgreSQL 19</h3>
+          <p>
+            Enforces TLS-only connections (<code>hostssl</code> + <code>scram-sha-256</code>), row-level
+            security across tenant and clinical tables, versioned Meta contracts, and hash-chained history
+            ledgers. Can run pinned inside Compose or against a managed PostgreSQL 19 instance.
+          </p>
+        </article>
+        <article class="card">
+          <h3>OpenBao secrets &amp; Transit</h3>
+          <p>
+            Dynamic credentials and envelope-encryption keys are managed via OpenBao (TLS 1.3 + mTLS).
+            Static database passwords and long-lived object-storage keys never sit in Compose files or
+            worker environments; workers request short-lived, task-scoped grants just in time.
+          </p>
+        </article>
+        <article class="card">
+          <h3>Dual S3 bucket isolation</h3>
+          <p>
+            Non-PHI reference genomes, indexes, releases, and deliverables live in{" "}
+            <code>goliath-omics</code>. Sample data is isolated in the sealed, versioned{" "}
+            <code>goliath-omics-phi</code> bucket with client-side <code>GLTHENC1</code> AES-256-GCM
+            encryption backed by OpenBao Transit.
+          </p>
+        </article>
+        <article class="card">
+          <h3>Unified multi-arch workers</h3>
+          <p>
+            A single <code>ubuntu:26.04</code> image (<code>goliath-worker-universal</code>,{" "}
+            <code>linux/amd64</code> and <code>linux/arm64</code>, non-root <code>UID 10001</code>)
+            bundles SHA-256-verified <code>pixi</code>, <strong>GoliathAlign</strong> (Mojo 1.4 / MAX 27.1),
+            and <strong>GoliathExtractor</strong> with auto-detected Zstd HDF5.
+          </p>
+        </article>
+        <article class="card">
+          <h3>Scratch &amp; accelerator portability</h3>
+          <p>
+            Large intermediate BAMs stay on container-local scratch (<code>METHYL_LOCAL_TMP</code>) while
+            only compact matrices and QC reports publish to the shared <code>/work</code> mount. Overrides
+            target NVIDIA CUDA, AMD ROCm/HIP, and CPU/ARM64 hosts identically.
+          </p>
+        </article>
+      </div>
+      <p class="eligibility-notice" style="margin-top: 1.5rem;">
+        <strong>HIPAA Disclosure:</strong> GoliathApp and GoliathOmics are built with HIPAA-aligned
+        technical safeguards—not a HIPAA compliance claim or certification. Identifiable patient data
+        requires completing written risk analysis, policies and officers, workforce training, executed
+        BAAs/DUAs or Expert Determination, and the owner-gated production rollout.
       </p>
-      <dl class="fields">
-        <div>
-          <dt>Remote workers</dt>
-          <dd>Not published</dd>
-        </div>
-        <div>
-          <dt>Gateway</dt>
-          <dd>Not published</dd>
-        </div>
-        <div>
-          <dt>Database</dt>
-          <dd>Not published</dd>
-        </div>
-        <div>
-          <dt>Long-term storage</dt>
-          <dd>Not published</dd>
-        </div>
-      </dl>
     </div>
   </section>
 </Layout>

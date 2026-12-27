@@ -92,7 +92,7 @@ const securityDiagram: AppDiagram = {
 >
   <section class="hero">
     <div class="wrap">
-      <p class="eyebrow">Goliath Research Inc. · Pre-Seed Overview · 23 December 2026</p>
+      <p class="eyebrow">Goliath Research Inc. · Pre-Seed Overview · 27 December 2026</p>
       <h1>Regulated multi-omics infrastructure, built to run anywhere.</h1>
       <p class="lede">
         Goliath Research pairs a reusable, database-governed enterprise core (<strong>GoliathApp</strong>)
@@ -208,11 +208,14 @@ const securityDiagram: AppDiagram = {
         </article>
       </div>
       <p class="prose" style="margin-top: 1rem;">
-        <strong>Accelerator coverage:</strong> Directly tested on CPU (<code>x86_64</code>/<code>arm64</code>
-        ), NVIDIA CUDA, and AMD ROCm/HIP. Modular MAX plugins are wired and awaiting hardware for
-        Qualcomm/Dragonfly, Apple Metal, AWS Trainium, Google TPU, and Broadcom. Head-to-head wall-clock
-        benchmarking against NVIDIA Clara Parabricks <code>pbrun fq2bam_meth</code> is a raise milestone (no
-        Clara speedup is claimed).
+        <strong>Accelerator coverage &amp; NVIDIA A100 update (27 Dec 2026):</strong> Directly tested on CPU
+        (<code>x86_64</code>/<code>arm64</code>), NVIDIA CUDA (A100 <code>sm_80</code>: <strong>0 errors</strong>{" "}
+        on GATK 4.7.0.0 <code>ValidateSamFile STRICT</code> across all 53.3M reads on <code>f34e947</code>;
+        GPU sort + markdup in <code>8.5–9.0 s</code>; stride-8 mapping <code>105.1 s</code>), and AMD
+        ROCm/HIP (<code>gfx1150</code>). Modular MAX plugins are wired and awaiting hardware for
+        Qualcomm/Dragonfly, Apple Metal, AWS Trainium, Google TPU, and Broadcom. Head-to-head accuracy and
+        WGBS truth parity benchmarking against NVIDIA Clara Parabricks <code>4.7.0-1</code> is in active
+        iteration (no Clara accuracy superiority is claimed).
       </p>
     </div>
   </section>

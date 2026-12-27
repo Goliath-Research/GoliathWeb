@@ -56,10 +56,17 @@ const omicsDiagrams = diagramsForProduct("goliathomics");
         {
           workflowDiagrams && (
             <a class="btn btn-ghost" href={workflowDiagrams} rel="noreferrer">
-              All 43 workflow diagrams ↗
+              All 44 workflow diagrams ↗
             </a>
           )
         }
+        <a
+          class="btn btn-ghost"
+          href="https://goliath-research.github.io/Genomics-with-GoliathOmics/"
+          rel="noreferrer"
+        >
+          Training course ↗
+        </a>
         {
           publishedDocs && (
             <a class="btn btn-ghost" href={publishedDocs} rel="noreferrer">
@@ -121,7 +128,7 @@ const omicsDiagrams = diagramsForProduct("goliathomics");
     initialVisible={3}
     moreLabel="Explore sample prep, deployment, and compiled DomainProgram workflow diagrams"
     docsHref={workflowDiagrams ?? publishedDocs}
-    docsLabel="Browse all 43 workflow diagrams"
+    docsLabel="Browse all 44 workflow diagrams"
   />
 
   <section class="section" aria-labelledby="omics-stack-heading">
