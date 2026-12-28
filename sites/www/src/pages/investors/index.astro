@@ -69,7 +69,7 @@ const securityDiagram: AppDiagram = {
   group: "Security & Deploy",
   title: "Zero-Secret Container Stack (OpenBao TLS 1.3 + mTLS · PG 19 RLS)",
   benefit:
-    "Unified multi-arch ubuntu:26.04 workers (goliath-worker, prebuilt AOT Mojo, private GHCR) with OpenBao just-in-time credentials and dual S3 bucket isolation.",
+    "Unified multi-arch ubuntu:26.04 workers (goliath-worker, prebuilt AOT Mojo, public GHCR) with OpenBao just-in-time credentials and dual S3 bucket isolation.",
   sourceDoc: "Goliath-Investor-Brochure.md",
   sourceUrl: "https://github.com/Goliath-Research/GoliathOmics/tree/main/deploy/compose",
   mermaid: `flowchart LR
@@ -208,21 +208,26 @@ const securityDiagram: AppDiagram = {
         </article>
       </div>
       <p class="prose" style="margin-top: 1rem;">
-        <strong>Accelerator coverage &amp; NVIDIA A100 update (27 Dec 2026):</strong> Directly tested on CPU
-        (<code>x86_64</code>/<code>arm64</code>), NVIDIA CUDA (A100 <code>sm_80</code> on{" "}
-        <code>f9c7c46</code>: <strong>0 errors</strong> on GATK <code>4.6.1.0</code>{" "}
-        <code>ValidateSamFile STRICT</code> across all 3 benchmarks, whereas Clara <code>4.7.0-1</code>{" "}
-        reported <code>3.46M</code>, <code>190k</code>, and <code>4.01M</code> <code>INVALID_TAG_NM</code>{" "}
-        errors; focused-window simulated GRCh38 WGBS: <code>93.12%</code> ≤5 bp recall,{" "}
-        <code>97.97%</code> precision, <code>91.16%</code> adapter clipping, and <code>0.941%</code>{" "}
-        <code>MAPQ 60</code> error rate vs. Clara <code>92.00%</code>, <code>96.80%</code>,{" "}
-        <code>75.39%</code>, and <code>1.629%</code>; full 53.3M <code>parabricks_sample</code>{" "}
-        <code>99.53%</code> mapped, <code>49.73M</code> <code>MAPQ 60</code>, <code>9.28 s</code> GPU
-        sort+markdup), and AMD ROCm/HIP (<code>gfx1150</code>). Modular MAX plugins are wired and awaiting
-        hardware for Qualcomm/Dragonfly, Apple Metal, AWS Trainium, Google TPU, and Broadcom. Cross-chromosome
-        mate reduction, <code>chr13</code> CpG β RMSE (<code>0.0871</code> vs. <code>0.0773</code>), and
-        end-to-end wall clock remain in active iteration (no end-to-end speedup or overall superiority is
-        claimed).
+        <strong>Accelerator coverage &amp; NVIDIA A100 update (28 Dec 2026):</strong> Directly tested on CPU
+        (<code>x86_64</code>/<code>arm64</code>), NVIDIA CUDA (A100 <code>sm_80</code>: <code>f9c7c46</code>{" "}
+        earned <strong>0 errors</strong> on GATK <code>4.6.1.0</code> <code>ValidateSamFile STRICT</code>{" "}
+        across all 3 benchmarks whereas Clara <code>4.7.0-1</code> reported <code>3.46M</code>,{" "}
+        <code>190k</code>, and <code>4.01M</code> <code>INVALID_TAG_NM</code> errors; <code>249c2ff</code>{" "}
+        prebuilt AOT <code>x86-64-v3</code> container ran on non-AVX-512 AMD EPYC 7763 with zero host compile
+        and no <code>Illegal instruction</code>: focused-window simulated GRCh38 WGBS{" "}
+        <strong><code>94.0 s</code> vs. Clara <code>158.8 s</code></strong>, <code>93.11%</code> ≤5 bp
+        recall, <code>97.96%</code> precision, <code>91.15%</code> adapter clipping, <code>0.935%</code>{" "}
+        <code>MAPQ 60</code> error rate, and <code>100.00%</code> exact <code>NM</code> vs. Clara{" "}
+        <code>92.00%</code>, <code>96.80%</code>, <code>75.39%</code>, <code>1.629%</code>, and{" "}
+        <code>0.004%</code>; full 53.3M <code>parabricks_sample</code> <strong><code>516.5 s</code></strong>{" "}
+        down from <code>649.4 s</code>, <code>99.50%</code> mapped, <code>49.53M</code> <code>MAPQ 60</code>,
+        cross-chr mates cut <strong><code>-24.3%</code></strong> full / <strong><code>-15.1%</code></strong>{" "}
+        real / <strong><code>-32.4%</code></strong> simulated), and AMD ROCm/HIP (<code>gfx1150</code>).
+        Modular MAX plugins are wired and awaiting hardware for Qualcomm/Dragonfly, Apple Metal, AWS Trainium,
+        Google TPU, and Broadcom. Full-sample wall time, remaining cross-chr mates (<code>98,736</code> vs.{" "}
+        <code>27,338</code>), indel op recovery (<code>88.98%</code> vs. <code>93.47%</code>), and{" "}
+        <code>chr13</code> CpG β RMSE (<code>0.0872</code> vs. <code>0.0773</code>) remain in active
+        iteration (no overall superiority or full-sample speedup is claimed).
       </p>
     </div>
   </section>
@@ -304,9 +309,12 @@ const securityDiagram: AppDiagram = {
         All components deploy from composable Docker Compose profiles (<code>control-plane</code>, optional
         pinned PostgreSQL 19 or Neon, and <code>worker</code> with NVIDIA/AMD/CPU overrides) using one
         canonical multi-arch <code>ubuntu:26.04</code> worker image (
-        <code>ghcr.io/goliath-research/goliath-worker</code>, private GHCR for authorized personnel, prebuilt
-        AOT Mojo binaries with zero <code>pixi</code> or compiler at runtime and zero Clara/<code>pbrun</code>;
-        optional NVIDIA-only Clara runs separately in private <code>goliath-worker-clara</code>). Static DB
+        <code>ghcr.io/goliath-research/goliath-worker</code>, public GHCR with anonymous pull and authorized
+        push, prebuilt AOT Mojo binaries for <code>x86-64-v3</code> / <code>arm64</code> plus{" "}
+        <code>nvidia-sm_80</code> / <code>nvidia-sm_89</code> / <code>nvidia-sm_90</code> /{" "}
+        <code>amdgpu-gfx942</code> / <code>amdgpu-gfx1150</code>, zero <code>pixi</code> or compiler at
+        runtime, and zero Clara/<code>pbrun</code>; optional NVIDIA-only Clara stays on NVIDIA NGC or local{" "}
+        <code>Dockerfile.clara</code> and is not published to GHCR). Static DB
         passwords and S3 keys never live in Compose or workers: secrets follow the OpenBao (
         <code>goliath-openbao-1</code>, TLS 1.3 + mTLS) just-in-time lifecycle across dual buckets (
         <code>goliath-omics</code> non-PHI vs. sealed <code>goliath-omics-phi</code> with{" "}
