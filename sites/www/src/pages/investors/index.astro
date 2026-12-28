@@ -69,7 +69,7 @@ const securityDiagram: AppDiagram = {
   group: "Security & Deploy",
   title: "Zero-Secret Container Stack (OpenBao TLS 1.3 + mTLS · PG 19 RLS)",
   benefit:
-    "Unified multi-arch ubuntu:26.04 workers (644 MB compressed, UID 10001) with OpenBao just-in-time credentials and dual S3 bucket isolation.",
+    "Unified multi-arch ubuntu:26.04 workers (goliath-worker, prebuilt AOT Mojo, private GHCR) with OpenBao just-in-time credentials and dual S3 bucket isolation.",
   sourceDoc: "Goliath-Investor-Brochure.md",
   sourceUrl: "https://github.com/Goliath-Research/GoliathOmics/tree/main/deploy/compose",
   mermaid: `flowchart LR
@@ -92,7 +92,7 @@ const securityDiagram: AppDiagram = {
 >
   <section class="hero">
     <div class="wrap">
-      <p class="eyebrow">Goliath Research Inc. · Pre-Seed Overview · 27 December 2026</p>
+      <p class="eyebrow">Goliath Research Inc. · Pre-Seed Overview · 28 December 2026</p>
       <h1>Regulated multi-omics infrastructure, built to run anywhere.</h1>
       <p class="lede">
         Goliath Research pairs a reusable, database-governed enterprise core (<strong>GoliathApp</strong>)
@@ -227,19 +227,91 @@ const securityDiagram: AppDiagram = {
     </div>
   </section>
 
+  <section class="section" aria-labelledby="landscape-heading">
+    <div class="wrap">
+      <h2 id="landscape-heading">4. Competitive Landscape: Mojo Kernels vs. Production Aligner</h2>
+      <p class="prose">
+        The moat rests on two stacked barriers: (1) <strong>systems-level genomics completeness</strong>—going
+        beyond pairwise alignment kernels to reference-scale FM-index mapping, paired-end heuristics,{" "}
+        <code>MAPQ</code> calibration, mate-consistent duplicate marking, <code>GATK STRICT</code> BAM output,
+        and cross-vendor validation across CPU, NVIDIA, and AMD—and (2){" "}
+        <strong>vertical integration</strong> into regulated <code>GoliathApp</code> and{" "}
+        <code>GoliathOmics</code> workflows under MIT licensing.
+      </p>
+      <table class="semantic-table">
+        <thead>
+          <tr>
+            <th>Category</th>
+            <th>Examples</th>
+            <th>What They Provide</th>
+            <th>Gap vs. GoliathAlign + GoliathOmics</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Mojo alignment kernels &amp; libraries</strong></td>
+            <td>
+              <code>karan</code>, <code>ish</code> (Bio-Rad, <em>Bioinformatics Advances</em>),{" "}
+              <code>AffineGaps</code> (unum-science), <code>sporos</code>, <code>BlazeSeq</code>
+            </td>
+            <td>
+              Pairwise DP / affine gaps / A*PA2, score-threshold CLI filtering, minimizer/seed indexes, and
+              GPU FASTQ parsing.
+            </td>
+            <td>
+              No reference-genome read-mapping pipeline, no FM-index bisulfite mapping, no duplicate-marked
+              BAM output, no pangenome graph or long-read methylome path, and no NVIDIA + AMD validated
+              pipeline.
+            </td>
+          </tr>
+          <tr>
+            <td><strong>Proprietary GPU aligners</strong></td>
+            <td>NVIDIA Clara Parabricks (<code>fq2bam_meth</code>)</td>
+            <td>Production NVIDIA-only WGBS read-mapping pipeline.</td>
+            <td>
+              Locked to NVIDIA CUDA GPUs and Parabricks EULA; failed <code>GATK 4.6.1.0</code>{" "}
+              <code>ValidateSamFile STRICT</code> on <code>INVALID_TAG_NM</code> across all 3 A100 benchmarks
+              (<code>f9c7c46</code> comparison); standalone CLI without regulated workflow governance.
+            </td>
+          </tr>
+          <tr>
+            <td><strong>GoliathAlign + GoliathOmics</strong></td>
+            <td>
+              <code>MojoFq2bamMeth</code>, <code>MojoGiraffe</code>, <code>MojoLongReadAlign</code>,{" "}
+              <code>MojoMotifProfile</code>
+            </td>
+            <td>
+              MIT-licensed end-to-end Mojo 1.4 / MAX 27.1 aligner integrated with regulated{" "}
+              <code>GoliathOmics</code> / <code>GoliathApp</code> workflows.
+            </td>
+            <td>
+              Full FM-index bisulfite mapping, GPU sort + duplicate marking, pure-Mojo parallel BGZF BAM (
+              <code>0</code> <code>GATK STRICT</code> errors on A100 <code>f9c7c46</code>), and prebuilt AOT
+              multi-arch container validated across CPU, NVIDIA <code>sm_80</code>, and AMD{" "}
+              <code>gfx1150</code>.
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
   <section class="section" aria-labelledby="sec-heading">
     <div class="wrap">
-      <h2 id="sec-heading">4. Zero-Secret Security &amp; Multi-Platform Container Stack</h2>
+      <h2 id="sec-heading">5. Zero-Secret Security &amp; Multi-Platform Container Stack</h2>
       <MermaidDiagram diagram={securityDiagram} />
       <p class="prose">
         All components deploy from composable Docker Compose profiles (<code>control-plane</code>, optional
         pinned PostgreSQL 19 or Neon, and <code>worker</code> with NVIDIA/AMD/CPU overrides) using one
-        multi-arch <code>ubuntu:26.04</code> worker image (<code>644 MB</code> compressed, non-root{" "}
-        <code>UID 10001</code>, SHA-256-verified <code>pixi v0.87.0</code>). Static DB passwords and S3 keys
-        never live in Compose or workers: secrets follow the OpenBao (<code>goliath-openbao-1</code>, TLS 1.3 +
-        mTLS) just-in-time lifecycle across dual buckets (<code>goliath-omics</code> non-PHI vs. sealed{" "}
-        <code>goliath-omics-phi</code> with <code>GLTHENC1</code> AES-256-GCM encryption). Model loading
-        enforces SHA-256 verification and safe zero-pickle JSON+NPZ / <code>skops</code> persistence.
+        canonical multi-arch <code>ubuntu:26.04</code> worker image (
+        <code>ghcr.io/goliath-research/goliath-worker</code>, private GHCR for authorized personnel, prebuilt
+        AOT Mojo binaries with zero <code>pixi</code> or compiler at runtime and zero Clara/<code>pbrun</code>;
+        optional NVIDIA-only Clara runs separately in private <code>goliath-worker-clara</code>). Static DB
+        passwords and S3 keys never live in Compose or workers: secrets follow the OpenBao (
+        <code>goliath-openbao-1</code>, TLS 1.3 + mTLS) just-in-time lifecycle across dual buckets (
+        <code>goliath-omics</code> non-PHI vs. sealed <code>goliath-omics-phi</code> with{" "}
+        <code>GLTHENC1</code> AES-256-GCM encryption). Model loading enforces SHA-256 verification and safe
+        zero-pickle JSON+NPZ / <code>skops</code> persistence.
       </p>
       <p class="eligibility-notice">
         <strong>HIPAA Disclosure:</strong> GoliathApp and GoliathOmics are built with HIPAA-aligned technical
