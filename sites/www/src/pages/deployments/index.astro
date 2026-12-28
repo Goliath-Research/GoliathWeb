@@ -74,10 +74,11 @@ import Layout from "../../layouts/Layout.astro";
         <article class="card">
           <h3>Unified multi-arch workers</h3>
           <p>
-            A single <code>ubuntu:26.04</code> image (<code>goliath-worker-universal</code>,{" "}
+            A single <code>ubuntu:26.04</code> image (<code>goliath-worker</code>,{" "}
             <code>linux/amd64</code> and <code>linux/arm64</code>, non-root <code>UID 10001</code>)
             bundles SHA-256-verified <code>pixi</code>, <strong>GoliathAlign</strong> (Mojo 1.4 / MAX 27.1),
-            and <strong>GoliathExtractor</strong> with auto-detected Zstd HDF5.
+            <strong>GoliathExtractor</strong> with auto-detected Zstd HDF5, and the{" "}
+            <strong>GoliathOmics</strong> Python worker venv—with zero NVIDIA Clara dependency.
           </p>
         </article>
         <article class="card">
