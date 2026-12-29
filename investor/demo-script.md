@@ -1,6 +1,6 @@
 # Goliath Research — 2-minute investor demo script
 
-Date: 20 December 2026  
+Date: 29 December 2026  
 Presenter: David Izada Rodriguez  
 Length: 2:00 recorded. A 6-minute live meeting version follows.  
 Hosts: [omics.goliathresearch.com](https://omics.goliathresearch.com) · [www.goliathresearch.com](https://www.goliathresearch.com)
@@ -14,9 +14,8 @@ Hosts: [omics.goliathresearch.com](https://omics.goliathresearch.com) · [www.go
 ## What this demo must not say
 
 - “HIPAA compliant” or “HIPAA certified.” Say “HIPAA-ready architecture” or “HIPAA-aligned technical safeguards.”
-- A speedup versus Clara or minimap2. The recorded number is **1.52× versus 24-thread BWA-MEM on the mapping stage**, on an integrated AMD GPU.
+- A full-sample 53M-read WGS speedup versus Clara. The verified speedups are **1.52× versus 24-thread BWA-MEM on the mapping stage** (AMD Radeon 890M) and **15.5 s vs. 158.8 s on simulated 100k-pair WGBS** (NVIDIA A100 `dd9e7aa`). Full 53.3M `parabricks_sample` is `346.0 s` map / `516.6 s` wrapper (incl. `~170.6 s` `samtools stats`) vs. Clara `152–255 s`.
 - That Qualcomm Cloud AI 100 or Dragonfly has been benchmarked. Say `dragonfly` is now an auto-detect candidate and waits on hardware.
-- That the 53.3 million read BAM gather is already retimed. Parallel gather is implemented; the full-sample remeasure is pending. The 0.006 s gather figure is from the chr21_22 fixture only.
 - That Crop, Factory, or Realty are live products.
 - Any patient name, MRN, date of birth, or raw FASTQ content. The safe on-screen example is the public canary: Study 79, accession `SRR28293403`, sample code `3311`.
 
@@ -71,10 +70,10 @@ Use this when an investor is on the call and can ask questions. Keep the same cl
 | 0:00–0:40 | Omics operations dashboard. | Same opening as the video. Name the study as a Clara canary so nobody thinks the engine column is GoliathAlign. |
 | 0:40–1:30 | Study 79 → Alignment results. Open one result. | Walk download → align → QC → extract → archive in one sentence per step. Point at the local BAM path as the privacy and I/O control. |
 | 1:30–2:20 | Workflows → Domain programs, or the study’s record actions. Do not click `request_study_start`. | “These actions are methods on the study. The graph is compiled into the database. Workers claim tasks through the gateway. They never open PostgreSQL.” |
-| 2:20–3:20 | AMD report. | Read mapped-rate delta, Spearman, and 1.52× mapping stage. Full 53.3M-read v2 sample completed in **53m 45s (3,225.37 s)** after parallel BAM gather sped up `emit_s` **25.15×** (2,858.63 s → 113.66 s). GATK mate-strand errors are 0. Modular is also adding plugins beyond CPU/NVIDIA/AMD for **Apple Metal, AWS Trainium, Google TPU, and Broadcom**. Clara head-to-head remains the raise milestone. If asked about NM tags: 3.88 million INVALID_TAG_NM remain because NM is computed on the converted reference. |
+| 2:20–3:20 | A100 `dd9e7aa` &amp; AMD reports. | “On 29 December on NVIDIA A100, `GoliathAlign dd9e7aa` matched Clara on WGBS methylation accuracy (CpG β RMSE `0.0782` vs `0.0773`), beat Clara on `MAPQ 60` error (`0.267%` vs `1.629%`), adapter clipping (`91.17%` vs `75.39%`), and `NM` compliance (`100%` exact and `0` GATK STRICT errors, whereas Clara fails all three datasets on `INVALID_TAG_NM`: `3.46M`, `190k`, and `4.01M`). Small WGBS ran in `15.5 s` vs `158.8 s`. On full 53.3M WGS, AMD v2 finished in `53m 45s` (`113.66 s` BAM gather, 25.15× faster) and A100 finished `map 346.0 s` / `sort 9.94 s` / `libdeflate BGZF 20.69 s` (`516.6 s` with QC vs Clara `152–255 s`), with cross-chr mates cut 40% to `78.7k` (Clara `27.3k`). Modular is also adding plugins for **Apple Metal, AWS Trainium, Google TPU, and Broadcom**.” |
 | 3:20–4:10 | If asked about other assays, stay in the portal nav: Samples, then mention RNA, proteomics, and Nanopore as additional SamplePrep programs. Do not open unfinished screens. | “Methylation is the wedge. The same platform runs EM-Seq, RNA-seq, proteomics, and a Nanopore bacterial methylome path. That last one is the DHS proposal.” |
 | 4:10–5:00 | Galleri, only if they ask about market. | “FDA approved Galleri on 15 December. 35 percent and 31.6 percent sensitivity. We do not sell a cancer test. We sell the picks and shovels: extraction, fragmentomics, and an audit record.” |
-| 5:00–6:00 | Close on the ask. | Two paying pilots, HIPAA-aligned deployment, published bakeoff, 18 months, plus SBIR. Offer the one-page outline. |
+| 5:00–6:00 | Close on the ask. | Two paying pilots, HIPAA-aligned deployment, close remaining full-WGS throughput & cross-chr mate gaps, 18 months, plus SBIR. Offer the one-page outline. |
 
 ## If something fails
 

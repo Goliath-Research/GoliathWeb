@@ -78,7 +78,7 @@
 <header>
   <div>
     <h1>Goliath Research Inc.</h1>
-    <p class="sub">Investor outline · 20 December 2026 · Winter Haven, Florida</p>
+    <p class="sub">Investor outline · 29 December 2026 · Winter Haven, Florida</p>
   </div>
   <div class="meta">
     David Izada Rodriguez, President<br />
@@ -91,7 +91,7 @@
 
 <div class="askbar">
   <div><strong>Raising</strong><span class="ph">[AMOUNT] pre-seed</span></div>
-  <div><strong>Use of funds</strong><span>18 months to two paying genomics pilots, HIPAA-aligned SaaS, published aligner bakeoff</span></div>
+  <div><strong>Use of funds</strong><span>18 months to two paying genomics pilots, HIPAA-aligned SaaS, close WGS throughput &amp; pairing gap</span></div>
   <div><strong>Demo video</strong><span class="ph">[2-minute video link]</span></div>
 </div>
 
@@ -104,14 +104,14 @@
   <li>Ingest FASTQ → align (Clara, GoliathAlign, stock Giraffe, or bisulfite pangenome) → alignment QC → optional cfDNA fragmentomics → extract → extraction QC → archive.</li>
   <li>Same engine: EM-Seq, epi-GBS, RNA-seq, proteomics, Nanopore native methylomes. Packs select analyte and library protocol.</li>
   <li>BAMs stay on worker-local scratch. Shared storage gets H5, JSON, and optional archives. Config is frozen at run start. Failed samples stay out of the cohort.</li>
-  <li>After SamplePrep: Monte Carlo stability, panel freeze, training, holdout, blind prediction. Live host: omics.goliathresearch.com · release 2026.10.27.</li>
+  <li>After SamplePrep: Monte Carlo stability, panel freeze, training, holdout, blind prediction. Live host: omics.goliathresearch.com · release v2026.12.29 (GoliathAlign default for linear).</li>
 </ul>
 
 <div class="cols">
   <div>
     <h2>3. Compute wedge</h2>
     <p>GoliathAlign (Mojo 1.4 / MAX 27.1) writes the linear bisulfite kernels once against <em>DeviceContext</em>. Direct testing covers CPU, NVIDIA, and AMD. Modular is adding plugins for Apple Metal, AWS Trainium, Google TPU, and Broadcom (plus Qualcomm/Dragonfly), wired and awaiting hardware.</p>
-    <p>19–21 Dec 2026, AMD Radeon 890M, full GRCh38: mapped 99.14% vs 99.67% BWA-MEM; Spearman 1.000; mapping 1.52× faster than 24-thread BWA-MEM; full 53.3M-read v2 sample completed in 53m 45s (3,225.37 s, down from 1 h 41 min; BAM gather 25.15× faster: 2,858.63 s → 113.66 s); extractor 24 chromosomes in 17.93 s. GATK 4.7 mate-strand errors: 26.4M → 0. Clara wall-clock still an operator gate.</p>
+    <p>29 Dec 2026, NVIDIA A100-SXM4-80GB (<code>dd9e7aa</code>, prebuilt AOT, <code>libdeflate</code>): sim WGBS <strong>15.5 s</strong> vs Clara 158.8 s, CpG β RMSE <strong>0.0782</strong> (Clara 0.0773), MAPQ 60 err <strong>0.267%</strong> (Clara 1.629%), indel <strong>92.65%</strong>, adapter clip <strong>91.17%</strong> (Clara 75.39%), <strong>100% exact NM</strong> (0 GATK STRICT errors vs Clara <code>INVALID_TAG_NM</code>). Real WGBS <code>SRR28293403</code>: 93.4 s, 98.20% mapped, 95.30% proper pair. Full 53.3M WGS: <code>map 346.0 s</code>, <code>sort 9.94 s</code>, <code>bgzf 20.69 s</code> (516.6 s w/ QC vs Clara 152–255 s), cross-chr 78,698 vs Clara 27,338. AMD 890M: 99.14% mapped (1.52× vs 24t BWA-MEM); 24-chr extract 17.93 s.</p>
   </div>
   <div>
     <h2>4. Why Modular matters</h2>
@@ -131,10 +131,10 @@
 </ul>
 
 <h2>7. Model, team, ask</h2>
-<p>MIT source; Goliath owns the copyright and operated platform. Revenue: SaaS, licensing, paid process packs. <strong>Team.</strong> David Izada Rodriguez — 40+ years mission-critical systems; GOLIATH 4GL, 1986; Epimethyl Analytics R&amp;D Infrastructure (2024–2026); NVIDIA and AMD GPU kernels. Dr. Gladys Casas Cardoso — Ph.D., math / statistics / ML; 13 publications. Dr. Inty Sáez Mosquera — Ph.D., Business Informatics; part-time Senior Software Engineer &amp; GoliathApp collaborator since 2021. <strong>Ask.</strong> <span class="ph">[AMOUNT]</span> / 18 months: two paying pilots, HIPAA-aligned SaaS, published Clara vs GoliathAlign bakeoff, plus SBIR.</p>
+<p>MIT source; Goliath owns the copyright and operated platform. Revenue: SaaS, licensing, paid process packs. <strong>Team.</strong> David Izada Rodriguez — 40+ years mission-critical systems; GOLIATH 4GL, 1986; Epimethyl Analytics R&amp;D Infrastructure (2024–2026); NVIDIA and AMD GPU kernels. Dr. Gladys Casas Cardoso — Ph.D., math / statistics / ML; 13 publications. Dr. Inty Sáez Mosquera — Ph.D., Business Informatics; part-time Senior Software Engineer &amp; GoliathApp collaborator since 2021. <strong>Ask.</strong> <span class="ph">[AMOUNT]</span> / 18 months: two paying pilots, HIPAA-aligned SaaS, close remaining full-WGS throughput &amp; cross-chr mate gaps, plus SBIR.</p>
 
 <footer>
-  Do not send until raise amount, demo link, and any traction numbers are filled with real figures. Do not claim HIPAA compliance, a Clara speedup, or Qualcomm hardware results. Galleri source: FDA press announcement, 15 Dec 2026. Modular source: modular.com/blog, 15 Dec 2026.
+  Do not send until raise amount, demo link, and any traction numbers are filled with real figures. Do not claim HIPAA compliance, a full-sample WGS speedup vs Clara, or Qualcomm hardware results. Sources: FDA (15 Dec 2026); modular.com/blog (15 Dec 2026); GoliathAlign A100 dd9e7aa &amp; AMD gfx1150 reports.
 </footer>
 </body>
 </html>

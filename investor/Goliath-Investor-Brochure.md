@@ -2,11 +2,11 @@
 
 **Regulated multi-omics infrastructure on a reusable, database-governed platform — powered by a hardware-portable Mojo 1.4 aligner and zero-secret containers.**
 
-*23 December 2026 · Winter Haven, Florida · David Izada Rodriguez, President (`davidizadar@goliathresearch.com`) · Florida profit corporation (filed 2021)*
+*29 December 2026 · Winter Haven, Florida · David Izada Rodriguez, President (`davidizadar@goliathresearch.com`) · Florida profit corporation (filed 2021)*
 
 | Round & Horizon | Use of Funds (18 Months) | Live Host & Walkthrough |
 | --- | --- | --- |
-| **Pre-Seed · 18-Month Runway** | Two paying genomics pilots, HIPAA-aligned SaaS rollout, published Clara vs. GoliathAlign bakeoff | `omics.goliathresearch.com` · `davidizadar@goliathresearch.com` |
+| **Pre-Seed · 18-Month Runway** | Two paying genomics pilots, HIPAA-aligned SaaS rollout, close remaining full-WGS throughput & cross-chr mate gaps | `omics.goliathresearch.com` · `davidizadar@goliathresearch.com` |
 
 ---
 
@@ -69,7 +69,7 @@ Every sample enters a typed, PostgreSQL-compiled **SamplePrep** workflow. Config
 
 ```mermaid
 flowchart LR
-    p_In["Reads (FASTQ, POD5, FAST5)"] --> p_Aln["5 Swappable Aligners (GoliathAlign, Clara, Giraffe, methylGrapher, LongRead)"]
+    p_In["Reads (FASTQ, POD5, FAST5)"] --> p_Aln["Swappable Aligners (GoliathAlign Default, Clara Optional, Giraffe, LongRead)"]
     p_Aln --> p_QC1["Alignment QC Gate (Pass / Trim / Quarantine)"]
     p_QC1 --> p_Frag["Optional cfDNA Fragmentomics"]
     p_Frag --> p_Ext["GoliathExtractor (MethylDackel Origin + QC + mod-bam)"]
@@ -89,22 +89,24 @@ flowchart LR
 
 Because the SamplePrep graph treats alignment as a **swappable worker capability**, switching from Clara Parabricks to Mojo or targeting a new accelerator changes one runtime flag — never the lab workflow, QC gates, or audit trail.
 
-| Benchmark / Capability | Verified Result (19–21 Dec 2026) |
+| Benchmark / Capability | Verified Result (19–29 Dec 2026) |
 | --- | --- |
+| **A100 `dd9e7aa` vs. Clara — Simulated WGBS** *(100k pairs, `wgbs_mode=1`)* | **`15.5 s`** vs. Clara **`158.8 s`** · CpG β RMSE **`0.0782`** (`r=0.9763`, Clara `0.0773`) · **`MAPQ 60` err `0.267%`** (Clara `1.629%`) · indel op **`92.65%`** · adapter clip **`91.17%`** (Clara `75.39%`) · **`100%` NM exact** (Clara `0.004%`) |
+| **A100 `dd9e7aa` — Full 53.3M `parabricks_sample`** *(non-WGBS)* | `map_wall_s=346.0 s`, `sort_markdup_s=9.94 s`, `gather_bgzf_s=20.69 s` (`516.6 s` wrapper incl. `~170.6 s` `samtools stats` vs. Clara `152–255 s`) · `99.51%` mapped · cross-chr **`78,698 / 55,364`** (Clara `27,338 / 19,404`) |
+| **A100 `dd9e7aa` — Real WGBS `SRR28293403`** *(4M reads, `wgbs_mode=1`)* | **`93.4 s`** (down from `150.7 s`) · `98.20%` mapped · `95.30%` proper pair (Clara `99.96% / 99.27%`) · cross-chr **`90,760 / 41,016`** |
 | **Linear parity vs. 24-thread BWA-MEM** *(AMD Radeon 890M, full GRCh38, 200k reads)* | **99.14%** mapped vs. 99.67% · **Spearman 1.000** · **1.52× faster** mapping stage |
 | **Full 53.3M-read v2 sample** *(AMD Radeon 890M, GRCh38)* | **53m 45s** (`3,225.37 s`), down from 1 h 41 min · BAM gather **25.15× faster** (`2,858.63 s → 113.66 s`) |
-| **GoliathExtractor (24 chromosomes)** | **17.93 s** across full human set · auto-detected Zstd HDF5 filter |
-| **GATK 4.7 validation** | **0 mate-strand errors** (down from 26.4M) |
+| **GoliathExtractor (24 chromosomes) & GATK** | **17.93 s** across full human set · **0 `GATK STRICT` errors** (A100 `4.6.1.0` & AMD `4.7.0.0`); Clara fails all 3 datasets on `INVALID_TAG_NM` |
 | **Nanopore bacterial methylome** *(1.6 GB `LAB_MG1655_WT_5kHz`)* | **4/4 exact canonical *E. coli* K-12 MG1655 motifs** (`5mC:CCWGG`, `m6A:GATC`, bipartite EcoKI) · **0 `m4C` false positives** |
-| **Hardware coverage** | **Tested:** CPU (`x86_64` / `arm64`), NVIDIA CUDA (`libmojo-compiler-nvptx-plugin`), AMD ROCm/HIP. **Modular plugins wired/awaiting hardware:** Qualcomm/Dragonfly, Apple Metal, AWS Trainium, Google TPU, Broadcom. |
+| **Hardware coverage** | **Tested:** CPU (`x86_64` / `arm64`), NVIDIA CUDA (`sm_80`), AMD ROCm/HIP (`gfx1150`). **Modular plugins wired/awaiting hardware:** Qualcomm/Dragonfly, Apple Metal, AWS Trainium, Google TPU, Broadcom. |
 
-> *Honest benchmark boundary:* Head-to-head wall-clock benchmarking against NVIDIA Clara Parabricks `pbrun fq2bam_meth` on identical NVIDIA hardware is a planned raise milestone. No speedup vs. Clara or benchmark on Qualcomm/Metal/Trainium/TPU/Broadcom hardware is claimed yet.
+> *Honest benchmark boundary:* `GoliathAlign` (`engine="mojo"`, default in `GoliathOmics`) matches Clara on WGBS methylation accuracy and beats Clara on recall, adapter clipping, `MAPQ 60` calibration, `GATK STRICT` compliance, small/medium wall time, and multi-vendor portability. Open trade-offs: 53M-read full-WGS raw throughput (`346 s` map / `516.6 s` wrapper vs. Clara `152–255 s`), cross-chr mates (`78.7k` vs. `27.3k`), and noisy real-WGBS pairing (`95.3%` vs. `99.3%`). No benchmark on Qualcomm/Metal/Trainium/TPU/Broadcom hardware is claimed yet.
 
 ---
 
 ## 5. Zero-Secret Security & Multi-Platform Container Stack
 
-The entire platform now deploys from **composable Docker Compose profiles** (`control-plane`, optional pinned **PostgreSQL 19** or managed Neon, and `worker`) with a **single multi-arch `ubuntu:26.04` worker image** (`linux/amd64` + `linux/arm64`, **644 MB compressed**, non-root `UID 10001`, SHA-256-verified `pixi v0.87.0`, `sshd` disabled by default, no nested Docker).
+The entire platform now deploys from **composable Docker Compose profiles** (`control-plane`, optional pinned **PostgreSQL 19** or managed Neon, and `worker`) with a **single public multi-arch `ubuntu:26.04` worker image** (`ghcr.io/goliath-research/goliath-worker:latest`, `linux/amd64` + `linux/arm64`, non-root `UID 10001`, **prebuilt AOT Mojo binaries** for `x86-64-v3`/`arm64`, `nvidia-sm_80`/`89`/`90`, and `amdgpu-gfx942`/`1150` — **zero `pixi` or compiler at runtime**, `sshd` disabled by default, no nested Docker, and zero Clara bundled). The live separated test deployment runs dedicated `ubuntu:26.04` `goliath-gateway` (`gateway.goliathresearch.com`, nginx + Let's Encrypt) + `goliath-openbao-1` issuing short-lived Neon `GoliathOmics_v2` logins.
 
 ```mermaid
 flowchart LR
@@ -135,8 +137,8 @@ flowchart LR
   - **Dr. Gladys Casas Cardoso** — Ph.D., Mathematics / Statistics / ML; 13 peer-reviewed publications.
   - **Dr. Inty Sáez Mosquera** — Ph.D., Business Informatics; part-time Senior Software Engineer and GoliathApp collaborator since 2021.
 - **Traction & pipeline:** Public GitHub stack; live portal at `omics.goliathresearch.com`; active partner conversations with Moffitt / Speros, mid-tier diagnostics, and Florida agriculture/manufacturing.
-- **The ask:** **Pre-seed financing** for an **18-month runway** to close two paying genomics pilots, complete the HIPAA-aligned production rollout, and publish the head-to-head Clara Parabricks vs. GoliathAlign bakeoff (alongside non-dilutive SBIR awards). Request deck details and a live walkthrough at `davidizadar@goliathresearch.com`.
+- **The ask:** **Pre-seed financing** for an **18-month runway** to close two paying genomics pilots, complete the HIPAA-aligned production rollout, and close the remaining full-WGS throughput & cross-chr mate gap on our published Clara Parabricks vs. GoliathAlign benchmarks (alongside non-dilutive SBIR awards). Request deck details and a live walkthrough at `davidizadar@goliathresearch.com`.
 
 ---
 
-*Sources: FDA press announcement (15 Dec 2026); modular.com/blog (15 Dec 2026); GoliathAlign AMD Radeon 890M v2 benchmark report (19–21 Dec 2026).*
+*Sources: FDA press announcement (15 Dec 2026); modular.com/blog (15 Dec 2026); GoliathAlign AMD Radeon 890M (`gfx1150`, 19–28 Dec 2026) and NVIDIA A100-SXM4-80GB (`dd9e7aa`, 29 Dec 2026) parity reports.*

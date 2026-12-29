@@ -233,7 +233,7 @@
 <header>
   <div class="brand">
     <h1>Goliath Research Inc.</h1>
-    <p class="sub">Pre-Seed Investor Brochure · GoliathApp &amp; GoliathOmics · 23 December 2026</p>
+    <p class="sub">Pre-Seed Investor Brochure · GoliathApp &amp; GoliathOmics · 29 December 2026</p>
   </div>
   <div class="meta">
     David Izada Rodriguez, President<br />
@@ -246,7 +246,7 @@
 
 <div class="askbar">
   <div><strong>Round &amp; Horizon</strong><span>Pre-Seed · 18-Month Runway</span></div>
-  <div><strong>18-Month Milestones</strong><span>2 paying pilots · HIPAA-aligned SaaS · Clara vs. GoliathAlign bakeoff</span></div>
+  <div><strong>18-Month Milestones</strong><span>2 paying pilots · HIPAA-aligned SaaS · Close WGS throughput &amp; pairing gap</span></div>
   <div><strong>Live Host &amp; Walkthrough</strong><span>omics.goliathresearch.com</span></div>
 </div>
 
@@ -312,7 +312,7 @@ flowchart TB
   <div class="cap">Figure 2 · SamplePrep Flow: Raw Reads to Verified Models</div>
   <pre class="mermaid">
 flowchart LR
-    p_In["FASTQ / POD5 / FAST5"] --> p_Aln["5 Swappable Aligners"]
+    p_In["FASTQ / POD5 / FAST5"] --> p_Aln["Swappable Aligners (Mojo Default · Clara Optional)"]
     p_Aln --> p_QC1["Align QC Gate"]
     p_QC1 --> p_Frag["cfDNA Fragmentomics"]
     p_Frag --> p_Ext["GoliathExtractor (QC + mod-bam)"]
@@ -347,26 +347,26 @@ flowchart LR
 
 <div class="p2-header">
   <strong>Goliath Research Inc. — Compute Wedge, Security &amp; Pre-Seed Ask</strong>
-  <span>23 December 2026 · Page 2 of 2</span>
+  <span>29 December 2026 · Page 2 of 2</span>
 </div>
 
 <h2>4. Verified Compute &amp; Multi-Accelerator Wedge</h2>
 <div class="kpi-row no-break">
-  <div class="kpi"><span class="num">99.14%</span><span class="lbl">Mapped vs. 99.67% BWA-MEM<br />Spearman 1.000 (GRCh38)</span></div>
-  <div class="kpi"><span class="num">25.15×</span><span class="lbl">Faster BAM gather<br />2,858.63 s → 113.66 s</span></div>
-  <div class="kpi"><span class="num">17.93 s</span><span class="lbl">GoliathExtractor<br />All 24 human chromosomes</span></div>
-  <div class="kpi"><span class="num">0</span><span class="lbl">GATK 4.7 mate-strand errors<br />Down from 26.4M</span></div>
+  <div class="kpi"><span class="num">0.0782</span><span class="lbl">A100 CpG β RMSE<br />Matches Clara 0.0773</span></div>
+  <div class="kpi"><span class="num">0.267%</span><span class="lbl">MAPQ 60 error rate<br />6.1× cleaner than Clara</span></div>
+  <div class="kpi"><span class="num">15.5 s</span><span class="lbl">Sim WGBS (100k pairs)<br />vs. Clara 158.8 s</span></div>
+  <div class="kpi"><span class="num">0</span><span class="lbl">GATK STRICT errors<br />100% exact NM tags</span></div>
 </div>
 
 <table>
   <thead>
-    <tr><th style="width:30%">Benchmark / Capability</th><th style="width:45%">Verified Result (19–21 Dec 2026)</th><th style="width:25%">Platform / Notes</th></tr>
+    <tr><th style="width:30%">Benchmark / Capability</th><th style="width:45%">Verified Result (19–29 Dec 2026)</th><th style="width:25%">Platform / Notes</th></tr>
   </thead>
   <tbody>
-    <tr><td><strong>Linear mapping vs. BWA-MEM</strong></td><td>99.14% vs. 99.67% mapped · Spearman 1.000 · <strong>1.52× faster</strong> mapping stage</td><td>AMD Radeon 890M · 200k reads</td></tr>
-    <tr><td><strong>Full 53.3M-read v2 sample</strong></td><td><strong>53m 45s</strong> (3,225.37 s), down from 1 h 41 min · exit 0</td><td>AMD Radeon 890M · full GRCh38</td></tr>
-    <tr><td><strong>Nanopore bacterial motifs</strong></td><td><strong>4/4 canonical <em>E. coli</em> K-12 MG1655 motifs</strong> (<code>5mC:CCWGG</code>, <code>m6A:GATC</code>, bipartite EcoKI) · 0 <code>m4C</code> false positives</td><td>1.6 GB <code>LAB_MG1655_WT_5kHz</code> modBAMs</td></tr>
-    <tr><td><strong>Accelerator coverage</strong></td><td><span class="pill">Tested</span> CPU (x86_64/arm64), NVIDIA CUDA, AMD ROCm/HIP<br /><span class="pill">Awaiting HW</span> Qualcomm/Dragonfly, Apple Metal, AWS Trainium, Google TPU, Broadcom</td><td>Mojo 1.4 / MAX 27.1 plugins; Clara bakeoff is a raise milestone</td></tr>
+    <tr><td><strong>A100 <code>dd9e7aa</code> vs. Clara (WGBS)</strong></td><td><strong>15.5 s</strong> vs. 158.8 s · CpG RMSE <strong>0.0782</strong> (0.0773) · indel <strong>92.65%</strong> (93.47%) · clip <strong>91.17%</strong> (75.39%) · <strong>100% NM</strong> (0.004%)</td><td>A100-SXM4-80GB · 100k pairs</td></tr>
+    <tr><td><strong>Full 53.3M <code>parabricks_sample</code></strong></td><td><code>map</code> <strong>346.0 s</strong> · <code>sort</code> <strong>9.94 s</strong> · <code>libdeflate</code> BGZF <strong>20.69 s</strong> · cross-chr <strong>78,698</strong> (down 39.7%) vs. Clara 27,338</td><td>A100 (516.6 s w/ QC vs. 152–255 s)</td></tr>
+    <tr><td><strong>Real WGBS &amp; AMD <code>gfx1150</code></strong></td><td><code>SRR28293403</code>: <strong>93.4 s</strong>, 98.20% mapped, 95.30% proper pair · AMD 200k: 99.14% (1.52× vs. BWA) · 24-chr extract 17.93 s</td><td>A100 &amp; AMD Radeon 890M</td></tr>
+    <tr><td><strong>Nanopore &amp; Accelerator coverage</strong></td><td><strong>4/4 <em>E. coli</em> K-12 motifs</strong> (0 <code>m4C</code> FP) · <span class="pill">Tested</span> CPU, NVIDIA, AMD · <span class="pill">Awaiting HW</span> Qualcomm, Metal, Trainium, TPU, Broadcom</td><td>Mojo 1.4 / MAX 27.1 · default in <code>GoliathOmics</code></td></tr>
   </tbody>
 </table>
 
@@ -391,7 +391,7 @@ flowchart LR
   <div>
     <h3>Unified Multi-Arch Worker &amp; Compose</h3>
     <ul>
-      <li><strong>Single <code>ubuntu:26.04</code> image</strong> (<code>linux/amd64</code> + <code>linux/arm64</code>, <strong>644 MB compressed</strong>): bundles <code>GoliathAlign</code> (Mojo 1.4 / MAX 27.1), <code>GoliathExtractor</code> (auto-detected Zstd), Python 3.14, and SHA-256-verified <code>pixi v0.87.0</code>.</li>
+      <li><strong>Single public <code>ubuntu:26.04</code> image</strong> (<code>goliath-worker:latest</code>, <code>linux/amd64</code> + <code>linux/arm64</code>): ships <strong>prebuilt AOT</strong> <code>GoliathAlign</code> (Mojo 1.4 / MAX 27.1 for <code>sm_80/89/90</code>, <code>gfx942/1150</code>, CPU — zero <code>pixi</code> or compiler at runtime), <code>GoliathExtractor</code> (Zstd), and Python 3.14 venv.</li>
       <li><strong>Composable profiles:</strong> <code>control-plane</code>, optional pinned <strong>PostgreSQL 19</strong> (or Neon), and <code>worker</code> with NVIDIA, AMD ROCm, and CPU overrides.</li>
       <li><strong>Hardened runtime:</strong> Non-root <code>UID 10001</code> (worker) &amp; <code>node</code> (portal), <code>no-new-privileges</code>, <code>cap_drop: [ALL]</code>, <code>read_only</code> control plane, no <code>sshd</code>, no nested Docker.</li>
     </ul>
@@ -430,12 +430,12 @@ flowchart LR
 </div>
 
 <div class="callout">
-  <strong>Pre-Seed Ask — 18-Month Runway:</strong> Close two paying genomics pilots · complete HIPAA-aligned SaaS production rollout · publish head-to-head NVIDIA Clara Parabricks vs. GoliathAlign bakeoff · advance NIH/NCI &amp; DHS SBIR awards. Contact <strong>davidizadar@goliathresearch.com</strong> for financials and a live walkthrough.
+  <strong>Pre-Seed Ask — 18-Month Runway:</strong> Close two paying genomics pilots · complete HIPAA-aligned SaaS production rollout · close remaining full-WGS throughput &amp; cross-chr mate gaps on published Clara vs. GoliathAlign benchmarks · advance NIH/NCI &amp; DHS SBIR awards. Contact <strong>davidizadar@goliathresearch.com</strong> for financials and a live walkthrough.
 </div>
 
 <footer>
   <span>Goliath Research Inc. · Winter Haven, FL · Florida profit corporation (filed 2021) · davidizadar@goliathresearch.com</span>
-  <span>Sources: FDA (15 Dec 2026) · modular.com/blog (15 Dec 2026) · AMD 890M v2 report</span>
+  <span>Sources: FDA (15 Dec 2026) · modular.com/blog (15 Dec 2026) · AMD gfx1150 &amp; NVIDIA A100 dd9e7aa reports</span>
 </footer>
 
 <script type="module">

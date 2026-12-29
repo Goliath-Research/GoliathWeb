@@ -41,9 +41,13 @@ import Layout from "../../layouts/Layout.astro";
         <article class="card">
           <h3>Control plane &amp; gateway</h3>
           <p>
-            A Caddy TLS reverse proxy fronts the non-root portal (<code>app.goliathresearch.com</code> /
-            <code>omics.goliathresearch.com</code>) and the REST gateway (<code>goliath-gateway</code>).
-            Workers communicate strictly over HTTPS with the gateway and hold no database credentials.
+            Single-host Compose stacks run a Caddy TLS reverse proxy in front of the non-root portal (
+            <code>app.goliathresearch.com</code> / <code>omics.goliathresearch.com</code>) and REST gateway (
+            <code>goliath-gateway</code>). The separated production architecture runs a dedicated{" "}
+            <code>ubuntu:26.04</code> <code>goliath-gateway</code> VM (nginx + Let&apos;s Encrypt at{" "}
+            <code>gateway.goliathresearch.com</code>) between RunPod/cloud workers and Neon PostgreSQL,
+            isolated from the portal host and backed by <code>goliath-openbao-1</code>. Workers communicate
+            strictly over HTTPS and hold no database credentials.
           </p>
         </article>
         <article class="card">
@@ -74,11 +78,14 @@ import Layout from "../../layouts/Layout.astro";
         <article class="card">
           <h3>Unified multi-arch workers</h3>
           <p>
-            A single <code>ubuntu:26.04</code> image (<code>goliath-worker</code>,{" "}
-            <code>linux/amd64</code> and <code>linux/arm64</code>, non-root <code>UID 10001</code>)
-            bundles SHA-256-verified <code>pixi</code>, <strong>GoliathAlign</strong> (Mojo 1.4 / MAX 27.1),
+            A single public <code>ubuntu:26.04</code> image (
+            <code>ghcr.io/goliath-research/goliath-worker:latest</code>, <code>linux/amd64</code> and{" "}
+            <code>linux/arm64</code>, non-root <code>UID 10001</code>) ships <strong>prebuilt AOT</strong>{" "}
+            <strong>GoliathAlign</strong> binaries (Mojo 1.4 / MAX 27.1 for <code>x86-64-v3</code> /{" "}
+            <code>arm64</code>, <code>nvidia-sm_80</code>/<code>89</code>/<code>90</code>,{" "}
+            <code>amdgpu-gfx942</code>/<code>1150</code> — zero <code>pixi</code> or compiler at runtime),{" "}
             <strong>GoliathExtractor</strong> with auto-detected Zstd HDF5, and the{" "}
-            <strong>GoliathOmics</strong> Python worker venv—with zero NVIDIA Clara dependency.
+            <strong>GoliathOmics</strong> Python 3.14 worker venv—with zero NVIDIA Clara dependency.
           </p>
         </article>
         <article class="card">

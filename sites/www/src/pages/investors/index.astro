@@ -54,7 +54,7 @@ const pipelineDiagram: AppDiagram = {
   sourceDoc: "Goliath-Investor-Brochure.md",
   sourceUrl: "https://github.com/Goliath-Research/GoliathOmics",
   mermaid: `flowchart LR
-    p_In["FASTQ / POD5 / FAST5"] --> p_Aln["5 Swappable Aligners"]
+    p_In["FASTQ / POD5 / FAST5"] --> p_Aln["Swappable Aligners (Mojo Default · Clara Optional)"]
     p_Aln --> p_QC1["Align QC Gate"]
     p_QC1 --> p_Frag["cfDNA Fragmentomics"]
     p_Frag --> p_Ext["GoliathExtractor (QC + mod-bam)"]
@@ -92,7 +92,7 @@ const securityDiagram: AppDiagram = {
 >
   <section class="hero">
     <div class="wrap">
-      <p class="eyebrow">Goliath Research Inc. · Pre-Seed Overview · 28 December 2026</p>
+      <p class="eyebrow">Goliath Research Inc. · Pre-Seed Overview · 29 December 2026</p>
       <h1>Regulated multi-omics infrastructure, built to run anywhere.</h1>
       <p class="lede">
         Goliath Research pairs a reusable, database-governed enterprise core (<strong>GoliathApp</strong>)
@@ -208,39 +208,43 @@ const securityDiagram: AppDiagram = {
         </article>
       </div>
       <p class="prose" style="margin-top: 1rem;">
-        <strong>Accelerator coverage &amp; multi-platform update (28 Dec 2026):</strong> Directly tested on CPU
-        (<code>x86_64</code>/<code>arm64</code>), NVIDIA CUDA (A100 <code>sm_80</code>: <code>f9c7c46</code>{" "}
-        earned <strong>0 errors</strong> on GATK <code>4.6.1.0</code> <code>ValidateSamFile STRICT</code>{" "}
-        across all 3 benchmarks whereas Clara <code>4.7.0-1</code> reported <code>3.46M</code>,{" "}
-        <code>190k</code>, and <code>4.01M</code> <code>INVALID_TAG_NM</code> errors; <code>249c2ff</code>{" "}
-        prebuilt AOT <code>x86-64-v3</code> container ran on non-AVX-512 AMD EPYC 7763 with zero host compile
-        and no <code>Illegal instruction</code>: focused-window simulated GRCh38 WGBS{" "}
-        <strong><code>94.0 s</code> vs. Clara <code>158.8 s</code></strong>, <code>93.11%</code> ≤5 bp
-        recall, <code>97.96%</code> precision, <code>91.15%</code> adapter clipping, <code>0.935%</code>{" "}
-        <code>MAPQ 60</code> error rate, and <code>100.00%</code> exact <code>NM</code> vs. Clara{" "}
-        <code>92.00%</code>, <code>96.80%</code>, <code>75.39%</code>, <code>1.629%</code>, and{" "}
-        <code>0.004%</code>; full 53.3M <code>parabricks_sample</code> <strong><code>516.5 s</code></strong>{" "}
-        down from <code>649.4 s</code>, <code>99.50%</code> mapped, <code>49.53M</code> <code>MAPQ 60</code>),
-        and AMD ROCm/HIP (<code>gfx1150</code>). Local AMD <code>gfx1150</code> validation of Top-K (<code>K=8</code>)
-        joint PE pairing, GPU banded Gotoh SW (<code>5e56bb0</code>), WGBS-gated rescue (
-        <code>-library_protocol wgbs</code>, leaving EM-seq/enzymatic untouched), pure-Mojo parallel{" "}
-        <code>libdeflate</code> BGZF, and GIL-free Mojo k-way BAM merging (<code>dd9e7aa</code>) earned{" "}
-        <strong>0 errors under <code>GATK 4.7.0.0 STRICT</code></strong> across all 3 benchmarks: simulated
-        GRCh38 WGBS CpG β RMSE <strong><code>0.0776</code></strong> (<code>r=0.9767</code>,{" "}
-        <code>chr13=0.0908</code> — matching Clara <code>0.0773</code>), <code>MAPQ 60</code> error rate{" "}
-        <strong><code>0.266%</code></strong> (vs. Clara <code>1.629%</code>), indel op recovery{" "}
-        <strong><code>92.65%</code></strong>, <code>100.00%</code> exact <code>NM</code>, and cross-chr
-        mates cut to <strong><code>20 / 13</code></strong> (sim), <strong><code>90,708 / 41,094</code></strong>{" "}
-        (real <code>SRR28293403</code>, <code>95.24%</code> proper pair), and{" "}
-        <strong><code>79,428 / 56,775</code></strong> (full 53.3M <code>parabricks_sample</code>,{" "}
-        <code>98.87%</code> proper pair, <code>MAPQ 60=49.31M</code>). Forced <code>tile-merge</code> cut
-        BGZF merge time <strong>9.14×</strong> (<code>0.697 s → 0.076 s</code>).{" "}
-        <code>GoliathAlign</code> (<code>engine="mojo"</code>) is now the default linear aligner in{" "}
-        <code>GoliathOmics</code> (Clara remains optional on NVIDIA-only hosts). Modular MAX plugins are wired
-        and awaiting hardware for Qualcomm/Dragonfly, Apple Metal, AWS Trainium, Google TPU, and Broadcom.
-        NVIDIA A100 wall-clock confirmation for post-<code>249c2ff</code> commits awaits production{" "}
-        <code>goliath-gateway</code> + Neon execution (no overall superiority or full-sample speedup is
-        claimed).
+        <strong>NVIDIA A100 &amp; multi-platform parity results (29 Dec 2026, <code>dd9e7aa</code>):</strong>{" "}
+        Validated on CPU (<code>x86_64</code>/<code>arm64</code>), NVIDIA CUDA (<code>goliath-a100</code>,
+        A100-SXM4-80GB, <code>nvidia-sm_80</code>, zero host compile, <code>bgzf=libdeflate</code>), and AMD
+        ROCm/HIP (<code>gfx1150</code>). On simulated GRCh38 WGBS (<code>100k</code> pairs,{" "}
+        <code>-library_protocol wgbs</code>), <strong>GoliathAlign <code>dd9e7aa</code></strong> finished in{" "}
+        <strong><code>15.5 s</code> vs. Clara <code>4.7.0-1</code> <code>158.8 s</code></strong> (
+        <code>map 3.28 s</code>, <code>bgzf 0.065 s</code>), reaching{" "}
+        <strong><code>goliath-extractor</code> CpG β RMSE <code>0.0782</code></strong> (
+        <code>r=0.9763</code>, <code>ρ=0.9775</code>, bias <code>+0.00034</code>, <code>n=9,118</code> —
+        matching Clara <code>0.0773</code>), <strong><code>MAPQ 60</code> error <code>0.267%</code></strong>{" "}
+        (6.1× cleaner than Clara <code>1.629%</code>), indel op recovery <strong><code>92.65%</code></strong>{" "}
+        (Clara <code>93.47%</code>), adapter clipping <strong><code>91.17%</code></strong> (Clara{" "}
+        <code>75.39%</code>), <code>≤5 bp</code> recall/precision <strong><code>93.14% / 98.00%</code></strong>{" "}
+        (Clara <code>92.00% / 96.80%</code>), Dup F1 <strong><code>0.7021</code></strong> (Clara{" "}
+        <code>0.6967</code>), cross-chr mates <strong><code>20 / 13</code></strong>, and{" "}
+        <strong><code>100.00%</code> exact unconverted <code>NM</code></strong> (<code>0</code> GATK STRICT
+        errors; Clara fails all 3 datasets with <code>3.46M</code>, <code>190k</code>, and <code>4.01M</code>{" "}
+        <code>INVALID_TAG_NM</code> errors). Real WGBS <code>SRR28293403</code> (<code>4M</code> reads):{" "}
+        <strong><code>93.4 s</code></strong> (down from <code>150.7 s</code>), <code>98.20%</code> mapped,{" "}
+        <code>95.30%</code> properly paired, cross-chr <code>90,760 / 41,016</code>. Full <code>53.3M</code>{" "}
+        <code>parabricks_sample</code> (non-WGBS): <code>map_wall_s=346.0 s</code>,{" "}
+        <code>sort_markdup_s=9.94 s</code>, <code>gather_bgzf_s=20.69 s</code> (<code>516.6 s</code> wrapper
+        incl. <code>~170.6 s</code> post-BAM <code>samtools stats</code> vs. Clara <code>152–255 s</code>),{" "}
+        <code>99.51%</code> mapped, <code>98.88%</code> proper pair, cross-chr{" "}
+        <strong><code>78,698 / 55,364</code></strong> (down <code>39.7%</code> from <code>f9c7c46</code>&apos;s{" "}
+        <code>130,410</code>; Clara <code>27,338 / 19,404</code>).
+      </p>
+      <p class="prose" style="margin-top: 0.75rem;">
+        <strong>Honest SamplePrep parity trade-offs:</strong> <code>GoliathAlign</code> (
+        <code>engine=&quot;mojo&quot;</code>) is now the default linear aligner in <code>GoliathOmics</code>{" "}
+        (Clara remains optional on NVIDIA-only hosts) — delivering methylation accuracy parity, stronger WGBS
+        alignment quality, 100% <code>GATK STRICT</code> compliance, 10× faster small/medium runs, non-root
+        container ops without nested Docker, and multi-vendor portability. Open gaps being closed next:
+        eliminating the <code>~170.6 s</code> post-BAM QC pass for faster 53M-read turnaround and tightening
+        mate rescue to close the remaining cross-chr mate (<code>78.7k</code> vs. <code>27.3k</code>) and noisy
+        real-WGBS pairing gaps (<code>95.3%</code> vs. <code>99.3%</code>). Modular MAX plugins are wired and
+        awaiting hardware for Qualcomm/Dragonfly, Apple Metal, AWS Trainium, Google TPU, and Broadcom.
       </p>
     </div>
   </section>
@@ -350,8 +354,9 @@ const securityDiagram: AppDiagram = {
       <div class="band">
         <h2>Pre-Seed Ask · 18-Month Runway</h2>
         <p>
-          Two paying genomics pilots · HIPAA-aligned SaaS production rollout · published head-to-head NVIDIA
-          Clara Parabricks vs. GoliathAlign bakeoff · advance NIH/NCI &amp; DHS SBIR awards.
+          Two paying genomics pilots · HIPAA-aligned SaaS production rollout · close remaining full-WGS
+          throughput and cross-chromosome mate gaps on our published Clara vs. GoliathAlign benchmarks ·
+          advance NIH/NCI &amp; DHS SBIR awards.
         </p>
         <p>
           <strong>Team:</strong> David Izada Rodriguez (President, 40+ yrs mission-critical systems) · Dr.
