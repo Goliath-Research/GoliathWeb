@@ -208,7 +208,7 @@ const securityDiagram: AppDiagram = {
         </article>
       </div>
       <p class="prose" style="margin-top: 1rem;">
-        <strong>Accelerator coverage &amp; NVIDIA A100 update (28 Dec 2026):</strong> Directly tested on CPU
+        <strong>Accelerator coverage &amp; multi-platform update (28 Dec 2026):</strong> Directly tested on CPU
         (<code>x86_64</code>/<code>arm64</code>), NVIDIA CUDA (A100 <code>sm_80</code>: <code>f9c7c46</code>{" "}
         earned <strong>0 errors</strong> on GATK <code>4.6.1.0</code> <code>ValidateSamFile STRICT</code>{" "}
         across all 3 benchmarks whereas Clara <code>4.7.0-1</code> reported <code>3.46M</code>,{" "}
@@ -220,14 +220,27 @@ const securityDiagram: AppDiagram = {
         <code>MAPQ 60</code> error rate, and <code>100.00%</code> exact <code>NM</code> vs. Clara{" "}
         <code>92.00%</code>, <code>96.80%</code>, <code>75.39%</code>, <code>1.629%</code>, and{" "}
         <code>0.004%</code>; full 53.3M <code>parabricks_sample</code> <strong><code>516.5 s</code></strong>{" "}
-        down from <code>649.4 s</code>, <code>99.50%</code> mapped, <code>49.53M</code> <code>MAPQ 60</code>,
-        cross-chr mates cut <strong><code>-24.3%</code></strong> full / <strong><code>-15.1%</code></strong>{" "}
-        real / <strong><code>-32.4%</code></strong> simulated), and AMD ROCm/HIP (<code>gfx1150</code>).
-        Modular MAX plugins are wired and awaiting hardware for Qualcomm/Dragonfly, Apple Metal, AWS Trainium,
-        Google TPU, and Broadcom. Full-sample wall time, remaining cross-chr mates (<code>98,736</code> vs.{" "}
-        <code>27,338</code>), indel op recovery (<code>88.98%</code> vs. <code>93.47%</code>), and{" "}
-        <code>chr13</code> CpG β RMSE (<code>0.0872</code> vs. <code>0.0773</code>) remain in active
-        iteration (no overall superiority or full-sample speedup is claimed).
+        down from <code>649.4 s</code>, <code>99.50%</code> mapped, <code>49.53M</code> <code>MAPQ 60</code>),
+        and AMD ROCm/HIP (<code>gfx1150</code>). Local AMD <code>gfx1150</code> validation of Top-K (<code>K=8</code>)
+        joint PE pairing, GPU banded Gotoh SW (<code>5e56bb0</code>), WGBS-gated rescue (
+        <code>-library_protocol wgbs</code>, leaving EM-seq/enzymatic untouched), pure-Mojo parallel{" "}
+        <code>libdeflate</code> BGZF, and GIL-free Mojo k-way BAM merging (<code>dd9e7aa</code>) earned{" "}
+        <strong>0 errors under <code>GATK 4.7.0.0 STRICT</code></strong> across all 3 benchmarks: simulated
+        GRCh38 WGBS CpG β RMSE <strong><code>0.0776</code></strong> (<code>r=0.9767</code>,{" "}
+        <code>chr13=0.0908</code> — matching Clara <code>0.0773</code>), <code>MAPQ 60</code> error rate{" "}
+        <strong><code>0.266%</code></strong> (vs. Clara <code>1.629%</code>), indel op recovery{" "}
+        <strong><code>92.65%</code></strong>, <code>100.00%</code> exact <code>NM</code>, and cross-chr
+        mates cut to <strong><code>20 / 13</code></strong> (sim), <strong><code>90,708 / 41,094</code></strong>{" "}
+        (real <code>SRR28293403</code>, <code>95.24%</code> proper pair), and{" "}
+        <strong><code>79,428 / 56,775</code></strong> (full 53.3M <code>parabricks_sample</code>,{" "}
+        <code>98.87%</code> proper pair, <code>MAPQ 60=49.31M</code>). Forced <code>tile-merge</code> cut
+        BGZF merge time <strong>9.14×</strong> (<code>0.697 s → 0.076 s</code>).{" "}
+        <code>GoliathAlign</code> (<code>engine="mojo"</code>) is now the default linear aligner in{" "}
+        <code>GoliathOmics</code> (Clara remains optional on NVIDIA-only hosts). Modular MAX plugins are wired
+        and awaiting hardware for Qualcomm/Dragonfly, Apple Metal, AWS Trainium, Google TPU, and Broadcom.
+        NVIDIA A100 wall-clock confirmation for post-<code>249c2ff</code> commits awaits production{" "}
+        <code>goliath-gateway</code> + Neon execution (no overall superiority or full-sample speedup is
+        claimed).
       </p>
     </div>
   </section>
@@ -290,8 +303,10 @@ const securityDiagram: AppDiagram = {
               <code>GoliathOmics</code> / <code>GoliathApp</code> workflows.
             </td>
             <td>
-              Full FM-index bisulfite mapping, GPU sort + duplicate marking, pure-Mojo parallel BGZF BAM (
-              <code>0</code> <code>GATK STRICT</code> errors on A100 <code>f9c7c46</code>), and prebuilt AOT
+              Full FM-index bisulfite mapping, WGBS-gated rescue, GPU sort + duplicate marking, pure-Mojo
+              parallel <code>libdeflate</code> BGZF + GIL-free k-way merge (<code>0</code>{" "}
+              <code>GATK STRICT</code> errors across A100 <code>4.6.1.0</code> and AMD <code>gfx1150</code>{" "}
+              <code>4.7.0.0</code>), default linear aligner in <code>GoliathOmics</code>, and prebuilt AOT
               multi-arch container validated across CPU, NVIDIA <code>sm_80</code>, and AMD{" "}
               <code>gfx1150</code>.
             </td>
