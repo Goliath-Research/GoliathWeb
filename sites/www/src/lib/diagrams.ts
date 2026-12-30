@@ -301,19 +301,23 @@ export const ALL_DIAGRAMS: readonly AppDiagram[] = [
     sourceUrl: "https://goliath-research.github.io/GoliathOmics/usage/03-sample-prep-and-qc/",
     mermaid: `flowchart TD
   dl[download_fastq] --> mode{alignmentMode}
-  mode -->|linear| fq[parabricks_fq2bam]
-  mode -->|pangenome| gf[parabricks_giraffe]
-  mode -->|pangenome_wgbs| mg[methylgrapher_wgbs_align]
-  fq --> aqc[methyl_qc]
+  mode -->|linear default| ga["GoliathAlign (MojoFq2bamMeth)"]
+  mode -->|linear optional| fq["Clara Parabricks (fq2bam_meth)"]
+  mode -->|pangenome| gf["Giraffe (stock pangenome)"]
+  mode -->|pangenome_wgbs| mg["WGBS Pangenome (GoliathAlign / methylGrapher)"]
+  mode -->|nanopore_linear| lr["MojoLongReadAlign (long-read)"]
+  ga --> aqc[methyl_qc]
+  fq --> aqc
   gf --> aqc
   mg --> aqc
+  lr --> aqc
   aqc --> gate{qcPass?}
   gate -->|yes| frag{isCfdna?}
   frag -->|yes| fm[fragmentomics_BAM]
   frag -->|no| extMode{useWgbsPangenome?}
   fm --> extMode
   extMode -->|yes| mgExt[methylgrapher_wgbs_extract]
-  extMode -->|no| mex[methyl_extract]
+  extMode -->|no| mex["GoliathExtractor (CG / --mod-bam)"]
   mgExt --> patterns["patterns.h5 sidecars"]
   mex --> patterns
   patterns --> eqc[extraction_qc]
@@ -322,10 +326,12 @@ export const ALL_DIAGRAMS: readonly AppDiagram[] = [
   archive --> cleanup[delete_fastqs_optional_then_delete_bam]
   gate -->|no + remediate| trim[trim_fastq_fastp]
   trim --> rmode{alignmentMode}
-  rmode -->|linear| fq2[fq2bam_forceRealign]
+  rmode -->|linear default| ga2["GoliathAlign forceRealign"]
+  rmode -->|linear optional| fq2["fq2bam_forceRealign"]
   rmode -->|pangenome| gf2[giraffe_forceRealign]
   rmode -->|pangenome_wgbs| mg2[methylgrapher_forceRealign]
-  fq2 --> aqc2[methyl_qc_retry]
+  ga2 --> aqc2[methyl_qc_retry]
+  fq2 --> aqc2
   gf2 --> aqc2
   mg2 --> aqc2
   aqc2 --> gate
@@ -345,24 +351,29 @@ export const ALL_DIAGRAMS: readonly AppDiagram[] = [
     sourceUrl:
       "https://goliath-research.github.io/GoliathOmics/usage/14-deployment-and-distributed-workflow/",
     mermaid: `flowchart TB
-  subgraph portal ["Portal"]
+  subgraph portal ["goliath-platform-host (app / omics.goliathresearch.com)"]
     runPrep["Queue SamplePrep start"]
   end
-  subgraph database ["Workflow database"]
+  subgraph vault ["OpenBao (goliath-openbao-1)"]
+    bao["Dynamic DB logins · Transit KEKs · AppRole"]
+  end
+  subgraph database ["Neon PostgreSQL 19"]
     graph["workflow version and nodes"]
     inst["workflow_instance + context_json"]
   end
-  subgraph mt ["Gateway host"]
-    rest["methyl-gateway on 127.0.0.1:8080"]
-    nginx["nginx /v1/"]
+  subgraph gw ["goliath-gateway (ubuntu:26.04 · gateway.goliathresearch.com)"]
+    rest["goliath-gateway on 127.0.0.1:8080"]
+    nginx["nginx HTTPS /v1/"]
   end
-  subgraph workers ["Workers"]
+  subgraph workers ["goliath-worker (ubuntu:26.04 · prebuilt AOT)"]
     w0["download, align, QC, extract, delete_bam"]
   end
-  storage[("Shared /work")]
-  scratch[("Worker METHYL_LOCAL_TMP")]
+  storage[("Shared /work (results & refs)")]
+  scratch[("Worker METHYL_LOCAL_TMP (scratch)")]
 
   runPrep --> inst
+  runPrep -.-> bao
+  rest -.-> bao
   graph --> inst
   nginx --> rest
   rest --> database
@@ -596,7 +607,7 @@ export const ALL_DIAGRAMS: readonly AppDiagram[] = [
     n5["sample.methylgrapher_wgbs_align"]
     n6{"usePangenome?"}
     n7["sample.parabricks_giraffe"]
-    n8["sample.parabricks_fq2bam"]
+    n8["sample.parabricks_fq2bam<br/>(GoliathAlign default / Clara optional)"]
     n9["sample.methyl_qc<br/>qcAttempt=2"]
     n10{"qcPass?"}
     n11{"deleteFastqs?"}

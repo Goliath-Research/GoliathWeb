@@ -20,7 +20,11 @@ function main(): void {
     manifest: readGenerated("manifest.ts"),
   };
 
-  execFileSync("tsx", ["scripts/generate-types.ts"], { cwd: packageRoot, stdio: "inherit" });
+  execFileSync("tsx", ["scripts/generate-types.ts"], {
+    cwd: packageRoot,
+    stdio: "inherit",
+    shell: process.platform === "win32",
+  });
 
   const after = {
     organization: readGenerated("organization-row.ts"),

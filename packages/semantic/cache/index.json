@@ -1,14 +1,14 @@
 {
   "goliathapp-semantic": {
-    "sha256": "b98afac805e5d847dd114e7e2198acf81f16a30d9a23c377e4de4c4d4222d36a",
+    "sha256": "d503bae9928800ab0e378ac6e1d82b18581b65d4866aa001f722e48b6accf43c",
     "url": "https://raw.githubusercontent.com/Goliath-Research/GoliathApp/main/schemas/semantic/catalog.json"
   },
   "goliathapp-actions": {
-    "sha256": "9d8bea2735f0771c5177c24ec9edfec5dc3f143cba50f4c3fdea1d98f76ee33d",
+    "sha256": "13e3088e98c438d2bc6ce5c48216d5eb0a83fc31fee115e4beacd6b30dabceff",
     "url": "https://raw.githubusercontent.com/Goliath-Research/GoliathApp/main/schemas/actions/platform_catalog.json"
   },
   "goliathomics-actions": {
-    "sha256": "4aa434684580777bafc9702afe8d40639f317da1819efacd8f0a9e2097b95eae",
+    "sha256": "60f431506390c89fea0274eaaf8badab5fd824e0a15b0c52dd2f6f782d46af1e",
     "url": "https://raw.githubusercontent.com/Goliath-Research/GoliathOmics/main/schemas/actions/catalog.json"
   }
 }

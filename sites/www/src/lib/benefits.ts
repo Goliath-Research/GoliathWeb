@@ -135,7 +135,7 @@ const VALUE_PROPS: Record<string, ProductValueProp> = {
   goliathalign: {
     headline: "High-throughput sequence alignment in Mojo 1.4 across clouds and MAX plugins",
     summary:
-      "Run linear WGBS (SIMD FASTQ + pure-Mojo parallel BGZF BAM), pangenome graph, and Nanopore long-read bacterial methylome alignment with open DeviceContext(api=...) and MAX hardware plugin dispatch.",
+      "Run linear WGBS (SIMD FASTQ + bgzf=libdeflate parallel BGZF BAM with pure-Mojo fallback; A100 dd9e7aa parity), pangenome graph, and Nanopore long-read bacterial methylome alignment with open DeviceContext(api=...) and MAX hardware plugin dispatch.",
     benefits: [
       {
         tag: "MAX Plugins & Cloud",
@@ -145,9 +145,9 @@ const VALUE_PROPS: Record<string, ProductValueProp> = {
       },
       {
         tag: "Linear, Pangenome & Long-Read",
-        title: "Pure-Mojo BGZF BAM, SIMD FASTQ & Nanopore methylomes",
+        title: "bgzf=libdeflate BAM, SIMD FASTQ & Nanopore methylomes",
         description:
-          "Combines Mojo 1.4 linear bisulfite alignment (MojoFq2bamMeth with SIMD FASTQ conversion, native parallel BGZF BAM output, and cached AOT CLI) and pangenome graph mapping (MojoGiraffe, with vg giraffe as the default CPU graph engine) with parallelized MIT Nanopore long-read alignment and motif profiling (MojoLongReadAlign and MojoMotifProfile, validated directly on CPU and AMD ROCm).",
+          "Combines Mojo 1.4 linear bisulfite alignment (MojoFq2bamMeth with SIMD FASTQ conversion, bgzf=libdeflate default parallel BGZF BAM writer with pure-Mojo linear_bgzf.mojo fallback, A100 dd9e7aa 15.5 s simulated WGBS / 0.0782 CpG β RMSE parity, and cached AOT CLI) and pangenome graph mapping (MojoGiraffe, with vg giraffe as the default CPU graph engine) with parallelized MIT Nanopore long-read alignment and motif profiling (MojoLongReadAlign and MojoMotifProfile, validated directly on CPU and AMD ROCm).",
       },
       {
         tag: "Standalone",

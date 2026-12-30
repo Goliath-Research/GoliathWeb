@@ -130,9 +130,11 @@ const techDiagrams = featuredDiagramsById([
             <strong>{align.name}</strong> runs on Mojo 1.4 / MAX 27.1 and is tested directly on CPU,{" "}
             <strong>NVIDIA</strong>, and <strong>AMD</strong> (with open <code>DeviceContext(api=...)</code>{" "}
             dispatch for Apple Metal and MAX hardware plugins, awaiting hardware availability and vendor
-            plugin releases for remaining targets). It pairs SIMD FASTQ conversion, pure-Mojo parallel BGZF BAM
-            emission, and pangenome graph alignment with parallelized Nanopore long-read bacterial methylome
-            alignment and motif profiling (native Mojo by default; long-read validated on CPU and AMD ROCm)
+            plugin releases for remaining targets). It pairs SIMD FASTQ conversion,{" "}
+            <code>bgzf=libdeflate</code> default parallel BGZF BAM emission (with pure-Mojo fallback; verified
+            on NVIDIA A100 <code>dd9e7aa</code>), and pangenome graph alignment with parallelized Nanopore
+            long-read bacterial methylome alignment and motif profiling (native Mojo by default; long-read
+            validated on CPU and AMD ROCm)
             across major clouds and on-prem clusters. <strong>{extractor.name}</strong> is an independent
             dual-mode native C extractor (originated from MethylDackel and extended with QC statistics and
             direct HTSlib <code>--mod-bam</code> extraction for gDNA 4mC, 5mC, 6mA, and 5hmC beyond
