@@ -2,7 +2,7 @@
 
 **Regulated multi-omics infrastructure on a reusable, database-governed platform — powered by a hardware-portable Mojo 1.4 aligner and zero-secret containers.**
 
-*29 December 2026 · Winter Haven, Florida · David Izada Rodriguez, President (`davidizadar@goliathresearch.com`) · Florida profit corporation (filed 2021)*
+*Release 2026.12.29 · 30 December 2026 · Winter Haven, Florida · David Izada Rodriguez, President (`davidizadar@goliathresearch.com`) · Florida profit corporation (filed 2021)*
 
 | Round & Horizon | Use of Funds (18 Months) | Live Host & Walkthrough |
 | --- | --- | --- |
@@ -31,7 +31,7 @@ flowchart TB
     subgraph w_Core["GoliathApp - Reusable DB-Governed Core"]
         w_Meta["Meta Object Model and RBAC"]
         w_Comp["DomainProgram Compiler"]
-        w_WF["PostgreSQL 19 Workflow Engine"]
+        w_WF["PostgreSQL 19 Workflow Engine (44 Compiled Workflows)"]
         w_GW["REST Gateway (Workers Never Open DB)"]
     end
     subgraph w_Vert["Applications on the Platform"]
@@ -42,7 +42,7 @@ flowchart TB
     subgraph w_Tools["Standalone MIT Compute and Enablement"]
         w_Align["GoliathAlign (Mojo 1.4 / MAX 27.1)"]
         w_Ext["GoliathExtractor (C / HTSlib / Zstd HDF5)"]
-        w_Course["Genomics-with-GoliathOmics Training"]
+        w_Course["GoliathApp-Enterprise-Concepts & Genomics-with-GoliathOmics Courses"]
     end
 
     w_Web --> w_Meta
@@ -131,7 +131,7 @@ flowchart LR
 
 ## 6. Business Model, Team & Pre-Seed Ask
 
-- **Business model:** MIT open-core software (Goliath retains copyright and operated hosts) monetized via **managed SaaS, enterprise/on-prem licensing, paid disease/assay process packs, and operator training** (`Genomics-with-GoliathOmics`).
+- **Business model:** MIT open-core software (Goliath retains copyright and operated hosts) monetized via **managed SaaS, enterprise/on-prem licensing, paid disease/assay process packs, and avocational open courses** (`GoliathApp-Enterprise-Concepts` & `Genomics-with-GoliathOmics`).
 - **Team:**
   - **David Izada Rodriguez** — President & Founder. 40+ years mission-critical systems; built GOLIATH 4GL (1986), Epimethyl Analytics R&D infrastructure (2024–2026), and NVIDIA/AMD GPU kernels.
   - **Dr. Gladys Casas Cardoso** — Ph.D., Mathematics / Statistics / ML; 13 peer-reviewed publications.
