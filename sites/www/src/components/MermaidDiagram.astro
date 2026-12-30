@@ -46,20 +46,6 @@ const href = safeUrl(diagram.sourceUrl);
   <pre class="diagram-source-pre" data-source-panel hidden><code>{diagram.mermaid}</code></pre>
 </figure>
 
-<dialog id="goliath-diagram-lightbox" class="diagram-lightbox" aria-label="Fullscreen diagram viewer">
-  <div class="diagram-lightbox-head">
-    <h3 class="diagram-lightbox-title" id="goliath-lightbox-title">Diagram</h3>
-    <div class="diagram-toolbar" style="margin: 0;">
-      <button type="button" class="diagram-tool-btn" id="goliath-lb-out" aria-label="Zoom out">−</button>
-      <span class="diagram-zoom-label" id="goliath-lb-label">100%</span>
-      <button type="button" class="diagram-tool-btn" id="goliath-lb-in" aria-label="Zoom in">+</button>
-      <button type="button" class="diagram-tool-btn" id="goliath-lb-download">Download SVG</button>
-      <button type="button" class="diagram-tool-btn" id="goliath-lb-close">Close</button>
-    </div>
-  </div>
-  <div class="diagram-lightbox-stage" id="goliath-lightbox-stage"></div>
-</dialog>
-
 <script is:inline type="module">
   /* global window, document, console, Blob, URL */
   const g = window;
