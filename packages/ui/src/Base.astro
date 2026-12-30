@@ -16,6 +16,7 @@ interface Props {
   footerBlurb: string;
   footerLinks: FooterLink[];
   documentTitle?: string;
+  searchIndexUrl?: string;
 }
 
 const {
@@ -28,6 +29,7 @@ const {
   footerBlurb,
   footerLinks,
   documentTitle,
+  searchIndexUrl,
 } = Astro.props;
 
 const fullTitle = documentTitle ?? `${title} — ${siteName}`;
@@ -48,9 +50,30 @@ const canonical = new URL(currentPath, siteUrl);
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical.href} />
     <meta property="og:type" content="website" />
+    <script is:inline>
+      /* global window, document, localStorage */
+      try {
+        const stored = localStorage.getItem("goliath-theme");
+        const theme =
+          stored === "dark" || stored === "light"
+            ? stored
+            : window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches
+              ? "dark"
+              : "light";
+        document.documentElement.dataset.theme = theme;
+      } catch {
+        document.documentElement.dataset.theme = "light";
+      }
+    </script>
   </head>
   <body>
-    <Header siteName={siteName} homeHref="/" nav={nav} currentPath={currentPath} />
+    <Header
+      siteName={siteName}
+      homeHref="/"
+      nav={nav}
+      currentPath={currentPath}
+      searchIndexUrl={searchIndexUrl}
+    />
     <main id="main">
       <slot />
     </main>

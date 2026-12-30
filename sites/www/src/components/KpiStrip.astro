@@ -1,0 +1,21 @@
+---
+import type { KpiItem } from "../lib/facts.ts";
+
+interface Props {
+  items: readonly KpiItem[];
+}
+
+const { items } = Astro.props;
+---
+
+<div class="kpi-strip">
+  {
+    items.map((item) => (
+      <article class="kpi-card">
+        <p class="kpi-label">{item.label}</p>
+        <p class="kpi-value">{item.value}</p>
+        <p class="kpi-detail">{item.detail}</p>
+      </article>
+    ))
+  }
+</div>

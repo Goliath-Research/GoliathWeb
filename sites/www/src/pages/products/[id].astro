@@ -8,6 +8,7 @@ import {
 } from "@goliath/catalog";
 import DiagramGallery from "../../components/DiagramGallery.astro";
 import Markdown from "../../components/Markdown.astro";
+import PageToc from "../../components/PageToc.astro";
 import { valuePropFor } from "../../lib/benefits.ts";
 import { diagramsForProduct } from "../../lib/diagrams.ts";
 import {
@@ -57,6 +58,12 @@ const isPlanned = ["goliathcrop", "goliathfactory", "goliathrealty"].includes(pr
 const liveApp = liveAppFor(product.id);
 const valueProp = valuePropFor(product.id);
 const productDiagrams = diagramsForProduct(product.id);
+const productToc = [
+  ...(valueProp ? [{ id: "product-benefits-heading", label: "Why Use It" }] : []),
+  ...(productDiagrams.length > 0 ? [{ id: "product-diagrams-heading", label: "Diagrams" }] : []),
+  { id: "product-features-heading", label: "Features" },
+  { id: "product-stack-heading", label: "Stack Relationships" },
+];
 ---
 
 <Layout title={product.name} description={productUserSummary(product.id, product.tagline)}>
@@ -165,6 +172,8 @@ const productDiagrams = diagramsForProduct(product.id);
     </div>
   </section>
 
+  <PageToc items={productToc} />
+
   {
     valueProp && (
       <section class="section" aria-labelledby="product-benefits-heading">
@@ -196,7 +205,7 @@ const productDiagrams = diagramsForProduct(product.id);
     docsLabel={workflowDiagrams ? "Browse all 44 workflow diagrams" : `Open ${product.name} docs`}
   />
 
-  <section class="section">
+  <section class="section" id="product-features-heading">
     <div class="wrap">
       <h2>Key features &amp; capabilities</h2>
       <div class="feature-grid">
@@ -212,7 +221,7 @@ const productDiagrams = diagramsForProduct(product.id);
     </div>
   </section>
 
-  <section class="section">
+  <section class="section" id="product-stack-heading">
     <div class="wrap">
       <h2>Architecture &amp; stack relationships</h2>
       <div class="pillar-grid">

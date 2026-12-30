@@ -3,6 +3,7 @@ import { loadProducts, requireProduct } from "@goliath/catalog";
 import { brand } from "@goliath/ui/brand";
 import DiagramGallery from "../../components/DiagramGallery.astro";
 import Markdown from "../../components/Markdown.astro";
+import PageToc from "../../components/PageToc.astro";
 import { valuePropFor } from "../../lib/benefits.ts";
 import { diagramsForProduct } from "../../lib/diagrams.ts";
 import { safeUrl } from "../../lib/markdown.ts";
@@ -27,6 +28,11 @@ const databasePopulationDocs = publishedDocs
   ? `${publishedDocs.replace(/\/$/, "")}/database-population/`
   : undefined;
 const databasePopulationSource = `${platform.links.repository.replace(/\/$/, "")}/blob/${platform.source.ref}/docs/database-population.md`;
+const platformToc = [
+  { id: "platform-benefits-heading", label: "Benefits" },
+  { id: "platform-diagrams-heading", label: "Diagrams" },
+  { id: "platform-manifest-heading", label: "Capabilities" },
+];
 ---
 
 <Layout
@@ -109,6 +115,8 @@ const databasePopulationSource = `${platform.links.repository.replace(/\/$/, "")
       </p>
     </div>
   </section>
+
+  <PageToc items={platformToc} />
 
   {
     valueProp && (

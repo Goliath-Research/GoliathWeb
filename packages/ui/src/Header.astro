@@ -6,9 +6,10 @@ interface Props {
   homeHref: string;
   nav: NavItem[];
   currentPath: string;
+  searchIndexUrl?: string;
 }
 
-const { siteName, homeHref, nav, currentPath } = Astro.props;
+const { siteName, homeHref, nav, currentPath, searchIndexUrl } = Astro.props;
 
 function isExternal(href: string): boolean {
   return href.startsWith("https://") || href.startsWith("http://") || href.startsWith("mailto:");
@@ -47,5 +48,191 @@ function isCurrent(href: string, path: string): boolean {
         }
       </ul>
     </nav>
+    <div class="header-tools">
+      {
+        searchIndexUrl && (
+          <button
+            type="button"
+            class="icon-btn"
+            id="goliath-search-trigger"
+            data-search-index={searchIndexUrl}
+            aria-label="Search site"
+            aria-haspopup="dialog"
+          >
+            <span aria-hidden="true">⌕</span>
+            <span class="icon-btn-label">Search</span>
+            <kbd class="search-kbd">⌘K</kbd>
+          </button>
+        )
+      }
+      <button
+        type="button"
+        class="icon-btn icon-btn-theme"
+        id="goliath-theme-toggle"
+        aria-label="Toggle color theme"
+        title="Toggle light/dark theme"
+      >
+        <span class="theme-icon-light" aria-hidden="true">☾</span>
+        <span class="theme-icon-dark" aria-hidden="true">☀</span>
+      </button>
+    </div>
   </div>
 </header>
+
+{
+  searchIndexUrl && (
+    <dialog id="goliath-search-dialog" class="search-modal" aria-label="Search Goliath Research">
+      <div class="search-modal-head">
+        <label class="skip" for="goliath-search-input">Search pages, products, actions, and diagrams</label>
+        <input
+          id="goliath-search-input"
+          class="search-input"
+          type="search"
+          placeholder="Search pages, products, actions, entities, diagrams…"
+          autocomplete="off"
+        />
+        <button type="button" class="icon-btn" id="goliath-search-close" aria-label="Close search">
+          Esc
+        </button>
+      </div>
+      <ul id="goliath-search-results" class="search-results" role="listbox"></ul>
+      <p id="goliath-search-empty" class="search-empty" hidden>
+        No matching results. Try searching for <code>GoliathAlign</code>, <code>OpenBao</code>, or{" "}
+        <code>sample</code>.
+      </p>
+    </dialog>
+  )
+}
+
+<script is:inline>
+  /* global window, document, localStorage, fetch */
+  (() => {
+    const themeBtn = document.getElementById("goliath-theme-toggle");
+    if (themeBtn && !themeBtn.dataset.bound) {
+      themeBtn.dataset.bound = "1";
+      themeBtn.addEventListener("click", () => {
+        const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+        document.documentElement.dataset.theme = next;
+        try {
+          localStorage.setItem("goliath-theme", next);
+        } catch {
+          // Ignore storage restrictions.
+        }
+      });
+    }
+
+    const trigger = document.getElementById("goliath-search-trigger");
+    const dialog = document.getElementById("goliath-search-dialog");
+    const input = document.getElementById("goliath-search-input");
+    const resultsEl = document.getElementById("goliath-search-results");
+    const emptyEl = document.getElementById("goliath-search-empty");
+    const closeBtn = document.getElementById("goliath-search-close");
+    if (!trigger || !dialog || !input || !resultsEl || !emptyEl || trigger.dataset.bound) return;
+    trigger.dataset.bound = "1";
+
+    let entries = null;
+    let loading = false;
+    let activeIdx = -1;
+
+    const escape = (s) =>
+      String(s ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+
+    const loadIndex = async () => {
+      if (entries || loading) return;
+      loading = true;
+      try {
+        const url = trigger.dataset.searchIndex;
+        const res = await fetch(url);
+        if (res.ok) {
+          entries = await res.json();
+        } else {
+          entries = [];
+        }
+      } catch {
+        entries = [];
+      } finally {
+        loading = false;
+      }
+      render(input.value);
+    };
+
+    const render = (query) => {
+      if (!entries) return;
+      const q = (query || "").trim().toLowerCase();
+      const hits = q
+        ? entries.filter((item) => {
+            const hay = `${item.title} ${item.group} ${item.summary} ${item.id || ""}`.toLowerCase();
+            return q.split(/\s+/).every((term) => hay.includes(term));
+          })
+        : entries.slice(0, 14);
+      const shown = hits.slice(0, 30);
+      activeIdx = shown.length > 0 ? 0 : -1;
+      resultsEl.innerHTML = shown
+        .map(
+          (item, idx) =>
+            `<li><a class="search-item" href="${escape(item.url)}" data-idx="${idx}" data-active="${idx === 0 ? "true" : "false"}">` +
+            `<span class="search-item-title">${escape(item.title)}</span>` +
+            `<span class="search-item-meta">${escape(item.group)}</span>` +
+            `<span class="search-item-summary">${escape(item.summary)}</span>` +
+            `</a></li>`,
+        )
+        .join("");
+      emptyEl.hidden = shown.length > 0;
+    };
+
+    const openModal = () => {
+      if (typeof dialog.showModal === "function" && !dialog.open) {
+        dialog.showModal();
+      }
+      input.focus();
+      input.select();
+      loadIndex();
+    };
+
+    const closeModal = () => {
+      if (dialog.open && typeof dialog.close === "function") {
+        dialog.close();
+      }
+    };
+
+    trigger.addEventListener("click", openModal);
+    if (closeBtn) closeBtn.addEventListener("click", closeModal);
+    dialog.addEventListener("click", (e) => {
+      if (e.target === dialog) closeModal();
+    });
+    input.addEventListener("input", () => render(input.value));
+    input.addEventListener("keydown", (e) => {
+      const links = Array.from(resultsEl.querySelectorAll("a.search-item"));
+      if (e.key === "ArrowDown" && links.length > 0) {
+        e.preventDefault();
+        activeIdx = (activeIdx + 1) % links.length;
+        links.forEach((a, i) => {
+          a.dataset.active = i === activeIdx ? "true" : "false";
+        });
+        links[activeIdx].scrollIntoView({ block: "nearest" });
+      } else if (e.key === "ArrowUp" && links.length > 0) {
+        e.preventDefault();
+        activeIdx = (activeIdx - 1 + links.length) % links.length;
+        links.forEach((a, i) => {
+          a.dataset.active = i === activeIdx ? "true" : "false";
+        });
+        links[activeIdx].scrollIntoView({ block: "nearest" });
+      } else if (e.key === "Enter" && activeIdx >= 0 && links[activeIdx]) {
+        e.preventDefault();
+        links[activeIdx].click();
+      }
+    });
+
+    window.addEventListener("keydown", (e) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
+        e.preventDefault();
+        if (dialog.open) closeModal();
+        else openModal();
+      }
+    });
+  })();
+</script>

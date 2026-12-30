@@ -3,13 +3,17 @@ import { loadProducts, requireProduct, sortByHierarchy } from "@goliath/catalog"
 import {
   DEMO_ORGANIZATION_ROWS,
   listCoreSemanticRequests,
+  listOmicsActions,
+  loadSemanticCatalog,
   omicsVocabularySummary,
   organizationSummary,
   renderOrganizationTable,
 } from "@goliath/semantic";
 import { brand } from "@goliath/ui/brand";
+import CatalogExplorer from "@goliath/ui/CatalogExplorer.astro";
 import DiagramGallery from "../../components/DiagramGallery.astro";
 import Markdown from "../../components/Markdown.astro";
+import PageToc from "../../components/PageToc.astro";
 import { featuredDiagramsById } from "../../lib/diagrams.ts";
 import {
   productDomainLabel,
@@ -30,6 +34,32 @@ const orgSummary = organizationSummary();
 const coreRequests = listCoreSemanticRequests();
 const organizationTableHtml = renderOrganizationTable(DEMO_ORGANIZATION_ROWS);
 const omicsSummary = omicsVocabularySummary();
+const semanticCatalog = loadSemanticCatalog();
+const allOmicsActions = listOmicsActions();
+const explorerItems = [
+  ...Object.entries(semanticCatalog.entities).map(([code, entity]) => ({
+    id: code,
+    name: entity.display_name,
+    group: `entity:${entity.namespace}`,
+    summary: entity.description,
+    meta: `Relation: ${entity.storage_relation} · ${entity.attributes.length} attrs`,
+  })),
+  ...allOmicsActions.map((action) => ({
+    id: action.capability,
+    name: action.display_name,
+    group: `action:${action.capability.split(".")[0] ?? "omics"}`,
+    summary: action.description,
+    meta: action.required_permission ? `Permission: ${action.required_permission}` : undefined,
+  })),
+];
+const techToc = [
+  { id: "capabilities-heading", label: "Capabilities" },
+  { id: "usecase-heading", label: "Use Case" },
+  { id: "tech-diagrams-heading", label: "Diagrams" },
+  { id: "demo-heading", label: "Catalog Demo" },
+  { id: "explorer-heading", label: "Explorer" },
+  { id: "status-heading", label: "Status Matrix" },
+];
 const techDiagrams = featuredDiagramsById([
   "app-platform-inheritance",
   "app-request-execution",
@@ -69,6 +99,8 @@ const techDiagrams = featuredDiagramsById([
       </div>
     </div>
   </section>
+
+  <PageToc items={techToc} />
 
   <section class="section" aria-labelledby="capabilities-heading">
     <div class="wrap">
@@ -182,7 +214,7 @@ const techDiagrams = featuredDiagramsById([
             <strong>{orgSummary.attributeCount}</strong> · Registered requests:{" "}
             <strong>{orgSummary.requestCount}</strong> (<code>{coreRequests.join(", ")}</code>)
           </p>
-          <div set:html={organizationTableHtml} />
+          <div class="table-scroll" set:html={organizationTableHtml} />
           <p class="note">
             Rendered at build time from typed demo rows via <code>@goliath/semantic</code>. See{" "}
             <a href={brand.hosts.app}>app.goliathresearch.com</a> for the full schema breakdown.
@@ -219,6 +251,23 @@ const techDiagrams = featuredDiagramsById([
     </div>
   </section>
 
+  <section class="section" id="explorer-heading" aria-labelledby="explorer-title">
+    <div class="wrap">
+      <h2 id="explorer-title">Interactive Catalog Explorer ({explorerItems.length} entries)</h2>
+      <p class="prose">
+        Filter all <strong>{Object.keys(semanticCatalog.entities).length}</strong> GoliathApp semantic entities
+        and <strong>{allOmicsActions.length}</strong> GoliathOmics <code>omics</code>-namespace actions
+        directly from the refreshed build-time catalogs.
+      </p>
+      <CatalogExplorer
+        id="tech-catalog-explorer"
+        title="Semantic entities and actions"
+        searchPlaceholder="Search entities, action codes, permissions, or descriptions…"
+        items={explorerItems}
+      />
+    </div>
+  </section>
+
   <section class="section" aria-labelledby="status-heading">
     <div class="wrap">
       <h2 id="status-heading">Development status across the stack</h2>
@@ -227,36 +276,38 @@ const techDiagrams = featuredDiagramsById([
         distinguish active open-source utilities and core platform components from planned domain applications
         seeking pilot partners:
       </p>
-      <table class="semantic-table">
-        <thead>
-          <tr>
-            <th>Product</th>
-            <th>Domain</th>
-            <th>Availability &amp; Status</th>
-            <th>What It Does</th>
-          </tr>
-        </thead>
-        <tbody>
-          {
-            products.map((product) => (
-              <tr>
-                <td>
-                  <strong>
-                    <a href={`/products/${product.id}/`}>{product.name}</a>
-                  </strong>
-                </td>
-                <td>{productDomainLabel(product.id, product.category)}</td>
-                <td>
-                  <span class:list={["chip", statusClass(product.status, product.id)]}>
-                    {statusLabel(product.status, product.id)}
-                  </span>
-                </td>
-                <td>{productUserSummary(product.id, product.tagline)}</td>
-              </tr>
-            ))
-          }
-        </tbody>
-      </table>
+      <div class="table-scroll">
+        <table class="semantic-table">
+          <thead>
+            <tr>
+              <th>Product</th>
+              <th>Domain</th>
+              <th>Availability &amp; Status</th>
+              <th>What It Does</th>
+            </tr>
+          </thead>
+          <tbody>
+            {
+              products.map((product) => (
+                <tr>
+                  <td>
+                    <strong>
+                      <a href={`/products/${product.id}/`}>{product.name}</a>
+                    </strong>
+                  </td>
+                  <td>{productDomainLabel(product.id, product.category)}</td>
+                  <td>
+                    <span class:list={["chip", statusClass(product.status, product.id)]}>
+                      {statusLabel(product.status, product.id)}
+                    </span>
+                  </td>
+                  <td>{productUserSummary(product.id, product.tagline)}</td>
+                </tr>
+              ))
+            }
+          </tbody>
+        </table>
+      </div>
     </div>
   </section>
 

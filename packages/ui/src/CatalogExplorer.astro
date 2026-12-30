@@ -1,0 +1,117 @@
+---
+export interface ExplorerItem {
+  id: string;
+  name: string;
+  group: string;
+  summary: string;
+  meta?: string;
+}
+
+interface Props {
+  id: string;
+  title?: string;
+  searchPlaceholder?: string;
+  items: readonly ExplorerItem[];
+}
+
+const {
+  id,
+  title = "Interactive Catalog Explorer",
+  searchPlaceholder = "Filter by name, code, or description…",
+  items,
+} = Astro.props;
+
+const groups = Array.from(new Set(items.map((item) => item.group))).sort((a, b) => a.localeCompare(b));
+---
+
+<div class="explorer" data-explorer-root={id}>
+  <div class="explorer-controls">
+    <div class="explorer-search-row">
+      <label class="skip" for={`${id}-search`}>{title}</label>
+      <input
+        id={`${id}-search`}
+        class="explorer-search"
+        type="search"
+        placeholder={searchPlaceholder}
+        data-explorer-input
+      />
+      <span class="explorer-count" data-explorer-count aria-live="polite">
+        Showing {items.length} of {items.length}
+      </span>
+    </div>
+    <div class="explorer-pills" role="group" aria-label={`Filter ${title}`}>
+      <button type="button" class="explorer-pill" data-group="all" aria-pressed="true">
+        All ({items.length})
+      </button>
+      {
+        groups.map((group) => {
+          const count = items.filter((item) => item.group === group).length;
+          return (
+            <button type="button" class="explorer-pill" data-group={group} aria-pressed="false">
+              {group} ({count})
+            </button>
+          );
+        })
+      }
+    </div>
+  </div>
+
+  <div class="explorer-grid" data-explorer-grid>
+    {
+      items.map((item) => (
+        <article
+          class="explorer-card"
+          data-explorer-item
+          data-group={item.group}
+          data-search={`${item.id} ${item.name} ${item.group} ${item.summary} ${item.meta ?? ""}`.toLowerCase()}
+        >
+          <div class="explorer-card-head">
+            <span class="chip">{item.group}</span>
+            <code class="explorer-card-id">{item.id}</code>
+          </div>
+          <h4>{item.name}</h4>
+          <p>{item.summary}</p>
+          {item.meta && <p class="explorer-card-meta">{item.meta}</p>}
+        </article>
+      ))
+    }
+  </div>
+</div>
+
+<script is:inline>
+  /* global document */
+  document.querySelectorAll("[data-explorer-root]").forEach((root) => {
+    if (root.dataset.bound) return;
+    root.dataset.bound = "1";
+    const input = root.querySelector("[data-explorer-input]");
+    const countEl = root.querySelector("[data-explorer-count]");
+    const pills = Array.from(root.querySelectorAll(".explorer-pill"));
+    const cards = Array.from(root.querySelectorAll("[data-explorer-item]"));
+    if (!input || !countEl) return;
+
+    let activeGroup = "all";
+    const total = cards.length;
+
+    const apply = () => {
+      const q = (input.value || "").trim().toLowerCase();
+      let shown = 0;
+      cards.forEach((card) => {
+        const matchGroup = activeGroup === "all" || card.dataset.group === activeGroup;
+        const matchQuery = !q || q.split(/\s+/).every((t) => (card.dataset.search || "").includes(t));
+        const visible = matchGroup && matchQuery;
+        card.hidden = !visible;
+        if (visible) shown += 1;
+      });
+      countEl.textContent = `Showing ${shown} of ${total}`;
+    };
+
+    input.addEventListener("input", apply);
+    pills.forEach((pill) => {
+      pill.addEventListener("click", () => {
+        activeGroup = pill.dataset.group || "all";
+        pills.forEach((p) => p.setAttribute("aria-pressed", p === pill ? "true" : "false"));
+        apply();
+      });
+    });
+  });
+</script>

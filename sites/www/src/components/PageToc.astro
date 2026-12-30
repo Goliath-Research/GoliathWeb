@@ -1,0 +1,61 @@
+---
+export interface TocItem {
+  id: string;
+  label: string;
+}
+
+interface Props {
+  items: readonly TocItem[];
+}
+
+const { items } = Astro.props;
+---
+
+{
+  items.length > 0 && (
+    <nav class="toc-bar" aria-label="On this page" data-page-toc>
+      <div class="wrap">
+        <ul class="toc-list">
+          {items.map((item) => (
+            <li>
+              <a class="toc-link" href={`#${item.id}`} data-toc-link={item.id}>
+                {item.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </nav>
+  )
+}
+
+<script is:inline>
+  /* global document, IntersectionObserver */
+  const toc = document.querySelector("[data-page-toc]");
+  if (toc && !toc.dataset.bound && "IntersectionObserver" in window) {
+    toc.dataset.bound = "1";
+    const links = Array.from(toc.querySelectorAll("[data-toc-link]"));
+    const byId = new Map(links.map((a) => [a.dataset.tocLink, a]));
+    const setActive = (id) => {
+      links.forEach((a) => {
+        a.dataset.active = a.dataset.tocLink === id ? "true" : "false";
+      });
+    };
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries.filter((e) => e.isIntersecting);
+        if (visible.length > 0) {
+          const top = visible.sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top)[0];
+          const targetId = top.target.id || top.target.getAttribute("aria-labelledby");
+          if (targetId && byId.has(targetId)) setActive(targetId);
+        }
+      },
+      { rootMargin: "-25% 0px -60% 0px", threshold: [0, 0.25] },
+    );
+    links.forEach((a) => {
+      const id = a.dataset.tocLink;
+      const el = id ? document.getElementById(id) : null;
+      if (el) observer.observe(el);
+    });
+  }
+</script>

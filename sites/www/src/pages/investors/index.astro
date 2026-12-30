@@ -1,8 +1,20 @@
 ---
 import { brand } from "@goliath/ui/brand";
+import KpiStrip from "../../components/KpiStrip.astro";
 import MermaidDiagram from "../../components/MermaidDiagram.astro";
+import PageToc from "../../components/PageToc.astro";
 import type { AppDiagram } from "../../lib/diagrams.ts";
+import { A100_BENCHMARK_COMMIT, A100_PARITY_ROWS, INVESTOR_KPIS } from "../../lib/facts.ts";
 import Layout from "../../layouts/Layout.astro";
+
+const investorToc = [
+  { id: "catalyst-heading", label: "Problem" },
+  { id: "arch-heading", label: "Architecture" },
+  { id: "bench-heading", label: "Benchmarks" },
+  { id: "landscape-heading", label: "Landscape" },
+  { id: "sec-heading", label: "Security" },
+  { id: "ask-heading", label: "Pre-Seed Ask" },
+];
 
 const workspaceDiagram: AppDiagram = {
   id: "investor-workspace-arch",
@@ -115,6 +127,8 @@ const securityDiagram: AppDiagram = {
     </div>
   </section>
 
+  <PageToc items={investorToc} />
+
   <section class="section" aria-labelledby="catalyst-heading">
     <div class="wrap">
       <h2 id="catalyst-heading">1. Problem &amp; Market Catalyst</h2>
@@ -173,6 +187,7 @@ const securityDiagram: AppDiagram = {
   <section class="section" aria-labelledby="bench-heading">
     <div class="wrap">
       <h2 id="bench-heading">3. Verified Compute &amp; Multi-Accelerator Wedge</h2>
+      <KpiStrip items={INVESTOR_KPIS} />
       <div class="benefit-grid">
         <article class="benefit-card">
           <span class="chip">GRCh38 · 200k Reads</span>
@@ -207,34 +222,40 @@ const securityDiagram: AppDiagram = {
           </p>
         </article>
       </div>
-      <p class="prose" style="margin-top: 1rem;">
-        <strong>NVIDIA A100 &amp; multi-platform parity results (29 Dec 2026, <code>dd9e7aa</code>):</strong>{" "}
-        Validated on CPU (<code>x86_64</code>/<code>arm64</code>), NVIDIA CUDA (<code>goliath-a100</code>,
-        A100-SXM4-80GB, <code>nvidia-sm_80</code>, zero host compile, <code>bgzf=libdeflate</code>), and AMD
-        ROCm/HIP (<code>gfx1150</code>). On simulated GRCh38 WGBS (<code>100k</code> pairs,{" "}
-        <code>-library_protocol wgbs</code>), <strong>GoliathAlign <code>dd9e7aa</code></strong> finished in{" "}
-        <strong><code>15.5 s</code> vs. Clara <code>4.7.0-1</code> <code>158.8 s</code></strong> (
-        <code>map 3.28 s</code>, <code>bgzf 0.065 s</code>), reaching{" "}
-        <strong><code>goliath-extractor</code> CpG β RMSE <code>0.0782</code></strong> (
-        <code>r=0.9763</code>, <code>ρ=0.9775</code>, bias <code>+0.00034</code>, <code>n=9,118</code> —
-        matching Clara <code>0.0773</code>), <strong><code>MAPQ 60</code> error <code>0.267%</code></strong>{" "}
-        (6.1× cleaner than Clara <code>1.629%</code>), indel op recovery <strong><code>92.65%</code></strong>{" "}
-        (Clara <code>93.47%</code>), adapter clipping <strong><code>91.17%</code></strong> (Clara{" "}
-        <code>75.39%</code>), <code>≤5 bp</code> recall/precision <strong><code>93.14% / 98.00%</code></strong>{" "}
-        (Clara <code>92.00% / 96.80%</code>), Dup F1 <strong><code>0.7021</code></strong> (Clara{" "}
-        <code>0.6967</code>), cross-chr mates <strong><code>20 / 13</code></strong>, and{" "}
-        <strong><code>100.00%</code> exact unconverted <code>NM</code></strong> (<code>0</code> GATK STRICT
-        errors; Clara fails all 3 datasets with <code>3.46M</code>, <code>190k</code>, and <code>4.01M</code>{" "}
-        <code>INVALID_TAG_NM</code> errors). Real WGBS <code>SRR28293403</code> (<code>4M</code> reads):{" "}
-        <strong><code>93.4 s</code></strong> (down from <code>150.7 s</code>), <code>98.20%</code> mapped,{" "}
-        <code>95.30%</code> properly paired, cross-chr <code>90,760 / 41,016</code>. Full <code>53.3M</code>{" "}
-        <code>parabricks_sample</code> (non-WGBS): <code>map_wall_s=346.0 s</code>,{" "}
-        <code>sort_markdup_s=9.94 s</code>, <code>gather_bgzf_s=20.69 s</code> (<code>516.6 s</code> wrapper
-        incl. <code>~170.6 s</code> post-BAM <code>samtools stats</code> vs. Clara <code>152–255 s</code>),{" "}
-        <code>99.51%</code> mapped, <code>98.88%</code> proper pair, cross-chr{" "}
-        <strong><code>78,698 / 55,364</code></strong> (down <code>39.7%</code> from <code>f9c7c46</code>&apos;s{" "}
-        <code>130,410</code>; Clara <code>27,338 / 19,404</code>).
+      <h3 style="margin-top: 1.75rem;">
+        NVIDIA A100-SXM4-80GB Parity Summary (29 Dec 2026, <code>{A100_BENCHMARK_COMMIT}</code>)
+      </h3>
+      <p class="prose">
+        Validated on CPU (<code>x86_64</code>/<code>arm64</code>), NVIDIA CUDA (<code>nvidia-sm_80</code>,
+        zero host compile, <code>bgzf=libdeflate</code>), and AMD ROCm/HIP (<code>gfx1150</code>) inside the
+        unified <code>ubuntu:26.04</code> <code>goliath-worker</code> image.
       </p>
+      <div class="table-scroll">
+        <table class="semantic-table">
+          <thead>
+            <tr>
+              <th>Dataset</th>
+              <th>Metric</th>
+              <th>GoliathAlign (<code>{A100_BENCHMARK_COMMIT}</code>)</th>
+              <th>Clara Parabricks</th>
+              <th>Note</th>
+            </tr>
+          </thead>
+          <tbody>
+            {
+              A100_PARITY_ROWS.map((row) => (
+                <tr>
+                  <td>{row.dataset}</td>
+                  <td>{row.metric}</td>
+                  <td><strong>{row.goliathAlign}</strong></td>
+                  <td>{row.clara}</td>
+                  <td>{row.delta ? <span class="delta-win">{row.delta}</span> : "—"}</td>
+                </tr>
+              ))
+            }
+          </tbody>
+        </table>
+      </div>
       <p class="prose" style="margin-top: 0.75rem;">
         <strong>Honest SamplePrep parity trade-offs:</strong> <code>GoliathAlign</code> (
         <code>engine=&quot;mojo&quot;</code>) is now the default linear aligner in <code>GoliathOmics</code>{" "}
@@ -260,63 +281,65 @@ const securityDiagram: AppDiagram = {
         <strong>vertical integration</strong> into regulated <code>GoliathApp</code> and{" "}
         <code>GoliathOmics</code> workflows under MIT licensing.
       </p>
-      <table class="semantic-table">
-        <thead>
-          <tr>
-            <th>Category</th>
-            <th>Examples</th>
-            <th>What They Provide</th>
-            <th>Gap vs. GoliathAlign + GoliathOmics</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td><strong>Mojo alignment kernels &amp; libraries</strong></td>
-            <td>
-              <code>karan</code>, <code>ish</code> (Bio-Rad, <em>Bioinformatics Advances</em>),{" "}
-              <code>AffineGaps</code> (unum-science), <code>sporos</code>, <code>BlazeSeq</code>
-            </td>
-            <td>
-              Pairwise DP / affine gaps / A*PA2, score-threshold CLI filtering, minimizer/seed indexes, and
-              GPU FASTQ parsing.
-            </td>
-            <td>
-              No reference-genome read-mapping pipeline, no FM-index bisulfite mapping, no duplicate-marked
-              BAM output, no pangenome graph or long-read methylome path, and no NVIDIA + AMD validated
-              pipeline.
-            </td>
-          </tr>
-          <tr>
-            <td><strong>Proprietary GPU aligners</strong></td>
-            <td>NVIDIA Clara Parabricks (<code>fq2bam_meth</code>)</td>
-            <td>Production NVIDIA-only WGBS read-mapping pipeline.</td>
-            <td>
-              Locked to NVIDIA CUDA GPUs and Parabricks EULA; failed <code>GATK 4.6.1.0</code>{" "}
-              <code>ValidateSamFile STRICT</code> on <code>INVALID_TAG_NM</code> across all 3 A100 benchmarks
-              (<code>f9c7c46</code> comparison); standalone CLI without regulated workflow governance.
-            </td>
-          </tr>
-          <tr>
-            <td><strong>GoliathAlign + GoliathOmics</strong></td>
-            <td>
-              <code>MojoFq2bamMeth</code>, <code>MojoGiraffe</code>, <code>MojoLongReadAlign</code>,{" "}
-              <code>MojoMotifProfile</code>
-            </td>
-            <td>
-              MIT-licensed end-to-end Mojo 1.4 / MAX 27.1 aligner integrated with regulated{" "}
-              <code>GoliathOmics</code> / <code>GoliathApp</code> workflows.
-            </td>
-            <td>
-              Full FM-index bisulfite mapping, WGBS-gated rescue, GPU sort + duplicate marking, pure-Mojo
-              parallel <code>libdeflate</code> BGZF + GIL-free k-way merge (<code>0</code>{" "}
-              <code>GATK STRICT</code> errors across A100 <code>4.6.1.0</code> and AMD <code>gfx1150</code>{" "}
-              <code>4.7.0.0</code>), default linear aligner in <code>GoliathOmics</code>, and prebuilt AOT
-              multi-arch container validated across CPU, NVIDIA <code>sm_80</code>, and AMD{" "}
-              <code>gfx1150</code>.
-            </td>
-          </tr>
-        </tbody>
-      </table>
+      <div class="table-scroll">
+        <table class="semantic-table">
+          <thead>
+            <tr>
+              <th>Category</th>
+              <th>Examples</th>
+              <th>What They Provide</th>
+              <th>Gap vs. GoliathAlign + GoliathOmics</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Mojo alignment kernels &amp; libraries</strong></td>
+              <td>
+                <code>karan</code>, <code>ish</code> (Bio-Rad, <em>Bioinformatics Advances</em>),{" "}
+                <code>AffineGaps</code> (unum-science), <code>sporos</code>, <code>BlazeSeq</code>
+              </td>
+              <td>
+                Pairwise DP / affine gaps / A*PA2, score-threshold CLI filtering, minimizer/seed indexes, and
+                GPU FASTQ parsing.
+              </td>
+              <td>
+                No reference-genome read-mapping pipeline, no FM-index bisulfite mapping, no duplicate-marked
+                BAM output, no pangenome graph or long-read methylome path, and no NVIDIA + AMD validated
+                pipeline.
+              </td>
+            </tr>
+            <tr>
+              <td><strong>Proprietary GPU aligners</strong></td>
+              <td>NVIDIA Clara Parabricks (<code>fq2bam_meth</code>)</td>
+              <td>Production NVIDIA-only WGBS read-mapping pipeline.</td>
+              <td>
+                Locked to NVIDIA CUDA GPUs and Parabricks EULA; failed <code>GATK 4.6.1.0</code>{" "}
+                <code>ValidateSamFile STRICT</code> on <code>INVALID_TAG_NM</code> across all 3 A100 benchmarks
+                (<code>f9c7c46</code> comparison); standalone CLI without regulated workflow governance.
+              </td>
+            </tr>
+            <tr>
+              <td><strong>GoliathAlign + GoliathOmics</strong></td>
+              <td>
+                <code>MojoFq2bamMeth</code>, <code>MojoGiraffe</code>, <code>MojoLongReadAlign</code>,{" "}
+                <code>MojoMotifProfile</code>
+              </td>
+              <td>
+                MIT-licensed end-to-end Mojo 1.4 / MAX 27.1 aligner integrated with regulated{" "}
+                <code>GoliathOmics</code> / <code>GoliathApp</code> workflows.
+              </td>
+              <td>
+                Full FM-index bisulfite mapping, WGBS-gated rescue, GPU sort + duplicate marking, pure-Mojo
+                parallel <code>libdeflate</code> BGZF + GIL-free k-way merge (<code>0</code>{" "}
+                <code>GATK STRICT</code> errors across A100 <code>4.6.1.0</code> and AMD <code>gfx1150</code>{" "}
+                <code>4.7.0.0</code>), default linear aligner in <code>GoliathOmics</code>, and prebuilt AOT
+                multi-arch container validated across CPU, NVIDIA <code>sm_80</code>, and AMD{" "}
+                <code>gfx1150</code>.
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
     </div>
   </section>
 
@@ -351,7 +374,7 @@ const securityDiagram: AppDiagram = {
 
   <section class="section">
     <div class="wrap">
-      <div class="band">
+      <div class="band" id="ask-heading">
         <h2>Pre-Seed Ask · 18-Month Runway</h2>
         <p>
           Two paying genomics pilots · HIPAA-aligned SaaS production rollout · close remaining full-WGS

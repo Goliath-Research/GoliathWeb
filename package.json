@@ -19,6 +19,7 @@
     "fetch:semantic-catalogs": "npm run fetch:catalogs --workspace @goliath/semantic",
     "generate:semantic-types": "npm run generate:types --workspace @goliath/semantic",
     "check:semantic-types": "npm run check:semantic-types --workspace @goliath/semantic",
+    "check:drift": "tsx scripts/check-drift.ts",
     "dev:www": "npm run dev --workspace @goliath/www",
     "dev:app": "npm run dev --workspace @goliath/app",
     "dev:omics": "npm run dev --workspace @goliath/omics",

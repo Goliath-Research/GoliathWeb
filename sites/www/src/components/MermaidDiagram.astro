@@ -11,7 +11,7 @@ const { diagram, compact = false } = Astro.props;
 const href = safeUrl(diagram.sourceUrl);
 ---
 
-<figure class:list={["diagram-card", { "diagram-card-compact": compact }]}>
+<figure class:list={["diagram-card", { "diagram-card-compact": compact }]} data-diagram-card>
   <figcaption class="diagram-header">
     <div class="diagram-title-row">
       <span class="chip">{diagram.group}</span>
@@ -23,16 +23,45 @@ const href = safeUrl(diagram.sourceUrl);
         )
       }
     </div>
-    <h3 class="diagram-title">{diagram.title}</h3>
+    <h3 class="diagram-title" data-diagram-title>{diagram.title}</h3>
     <p class="diagram-benefit">{diagram.benefit}</p>
   </figcaption>
-  <div class="diagram-stage" role="region" aria-label={`Diagram: ${diagram.title}`}>
-    <pre class="mermaid">{diagram.mermaid}</pre>
+  <div class="diagram-toolbar" role="toolbar" aria-label={`Controls for ${diagram.title}`}>
+    <button type="button" class="diagram-tool-btn" data-zoom-out aria-label="Zoom out">−</button>
+    <span class="diagram-zoom-label" data-zoom-label>100%</span>
+    <button type="button" class="diagram-tool-btn" data-zoom-in aria-label="Zoom in">+</button>
+    <button type="button" class="diagram-tool-btn" data-zoom-reset aria-label="Reset zoom">Reset</button>
+    <button type="button" class="diagram-tool-btn" data-diagram-expand aria-label="Open fullscreen diagram">
+      Fullscreen ⤢
+    </button>
+    <button type="button" class="diagram-tool-btn" data-diagram-source aria-expanded="false">
+      Source
+    </button>
   </div>
+  <div class="diagram-stage" role="region" aria-label={`Diagram: ${diagram.title}`}>
+    <div class="diagram-zoom-wrap" data-zoom-wrap>
+      <pre class="mermaid">{diagram.mermaid}</pre>
+    </div>
+  </div>
+  <pre class="diagram-source-pre" data-source-panel hidden><code>{diagram.mermaid}</code></pre>
 </figure>
 
+<dialog id="goliath-diagram-lightbox" class="diagram-lightbox" aria-label="Fullscreen diagram viewer">
+  <div class="diagram-lightbox-head">
+    <h3 class="diagram-lightbox-title" id="goliath-lightbox-title">Diagram</h3>
+    <div class="diagram-toolbar" style="margin: 0;">
+      <button type="button" class="diagram-tool-btn" id="goliath-lb-out" aria-label="Zoom out">−</button>
+      <span class="diagram-zoom-label" id="goliath-lb-label">100%</span>
+      <button type="button" class="diagram-tool-btn" id="goliath-lb-in" aria-label="Zoom in">+</button>
+      <button type="button" class="diagram-tool-btn" id="goliath-lb-download">Download SVG</button>
+      <button type="button" class="diagram-tool-btn" id="goliath-lb-close">Close</button>
+    </div>
+  </div>
+  <div class="diagram-lightbox-stage" id="goliath-lightbox-stage"></div>
+</dialog>
+
 <script is:inline type="module">
-  /* global window, document, console */
+  /* global window, document, console, Blob, URL */
   const g = window;
   if (!g.__goliathMermaidReady) {
     g.__goliathMermaidReady = (async () => {
@@ -91,5 +120,101 @@ const href = safeUrl(diagram.sourceUrl);
         console.warn("Mermaid rendering unavailable; showing diagram source.", err);
       }
     })();
+  }
+
+  if (!g.__goliathDiagramControlsReady) {
+    g.__goliathDiagramControlsReady = true;
+    const clamp = (n) => Math.max(0.5, Math.min(2.6, Math.round(n * 10) / 10));
+    const lightbox = document.getElementById("goliath-diagram-lightbox");
+    const lbTitle = document.getElementById("goliath-lightbox-title");
+    const lbStage = document.getElementById("goliath-lightbox-stage");
+    const lbLabel = document.getElementById("goliath-lb-label");
+    let lbZoom = 1.2;
+    let activeTitle = "diagram";
+
+    const applyLbZoom = () => {
+      if (!lbStage || !lbLabel) return;
+      const svg = lbStage.querySelector("svg");
+      if (svg) svg.style.transform = `scale(${lbZoom})`;
+      lbLabel.textContent = `${Math.round(lbZoom * 100)}%`;
+    };
+
+    if (lightbox) {
+      document.getElementById("goliath-lb-out")?.addEventListener("click", () => {
+        lbZoom = clamp(lbZoom - 0.2);
+        applyLbZoom();
+      });
+      document.getElementById("goliath-lb-in")?.addEventListener("click", () => {
+        lbZoom = clamp(lbZoom + 0.2);
+        applyLbZoom();
+      });
+      document.getElementById("goliath-lb-close")?.addEventListener("click", () => {
+        lightbox.close();
+      });
+      document.getElementById("goliath-lb-download")?.addEventListener("click", () => {
+        const svg = lbStage?.querySelector("svg");
+        if (!svg) return;
+        const blob = new Blob([svg.outerHTML], { type: "image/svg+xml;charset=utf-8" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = `${activeTitle.toLowerCase().replace(/[^a-z0-9]+/g, "-") || "diagram"}.svg`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+      });
+      lightbox.addEventListener("click", (e) => {
+        if (e.target === lightbox) lightbox.close();
+      });
+    }
+
+    document.querySelectorAll("[data-diagram-card]").forEach((card) => {
+      const wrap = card.querySelector("[data-zoom-wrap]");
+      const label = card.querySelector("[data-zoom-label]");
+      const sourceBtn = card.querySelector("[data-diagram-source]");
+      const sourcePanel = card.querySelector("[data-source-panel]");
+      let scale = 1;
+
+      const applyScale = () => {
+        if (wrap) wrap.style.transform = `scale(${scale})`;
+        if (label) label.textContent = `${Math.round(scale * 100)}%`;
+      };
+
+      card.querySelector("[data-zoom-out]")?.addEventListener("click", () => {
+        scale = clamp(scale - 0.2);
+        applyScale();
+      });
+      card.querySelector("[data-zoom-in]")?.addEventListener("click", () => {
+        scale = clamp(scale + 0.2);
+        applyScale();
+      });
+      card.querySelector("[data-zoom-reset]")?.addEventListener("click", () => {
+        scale = 1;
+        applyScale();
+      });
+      sourceBtn?.addEventListener("click", () => {
+        if (!sourcePanel) return;
+        const nextHidden = !sourcePanel.hidden;
+        sourcePanel.hidden = nextHidden;
+        sourceBtn.setAttribute("aria-expanded", nextHidden ? "false" : "true");
+      });
+      card.querySelector("[data-diagram-expand]")?.addEventListener("click", () => {
+        if (!lightbox || !lbStage || !lbTitle) return;
+        const svg = card.querySelector("svg");
+        activeTitle = card.querySelector("[data-diagram-title]")?.textContent?.trim() || "Diagram";
+        lbTitle.textContent = activeTitle;
+        lbStage.innerHTML = "";
+        if (svg) {
+          lbStage.appendChild(svg.cloneNode(true));
+        } else {
+          const pre = card.querySelector("pre.mermaid");
+          if (pre) lbStage.appendChild(pre.cloneNode(true));
+        }
+        lbZoom = 1.2;
+        applyLbZoom();
+        if (typeof lightbox.showModal === "function") lightbox.showModal();
+      });
+    });
   }
 </script>

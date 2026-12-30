@@ -2,15 +2,25 @@
 import {
   DEMO_ORGANIZATION_ROWS,
   listCoreSemanticRequests,
+  loadSemanticCatalog,
   organizationSummary,
   renderOrganizationTable,
 } from "@goliath/semantic";
 import { brand } from "@goliath/ui/brand";
+import CatalogExplorer from "@goliath/ui/CatalogExplorer.astro";
 import Layout from "../layouts/Layout.astro";
 
 const orgSummary = organizationSummary();
 const coreRequests = listCoreSemanticRequests();
 const organizationTableHtml = renderOrganizationTable(DEMO_ORGANIZATION_ROWS);
+const semanticCatalog = loadSemanticCatalog();
+const entityItems = Object.entries(semanticCatalog.entities).map(([code, entity]) => ({
+  id: code,
+  name: entity.display_name,
+  group: entity.namespace,
+  summary: entity.description,
+  meta: `Relation: ${entity.storage_relation} · ${entity.attributes.length} attributes`,
+}));
 ---
 
 <Layout
@@ -64,13 +74,20 @@ const organizationTableHtml = renderOrganizationTable(DEMO_ORGANIZATION_ROWS);
         The table below is rendered from typed demo data using <code>@goliath/semantic</code> helpers, not a live
         portal query.
       </p>
-      <div set:html={organizationTableHtml} />
-      <h3>Registered core requests</h3>
+      <div class="table-scroll" set:html={organizationTableHtml} />
+      <h3>Registered core requests ({coreRequests.length})</h3>
       <ul class="semantic-code-list">
         {coreRequests.map((code) => (
           <li><code>{code}</code></li>
         ))}
       </ul>
+      <h3 style="margin-top: 2rem;">All published semantic entities ({entityItems.length})</h3>
+      <CatalogExplorer
+        id="app-entity-explorer"
+        title="Semantic entities"
+        searchPlaceholder="Search entities by name, code, or relation…"
+        items={entityItems}
+      />
     </div>
   </section>
 </Layout>

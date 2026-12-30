@@ -3,6 +3,7 @@ import { loadProducts, requireProduct } from "@goliath/catalog";
 import { brand } from "@goliath/ui/brand";
 import DiagramGallery from "../../components/DiagramGallery.astro";
 import Markdown from "../../components/Markdown.astro";
+import PageToc from "../../components/PageToc.astro";
 import { valuePropFor } from "../../lib/benefits.ts";
 import { diagramsForProduct } from "../../lib/diagrams.ts";
 import { safeUrl } from "../../lib/markdown.ts";
@@ -21,6 +22,12 @@ const databasePopulationDocs = publishedDocs
 const databasePopulationSource = `${omics.links.repository.replace(/\/$/, "")}/blob/${omics.source.ref}/docs/architecture/database-population.md`;
 const valueProp = valuePropFor("goliathomics");
 const omicsDiagrams = diagramsForProduct("goliathomics");
+const omicsToc = [
+  { id: "omics-benefits-heading", label: "Advantages" },
+  { id: "omics-audiences-heading", label: "Audiences" },
+  { id: "omics-diagrams-heading", label: "Diagrams" },
+  { id: "omics-stack-heading", label: "Stack Fit" },
+];
 ---
 
 <Layout
@@ -81,6 +88,8 @@ const omicsDiagrams = diagramsForProduct("goliathomics");
       </div>
     </div>
   </section>
+
+  <PageToc items={omicsToc} />
 
   {
     valueProp && (

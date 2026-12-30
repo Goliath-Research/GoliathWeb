@@ -8,6 +8,7 @@
     "./Base.astro": "./src/Base.astro",
     "./Header.astro": "./src/Header.astro",
     "./Footer.astro": "./src/Footer.astro",
+    "./CatalogExplorer.astro": "./src/CatalogExplorer.astro",
     "./brand": "./src/brand.ts",
     "./types": "./src/types.ts"
   },

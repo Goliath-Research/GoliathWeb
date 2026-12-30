@@ -1,15 +1,23 @@
 ---
 import {
-  listOmicsActions,
+  loadGoliathOmicsActionsCatalog,
   omicsVocabularySummary,
-  renderOmicsActionList,
 } from "@goliath/semantic";
 import { brand } from "@goliath/ui/brand";
+import CatalogExplorer from "@goliath/ui/CatalogExplorer.astro";
 import Layout from "../layouts/Layout.astro";
 
 const summary = omicsVocabularySummary();
-const omicsActions = listOmicsActions();
-const actionListHtml = renderOmicsActionList(omicsActions.slice(0, 12));
+const catalog = loadGoliathOmicsActionsCatalog();
+const actionItems = Object.values(catalog.actions)
+  .map((action) => ({
+    id: action.capability,
+    name: action.display_name,
+    group: action.capability.split(".")[0] ?? action.namespace,
+    summary: action.description,
+    meta: `${action.namespace}${action.required_permission ? ` · Permission: ${action.required_permission}` : ""}`,
+  }))
+  .sort((a, b) => a.name.localeCompare(b.name));
 ---
 
 <Layout
@@ -51,10 +59,14 @@ const actionListHtml = renderOmicsActionList(omicsActions.slice(0, 12));
         </div>
       </dl>
       <p class="semantic-note">
-        Showing the first twelve omics-namespace actions sorted by display name. Full lists stay in the cached
-        catalog for offline builds.
+        Browse and filter all {actionItems.length} actions from the cached catalog by prefix or keyword.
       </p>
-      <div set:html={actionListHtml} />
+      <CatalogExplorer
+        id="omics-action-explorer"
+        title="GoliathOmics action catalog"
+        searchPlaceholder="Search actions by capability, name, or permission…"
+        items={actionItems}
+      />
     </div>
   </section>
 </Layout>
